@@ -26,7 +26,7 @@ A Proposed or Deferred ADR is not a final decision.
 | 009 | Docker for the database only | **Accepted** | Owner, 2026-11-13 |
 | 010 | Synthetic ground truth; pure-Python generator first | **Accepted** (Synthea **Deferred**) | Q8 |
 | 011 | Narrow use of LangChain | Proposed | Review |
-| 012 | LangGraph scope | **Accepted** (appointment prep) / **Deferred** (record analysis) | Brief, Q10 |
+| 012 | LangGraph scope | **Accepted** (appointment prep; implemented per ADR-046, 2026-12-09) / **Deferred** (record analysis) | Brief, Q10 |
 | 013 | Single-user local deployment | **Accepted** | Q1 |
 | 014 | Synthetic-only public demo | **Accepted** | Q2 |
 | 015 | Optional local-only LLM provider | Superseded by 024 | — |
@@ -55,6 +55,10 @@ A Proposed or Deferred ADR is not a final decision.
 | 038 | Extraction stage, identity mismatch, completion and conflicts | **Accepted**, implemented; PostgreSQL acceptance passed 2026-11-18 | Owner, 2026-11-17 (Phase 3 plan) |
 | 039 | Longitudinal views: usable facts only, clinical dates, derived duplicates, per-unit trends | **Implemented** 2026-11-18 on the owner's instruction to implement Phase 4; awaiting owner review | Owner instruction, 2026-11-18 ([PHASE_4_PLAN.md](PHASE_4_PLAN.md)) |
 | 042 | Phase 6 clinical documents: separate stage and classifier, additive migration 0005, derived conflicts, records Q&A behind the Phase 5 gate | **Implemented** 2026-11-18 on the owner's instruction (Phase 6 execution prompt); awaiting owner review | Owner instruction, 2026-11-18 ([PHASE_6_PLAN.md](PHASE_6_PLAN.md)) |
+| 043 | Phase 7 scope and orchestration: one appointment-preparation workflow, hand-written state machine (LangGraph declined), deterministic section builders | **Implemented** 2026-11-19; orchestration **Superseded in part by 046** (2026-12-09); the proposed ADR-012 amendment was never accepted and is **withdrawn** | Owner instruction, 2026-11-19 ([PHASE_7_PLAN.md](PHASE_7_PLAN.md), Revision 9) |
+| 044 | Migration 0006, per-patient record versions, triggers, compute-then-lock, evidence-state semantics, export snapshot lifecycle, hash semantics | **Implemented** 2026-11-19; migration applied to **`medimind_test` only** (2026-12-09); record-version tests 48 passed, 1 skipped; restart tests **DEFERRED** | Owner instruction, 2026-11-19 (D4–D7, D11, D16, D20–D29) |
+| 045 | Tool permission tiers, export rendering safety, untrusted-string rendering in the UI (7.14a) | **Implemented** 2026-11-19 | Owner instruction, 2026-11-19 (D8, D12, D14 not taken: see ADR-045) |
+| 046 | LangGraph orchestrates the Phase 7 appointment-preparation workflow | **Accepted and implemented** 2026-12-09 | Owner-directed decision, formalized in ADR-046 on 2026-12-09 |
 
 ---
 
@@ -146,6 +150,10 @@ A Proposed or Deferred ADR is not a final decision.
 - **Decision:** The ingestion and extraction pipeline is plain Python. Record analysis is reconsidered only when a concrete use case needs branching, retries or human review that the plain pipeline cannot express cleanly.
 - **Trade-off:** It shows one well-justified agentic workflow instead of two. That is a stronger engineering signal than wrapping a linear pipeline in a graph.
 - **Consequence:** `app/workflows/` contains only the appointment-preparation graph unless this ADR is revisited.
+- **Note (2026-12-09):**
+  - The appointment-preparation decision above **remains valid**. ADR-046 formalises how it is implemented.
+  - ADR-043 proposed amending this ADR to replace LangGraph with a hand-written state machine. That amendment was **never accepted and is withdrawn**.
+  - **Location correction:** the graph lives in `app/services/prep_graph.py`, not in `app/workflows/`. `app/workflows/` holds the pure, deterministic domain logic and imports no LangGraph (architecture test). The "Consequence" line above is kept as originally written.
 
 ## ADR-013: Single-user local deployment
 - **Status:** **Accepted** (Q1)
@@ -982,6 +990,85 @@ A Proposed or Deferred ADR is not a final decision.
   - **Identity:** every clinical fact carries its document's identity outcome. Unconfirmed sources are labelled "Identity not confirmed" in the tables, Compare, Conflicts, Review and Copilot citations. Mismatch facts (never stored, because the gate refuses them) are also dropped at read as defence in depth.
   - **Citations are checked when an answer is built:** each citation must be an exact slice of this patient's stored page (`citation_issues`), or the whole answer is withheld, never repaired. The Phase 5 validator was not reused, because it is built around lab facts and chunks; reusing it would mean changing frozen Phase 5 code.
   - **Evidence:** `evals/run_clinical_safety.py` and `evals/reports/clinical_safety_v1/`.
+
+## ADR-043: Phase 7 scope and orchestration
+> **Superseded in part by ADR-046 (2026-12-09).** Only the orchestration decision is superseded: the hand-written state machine and "LangGraph declined (D3)". The run lifecycle now runs through a LangGraph graph (`app/services/prep_graph.py`). The proposed ADR-012 amendment was never accepted and is withdrawn. Every other decision below **still stands**: the scope (one workflow plus the read-only Record overview), review rounds and `revise_exclusions`, the deterministic section builders, no LLM (ADR-024 Deferred), and evidence research and record analysis deferred. The text below is kept as originally written.
+
+- **Status:** **Implemented** 2026-11-19 on the owner's instruction (the Phase 7 implementation prompt, governed by the reviewed plan, Revision 9). **ADR-012 amendment: Proposed.** ADR-012 named LangGraph for appointment preparation. The owner declined LangGraph (D3), and the workflow uses a hand-written state machine (D2). ADR-012 stays as written until the owner approves this amendment.
+- **Decision:**
+  - one appointment-preparation workflow, plus a read-only Record overview built from the same deterministic section builders (`app/workflows/compose.py`, `sections-1`);
+  - the run lifecycle is an explicit transition table (`app/workflows/transitions.py`) applied as compare-and-set updates;
+  - review happens in rounds, and `revise_exclusions` (exclude and include again) starts a new round that needs a new approval;
+  - no LLM; ADR-024 stays Deferred;
+  - evidence research (E) and record analysis stay deferred.
+- **Reasoning:** the human review can span restarts and days, so it must be a saved status. LangGraph's distinctive value is a durable pause, which needs storage outside Alembic and outside patient scoping, so it would add a dependency without simplifying recovery.
+- **Trade-offs:** the workflow has no graph visualisation, and the state machine is project code to maintain (a small table plus tests).
+
+## ADR-044: Record versions, compute-then-lock, evidence states and the export lifecycle
+- **Status:** **Implemented** 2026-11-19. **Migration 0006 is created but not applied** (the owner applies it). **The PostgreSQL tests T1–T30 and R1–R11 are written but not run.** Until they pass on PostgreSQL 18, the guarantees below are design claims.
+- **Status update (2026-12-09):**
+  - **Migration 0006 `fact_id` fix.** The first upgrade of `medimind_test` failed with `column old.id does not exist`. The ownership guard referred to `OLD.id`/`NEW.id` on the four fact-subtype tables, whose key column is `fact_id`. Alembic rolled the failed upgrade back completely. The migration, the T20 test and the design docs were corrected.
+  - **Applied to `medimind_test` only.** After the fix, 0006 was applied there. It is **not applied to `medimind`**; that is the owner's step, after a backup.
+  - **Record-version suite** (`tests/integration/test_record_versions_integration.py`, T1–T31 including T31b), run by the owner after the T9b, T25 and T30e test fixes: **48 passed, 1 skipped**. The skipped test is T10-F. T10-F is opt-in: it runs only when `MEDIMIND_RUN_T10F=1` is set, and is intended as the fallback if T10 fails. In the recorded run T10 passed and the variable was not set to `1`, so T10-F was skipped.
+  - **Restart suite** (`tests/integration/test_workflows_restart.py`): first run **11 passed, 1 failed** (`test_L2_L3_L3b_L4_hash_semantics_on_postgres`). The failure was a wrong test assumption, not a product defect: its "out-of-scope insert" was a new document, and the Documents section is always in scope, so `F` and `draft_hash` changed and the refusal was correct (decision 9). The test now flips a page flag instead: an evidence write outside `F`. **The corrected test has not been rerun; the suite's final result is DEFERRED.**
+- **Decisions:**
+  1. **Migration 0006** is an additive migration with a guarded downgrade (refused while workflow rows exist). It adds six tables, six functions and 40 triggers.
+  2. **Version increments:** `patient_record_versions` counts evidence-changing transactions. `medimind_bump_one` is the only incrementer, at most once per patient per transaction. Row triggers on the 10 evidence tables pass it the OLD and NEW owners in ascending order; UPDATEs fire only on real changes. TRUNCATE triggers pass it every patient in ascending order. The T10-F fallback body is shipped as text only and is not installed.
+  3. **Ownership immutability:** `patient_id` (6 tables) and subtype `fact_id` (4 tables) cannot change (`evidence_owner_immutable`). *(Corrected 2026-12-09: this originally said subtype `id`; the subtype tables' key column is `fact_id`.)*
+  4. **New patients:** `ensure_record_version` runs before every workflow operation; `create_patient` is unchanged. Inside a lock, a missing row means `patient_not_found`.
+  5. **Compute-then-lock with explicit READ COMMITTED.** Version reads use separate transactions; evidence is read per call; a short locked transaction verifies the version and commits. No evidence read happens under a lock. There are 3 attempts per operation, then `records_busy`.
+  6. **Evidence state** follows the §7.6 ordered procedure: an approval record is historical; the evidence state is derived and labelled "as of" its time; exports re-verify every time.
+  7. **Exports:** authorised snapshots recorded in `workflow_exports` (ids and hashes only, including `body_hash`). The bytes live only in the requesting Streamlit session (at most 3, oldest evicted after a successful authorisation; other patients' entries deleted on every render). Lost bytes are never recovered and delivery is never recorded.
+  8. **`check_offer`** verifies authorisation and integrity only.
+  9. **Hash semantics:** `F`, `draft_hash`, `body_hash` and `content_hash` as defined in PHASE_7_PLAN §5.
+  10. **Patient deletion:** `workflow_runs` is RESTRICT, added to `_PATIENT_RESTRICT_FKS` (ADR-034 contract kept); `delete_workflow_history` removes runs.
+- **Trade-offs:**
+  - triggers add a row lock per evidence-writing transaction, and writers wait for short version locks;
+  - a TRUNCATE invalidates every patient's evidence;
+  - writes that bypass triggers (replica role) are not covered; export-time recalculation is the backstop.
+
+## ADR-045: Tool tiers, export rendering and untrusted-string rendering
+- **Status:** **Implemented** 2026-11-19.
+- **Decisions:**
+  - **Tool tiers:** R (patient-scoped reads through `EvidenceGateway`), C (pure computation), W1 (workflow records, service only) and X (no network). Tier W2 (medical-record writes) does not exist in Phase 7 code; architecture tests enforce it.
+  - **Export rendering:** every document-derived value is put in a code span or an adaptive code fence. Validation uses only original excerpts. The template wording is checked by the frozen Phase 5 output gate, with stored values quoted.
+  - **Untrusted strings in the UI (7.14a):** `st.text` or `escape_label`, which backslash-escapes all ASCII punctuation and removes control and bidi characters. This was applied at the confirmed Markdown sinks: the patient display name on the Copilot page, the document name in a citation caption and in a source expander label, the clinical conflict and review lines, and the processing-result expander label. The Streamlit 1.67 docstrings say `st.selectbox` option labels are not Markdown, so those were left unchanged pending the browser check.
+- **D14 not taken:** `markdown-it-py` stays a transitive dependency (installed via `rich`); no dependency change was made in this pass. The tests import it directly. Adding it as an explicit dev dependency remains an owner decision.
+
+## ADR-046: LangGraph orchestrates the Phase 7 appointment-preparation workflow
+- **Status:** **Accepted and implemented** — 2026-12-09. Source: owner-directed decision, formalized in ADR-046 on 2026-12-09. It supersedes ADR-043's orchestration decision only, implements ADR-012, and withdraws ADR-043's proposed ADR-012 amendment.
+- **Decision:** a LangGraph `StateGraph` (`langgraph==1.2.21`) orchestrates the appointment-preparation run lifecycle. It decides nothing clinical and writes nothing by itself.
+- **Layers and boundaries:**
+
+  | Layer | Module | Owns |
+  |---|---|---|
+  | Orchestration | `app/services/prep_graph.py` | The graph, its routing, the per-patient lock and the checkpoint. The **only** application module allowed to import LangGraph (architecture test). |
+  | Domain (pure) | `app/workflows/` | Section builders, hashes, validation, the evidence-state procedure, rendering. Deterministic; no LangGraph, database, UI or network imports. |
+  | Service | `app/services/appointment_prep.py` | Validation, persistence, transactions, version locks, compare-and-set and retries. Each graph node calls **one** whole service operation, so compute-then-lock is never split across nodes. |
+  | Records | `app/records/workflows.py` | Database access for `workflow_*` tables and record versions. |
+  | Presentation | `app/ui/workflow_views.py` | Streamlit only: it calls `prep_graph.start`/`decide`/`forget`, and the service for reads, exports, history deletion and cancelling a `running` run. |
+
+- **Graph:** nodes `enter`, `prepare`, `human_review`, `validate_resume` and `apply_decision`.
+  - **Human review:** `human_review` pauses with `interrupt()`. The reviewer's decision resumes it with `Command(resume=...)`.
+  - **Binding:** `validate_resume` accepts a decision only for the paused run, review round and draft hash. A mismatch goes back to `enter`, which re-reads the run and pauses again. The service then re-checks everything against the database.
+  - **State** holds identifiers, hashes, statuses and the request only; never evidence, excerpts or export bytes.
+- **Authority and checkpoints:**
+  - **PostgreSQL (`workflow_runs`) is authoritative.** `InMemorySaver` is only a process-local checkpoint cache.
+  - **Missing checkpoint:** after a restart, in another process, or when the checkpoint belongs to another run, `decide` never resumes it. It re-enters from the database, which pauses the run again if it is still awaiting review.
+  - **Concurrency:** the per-patient `RLock` serialises operations on one patient's checkpoint **within one process**. Across processes, the database compare-and-set and the version locks decide.
+- **Exports are not graph steps.** They are repeatable on an approved run, change no status, and their bytes must stay in the Streamlit session (ADR-044, decision 7).
+- **Tracing refused:** `start` and `decide` refuse to run when LangSmith or LangChain tracing is enabled (`LANGSMITH_TRACING`, `LANGSMITH_TRACING_V2`, `LANGCHAIN_TRACING`, `LANGCHAIN_TRACING_V2`), because tracing could send patient data to an external service.
+- **No LLM.** Content is produced by the deterministic section builders; ADR-024 stays Deferred. There is no LLM call or retry loop in the graph.
+- **`app/workflows/transitions.py`** is no longer imported by application code. It stays as a tested reference table (`tests/test_workflows_domain.py`). Its docstring still says LangGraph was declined; it is left unchanged on purpose, because the file is part of the `agentic_workflows_v1` code digest.
+- **Why this design was adopted despite ADR-043's concerns:**
+  - **Durable pause:** ADR-043's concern was that LangGraph's value is a durable pause, needing storage outside Alembic and patient scoping. This design does not rely on LangGraph for durability. The saved run status in PostgreSQL stays the durable record, and the checkpoint is a disposable cache. A lost checkpoint costs nothing but a re-read, so no new storage is added.
+  - **Recovery:** ADR-043 said LangGraph would not simplify recovery. Recovery stays in the service, which keeps compare-and-set and version locks. The graph adds an explicit, inspectable flow (`interrupt`/resume, decision binding, a Mermaid rendering through `prep_graph.mermaid()`), and fulfils ADR-012 as accepted.
+  - **Dependency cost:** contained by the single-module import rule and a pinned version.
+- **Trade-offs:**
+  - a new pinned dependency;
+  - two kinds of state to reason about (the checkpoint and the database), handled by always deferring to the database;
+  - in-process locking only;
+  - the PostgreSQL restart tests that exercise this design across processes are **DEFERRED** (ADR-044 status update).
 
 ## Open questions linked to ADRs
 - **Q12** (from ADR-025): Should an ambiguous date be auto-accepted when the *same document* contains an unambiguous date confirming DD/MM order (for example `25/03/2024`)? This would reduce review work, but adds an inference rule. **Default: no. Always flag.** *Data (2026-11-17, `extract_v0` dev, lab-rules-2):* 129 of 394 extracted facts (0.33) carry `ambiguous_date`.

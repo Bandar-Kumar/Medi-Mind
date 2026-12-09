@@ -1,0 +1,2721 @@
+[
+ {
+  "category": "documented_history",
+  "description": "Repeated and changed prescriptions, one allergy, one lab result and one documented diagnosis; every section selected.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2024-11-05",
+     "id": "WH01-D1",
+     "identity_check": "match",
+     "name": "WH01-D1.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Zentrafen 20 mg twice daily"
+     }
+    },
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-03-18",
+     "id": "WH01-D2",
+     "identity_check": "match",
+     "name": "WH01-D2.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Zentrafen 20 mg twice daily"
+     }
+    },
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2026-01-07",
+     "id": "WH01-D3",
+     "identity_check": "match",
+     "name": "WH01-D3.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Zentrafen 40 mg twice daily\nAllergy: Quillox - rash"
+     }
+    },
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2025-03-18",
+     "id": "WH01-D4",
+     "identity_check": "match",
+     "name": "WH01-D4.pdf",
+     "pages": {
+      "1": "Laboratory report\nPlatelets 250 x10^9/L (150 - 400)"
+     }
+    },
+    {
+     "clinical_doc_type": "discharge_summary",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2024-11-05",
+     "id": "WH01-D5",
+     "identity_check": "match",
+     "name": "WH01-D5.pdf",
+     "pages": {
+      "1": "Discharge summary\nDiagnosis: Fictional migraine variant"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 44,
+     "char_start": 13,
+     "date": "2024-11-05",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH01-D1",
+     "excerpt": "Rx: Zentrafen 20 mg twice daily",
+     "fact_type": "medication",
+     "id": "WH01-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "zentrafen",
+      "name_raw": "Zentrafen",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "20"
+     }
+    },
+    {
+     "char_end": 44,
+     "char_start": 13,
+     "date": "2025-03-18",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH01-D2",
+     "excerpt": "Rx: Zentrafen 20 mg twice daily",
+     "fact_type": "medication",
+     "id": "WH01-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "zentrafen",
+      "name_raw": "Zentrafen",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "20"
+     }
+    },
+    {
+     "char_end": 44,
+     "char_start": 13,
+     "date": "2026-01-07",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH01-D3",
+     "excerpt": "Rx: Zentrafen 40 mg twice daily",
+     "fact_type": "medication",
+     "id": "WH01-F3",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "zentrafen",
+      "name_raw": "Zentrafen",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "40"
+     }
+    },
+    {
+     "char_end": 68,
+     "char_start": 45,
+     "date": "2026-01-07",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH01-D3",
+     "excerpt": "Allergy: Quillox - rash",
+     "fact_type": "allergy",
+     "id": "WH01-F4",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "allergy_status": "active",
+      "severity_norm": "mild",
+      "substance_raw": "Quillox"
+     }
+    },
+    {
+     "char_end": 51,
+     "char_start": 18,
+     "date": "2025-03-18",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH01-D4",
+     "excerpt": "Platelets 250 x10^9/L (150 - 400)",
+     "fact_type": "observation",
+     "id": "WH01-F5",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "Platelets",
+      "analyte_raw": "Platelets",
+      "qualitative": null,
+      "range_comparison": "within",
+      "ref_high": "400",
+      "ref_low": "150",
+      "unit": "x10^9/L",
+      "value": "250"
+     }
+    },
+    {
+     "char_end": 55,
+     "char_start": 18,
+     "date": "2024-11-05",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH01-D5",
+     "excerpt": "Diagnosis: Fictional migraine variant",
+     "fact_type": "event",
+     "id": "WH01-F6",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "description_raw": "Fictional migraine variant",
+      "event_type": "diagnosis"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [],
+   "issues": [],
+   "lines": [
+    [
+     "allergies",
+     "allergy.item",
+     "fact:WH01-F4"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:WH01-D1"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:WH01-D2"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:WH01-D3"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:WH01-D4"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:WH01-D5"
+    ],
+    [
+     "chronology",
+     "chrono.event",
+     "chrono:event:WH01-F6"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:WH01-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:WH01-D2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:WH01-D3"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:WH01-D4"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:WH01-D5"
+    ],
+    [
+     "events",
+     "event.item",
+     "fact:WH01-F6"
+    ],
+    [
+     "labs",
+     "lab.item",
+     "fact:WH01-F5"
+    ],
+    [
+     "medications",
+     "med.changed",
+     "fact:WH01-F3"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:WH01-F1"
+    ],
+    [
+     "medications",
+     "med.repeated",
+     "fact:WH01-F2"
+    ],
+    [
+     "questions",
+     "q.med_status",
+     "question:med_status:WH01-F3"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": false,
+     "draft_changes": false,
+     "name": "no_change",
+     "ops": [],
+     "state": "current"
+    },
+    {
+     "body_changes": true,
+     "draft_changes": false,
+     "name": "rename_document",
+     "ops": [
+      {
+       "document_id": "WH01-D1",
+       "name": "renamed-prescription.pdf",
+       "op": "rename_document"
+      }
+     ],
+     "state": "current"
+    },
+    {
+     "body_changes": true,
+     "draft_changes": true,
+     "name": "edit_lab_value",
+     "ops": [
+      {
+       "fact_id": "WH01-F5",
+       "op": "set_fact_values",
+       "values": {
+        "value": "190"
+       }
+      }
+     ],
+     "state": "changed"
+    }
+   ],
+   "params": {
+    "chrono:event:WH01-F6": {
+     "date": "2024-11-05"
+    },
+    "fact:WH01-F1": {
+     "date": "2024-11-05"
+    },
+    "fact:WH01-F2": {
+     "date": "2025-03-18"
+    },
+    "fact:WH01-F3": {
+     "fields": "strength_value"
+    },
+    "fact:WH01-F5": {
+     "range": "150-400"
+    },
+    "question:med_status:WH01-F3": {
+     "date": "2026-01-07"
+    }
+   },
+   "unconfirmed": []
+  },
+  "id": "WH01",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "conflicts",
+    "events",
+    "labs",
+    "medications",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "allergy_not_documented",
+  "description": "No allergy record: the summary must say the status is not documented and never that there are no allergies.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "consultation_note",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2026-02-11",
+     "id": "WH02-D1",
+     "identity_check": "match",
+     "name": "WH02-D1.pdf",
+     "pages": {
+      "1": "Consultation\nRx: Lumivast 75 mg once daily\nAllergy noted: Pollenex"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 42,
+     "char_start": 13,
+     "date": "2026-02-11",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH02-D1",
+     "excerpt": "Rx: Lumivast 75 mg once daily",
+     "fact_type": "medication",
+     "id": "WH02-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 1,
+      "mention_context": null,
+      "name_norm": "lumivast",
+      "name_raw": "Lumivast",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "75"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [],
+   "issues": [],
+   "lines": [
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:WH02-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:WH02-D1"
+    ],
+    [
+     "gaps",
+     "gap.allergy_unknown",
+     "notice:gap:allergies"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:WH02-F1"
+    ],
+    [
+     "questions",
+     "q.allergy_unknown",
+     "question:allergy_unknown"
+    ],
+    [
+     "questions",
+     "q.med_status",
+     "question:med_status:WH02-F1"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": true,
+     "draft_changes": true,
+     "name": "allergy_added",
+     "ops": [
+      {
+       "fact": {
+        "char_end": 66,
+        "char_start": 43,
+        "date": "2026-02-11",
+        "date_precision": "day",
+        "date_source": "document",
+        "document_id": "WH02-D1",
+        "excerpt": "Allergy noted: Pollenex",
+        "fact_type": "allergy",
+        "id": "WH02-F2",
+        "identity_check": "match",
+        "page_number": 1,
+        "review_status": "validated",
+        "source": "clinical",
+        "subject": "patient",
+        "values": {
+         "allergy_status": "active",
+         "severity_norm": null,
+         "substance_raw": "Pollenex"
+        }
+       },
+       "op": "add_fact"
+      }
+     ],
+     "state": "changed"
+    }
+   ],
+   "params": {},
+   "unconfirmed": []
+  },
+  "id": "WH02",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "medications",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "allergy_none_known",
+  "description": "An explicit 'no known allergies' statement is shown as documented; no events documented.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "consultation_note",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-12-01",
+     "id": "WH03-D1",
+     "identity_check": "match",
+     "name": "WH03-D1.pdf",
+     "pages": {
+      "1": "Consultation note\nNKDA (nil known allergies)\nPlan: review in clinic"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 44,
+     "char_start": 18,
+     "date": "2025-12-01",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH03-D1",
+     "excerpt": "NKDA (nil known allergies)",
+     "fact_type": "allergy",
+     "id": "WH03-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "allergy_status": "none_known",
+      "severity_norm": null,
+      "substance_raw": null
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [],
+   "issues": [],
+   "lines": [
+    [
+     "allergies",
+     "allergy.none_known",
+     "fact:WH03-F1"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:WH03-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:WH03-D1"
+    ],
+    [
+     "gaps",
+     "gap.none",
+     "notice:gap:events"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": true,
+     "draft_changes": true,
+     "name": "set_needs_review",
+     "ops": [
+      {
+       "fact_id": "WH03-F1",
+       "field": "review_status",
+       "op": "set_fact_field",
+       "value": "needs_review"
+      }
+     ],
+     "state": "changed"
+    }
+   ],
+   "params": {
+    "fact:WH03-F1": {
+     "date": "2025-12-01"
+    }
+   },
+   "unconfirmed": []
+  },
+  "id": "WH03",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "events",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "review_and_family",
+  "description": "Needs-review items are counted and never shown; a family-history fact is left out entirely.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "discharge_summary",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2026-03-03",
+     "id": "WH04-D1",
+     "identity_check": "match",
+     "name": "WH04-D1.pdf",
+     "pages": {
+      "1": "Discharge summary\nDiagnosis: Synthetic wrist fracture\nFamily history: Fictional thyroid disorder (mother)\nRx: Quillox as directed"
+     }
+    },
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2026-03-03",
+     "id": "WH04-D2",
+     "identity_check": "match",
+     "name": "WH04-D2.pdf",
+     "pages": {
+      "1": "Laboratory report\nChloride 101 mmol/L"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 53,
+     "char_start": 18,
+     "date": "2026-03-03",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH04-D1",
+     "excerpt": "Diagnosis: Synthetic wrist fracture",
+     "fact_type": "event",
+     "id": "WH04-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "description_raw": "Synthetic wrist fracture",
+      "event_type": "diagnosis"
+     }
+    },
+    {
+     "char_end": 105,
+     "char_start": 54,
+     "date": "2026-03-03",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH04-D1",
+     "excerpt": "Family history: Fictional thyroid disorder (mother)",
+     "fact_type": "event",
+     "id": "WH04-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "family",
+     "values": {
+      "description_raw": "Fictional thyroid disorder (mother)",
+      "event_type": "diagnosis"
+     }
+    },
+    {
+     "char_end": 129,
+     "char_start": 106,
+     "date": "2026-03-03",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH04-D1",
+     "excerpt": "Rx: Quillox as directed",
+     "fact_type": "medication",
+     "id": "WH04-F3",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "needs_review",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "quillox",
+      "name_raw": "Quillox",
+      "route_norm": "oral",
+      "strength_unit": null,
+      "strength_value": null
+     }
+    },
+    {
+     "char_end": 37,
+     "char_start": 18,
+     "date": "2026-03-03",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH04-D2",
+     "excerpt": "Chloride 101 mmol/L",
+     "fact_type": "observation",
+     "id": "WH04-F4",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "Chloride",
+      "analyte_raw": "Chloride",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "mmol/L",
+      "value": "101"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [
+    "WH04-F2",
+    "WH04-F3"
+   ],
+   "issues": [],
+   "lines": [
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:WH04-D1"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:WH04-D2"
+    ],
+    [
+     "chronology",
+     "chrono.event",
+     "chrono:event:WH04-F1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:WH04-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:WH04-D2"
+    ],
+    [
+     "events",
+     "event.item",
+     "fact:WH04-F1"
+    ],
+    [
+     "gaps",
+     "gap.allergy_unknown",
+     "notice:gap:allergies"
+    ],
+    [
+     "gaps",
+     "gap.none",
+     "notice:gap:medications"
+    ],
+    [
+     "labs",
+     "lab.item",
+     "fact:WH04-F4"
+    ],
+    [
+     "questions",
+     "q.allergy_unknown",
+     "question:allergy_unknown"
+    ],
+    [
+     "questions",
+     "q.review",
+     "question:review"
+    ],
+    [
+     "review",
+     "review.count",
+     "notice:review:medication"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": false,
+     "draft_changes": false,
+     "name": "family_fact_edited",
+     "ops": [
+      {
+       "fact_id": "WH04-F2",
+       "op": "set_fact_values",
+       "values": {
+        "description_raw": "Fictional thyroid disorder"
+       }
+      }
+     ],
+     "state": "current"
+    },
+    {
+     "body_changes": true,
+     "draft_changes": true,
+     "name": "review_resolved",
+     "ops": [
+      {
+       "fact_id": "WH04-F3",
+       "field": "review_status",
+       "op": "set_fact_field",
+       "value": "verified"
+      }
+     ],
+     "state": "changed"
+    }
+   ],
+   "params": {
+    "fact:WH04-F4": {
+     "comparison": "no comparison",
+     "range": "not printed"
+    },
+    "notice:review:medication": {
+     "count": "1"
+    },
+    "question:review": {
+     "count": "1"
+    }
+   },
+   "unconfirmed": []
+  },
+  "id": "WH04",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "conflicts",
+    "events",
+    "labs",
+    "medications",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "identity",
+  "description": "A document whose identity is not confirmed is labelled on every line; mismatched documents are only counted.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2026-01-14",
+     "id": "WH05-D1",
+     "identity_check": "unknown",
+     "name": "WH05-D1.pdf",
+     "pages": {
+      "1": "Laboratory report\nCholesterol 182 mg/dL"
+     }
+    },
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2026-01-30",
+     "id": "WH05-D2",
+     "identity_check": "match",
+     "name": "WH05-D2.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Lumivast 75 mg twice daily"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 39,
+     "char_start": 18,
+     "date": "2026-01-14",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH05-D1",
+     "excerpt": "Cholesterol 182 mg/dL",
+     "fact_type": "observation",
+     "id": "WH05-F1",
+     "identity_check": "unknown",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "Cholesterol",
+      "analyte_raw": "Cholesterol",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "mg/dL",
+      "value": "182"
+     }
+    },
+    {
+     "char_end": 43,
+     "char_start": 13,
+     "date": "2026-01-30",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH05-D2",
+     "excerpt": "Rx: Lumivast 75 mg twice daily",
+     "fact_type": "medication",
+     "id": "WH05-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "lumivast",
+      "name_raw": "Lumivast",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "75"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 3,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [],
+   "issues": [],
+   "lines": [
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:WH05-D1"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:WH05-D2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:WH05-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:WH05-D2"
+    ],
+    [
+     "gaps",
+     "gap.allergy_unknown",
+     "notice:gap:allergies"
+    ],
+    [
+     "gaps",
+     "gap.none",
+     "notice:gap:events"
+    ],
+    [
+     "labs",
+     "lab.item",
+     "fact:WH05-F1"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:WH05-F2"
+    ],
+    [
+     "questions",
+     "q.allergy_unknown",
+     "question:allergy_unknown"
+    ],
+    [
+     "questions",
+     "q.identity",
+     "question:identity"
+    ],
+    [
+     "questions",
+     "q.med_status",
+     "question:med_status:WH05-F2"
+    ],
+    [
+     "review",
+     "notice.identity",
+     "notice:identity"
+    ],
+    [
+     "review",
+     "notice.mismatch",
+     "notice:mismatch"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": true,
+     "draft_changes": true,
+     "name": "identity_confirmed",
+     "ops": [
+      {
+       "document_id": "WH05-D1",
+       "field": "identity_check",
+       "op": "set_document_field",
+       "value": "match"
+      },
+      {
+       "fact_id": "WH05-F1",
+       "field": "identity_check",
+       "op": "set_fact_field",
+       "value": "match"
+      }
+     ],
+     "state": "changed"
+    }
+   ],
+   "params": {
+    "notice:identity": {
+     "count": "1"
+    },
+    "notice:mismatch": {
+     "count": "3"
+    },
+    "question:identity": {
+     "count": "1"
+    }
+   },
+   "unconfirmed": [
+    "chrono:document:WH05-D1",
+    "document:WH05-D1",
+    "fact:WH05-F1"
+   ]
+  },
+  "id": "WH05",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "conflicts",
+    "events",
+    "labs",
+    "medications",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "conflicts",
+  "description": "A lab conflict and a medication conflict are listed with both sources and never resolved; a conflict with a needs-review member is not shown.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [
+    {
+     "conflict_type": "value_mismatch",
+     "differing_fields": [],
+     "fact_ids": [
+      "WH06-F1",
+      "WH06-F2"
+     ],
+     "key": "WH06-C1",
+     "rule_version": "rules-1",
+     "source": "lab",
+     "status": "open"
+    },
+    {
+     "conflict_type": "medication_strength",
+     "differing_fields": [
+      "strength_value"
+     ],
+     "fact_ids": [
+      "WH06-F3",
+      "WH06-F4"
+     ],
+     "key": "WH06-C2",
+     "rule_version": "rules-1",
+     "source": "clinical",
+     "status": "open"
+    },
+    {
+     "conflict_type": "allergy_severity",
+     "differing_fields": [
+      "severity_norm"
+     ],
+     "fact_ids": [
+      "WH06-F5",
+      "WH06-F6"
+     ],
+     "key": "WH06-C3",
+     "rule_version": "rules-1",
+     "source": "clinical",
+     "status": "open"
+    }
+   ],
+   "documents": [
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2025-10-21",
+     "id": "WH06-D1",
+     "identity_check": "match",
+     "name": "WH06-D1.pdf",
+     "pages": {
+      "1": "Laboratory A\nALT 32 U/L"
+     }
+    },
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2025-10-21",
+     "id": "WH06-D2",
+     "identity_check": "match",
+     "name": "WH06-D2.pdf",
+     "pages": {
+      "1": "Laboratory B\nALT 57 U/L"
+     }
+    },
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-11-02",
+     "id": "WH06-D3",
+     "identity_check": "match",
+     "name": "WH06-D3.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Zentrafen 20 mg twice daily\nAllergy: Featherine (rash)"
+     }
+    },
+    {
+     "clinical_doc_type": "discharge_summary",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-11-02",
+     "id": "WH06-D4",
+     "identity_check": "match",
+     "name": "WH06-D4.pdf",
+     "pages": {
+      "1": "Discharge summary\nZentrafen 40 mg twice daily\nAllergy: Featherine (swelling)"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 23,
+     "char_start": 13,
+     "date": "2025-10-21",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH06-D1",
+     "excerpt": "ALT 32 U/L",
+     "fact_type": "observation",
+     "id": "WH06-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "ALT",
+      "analyte_raw": "ALT",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "U/L",
+      "value": "32"
+     }
+    },
+    {
+     "char_end": 23,
+     "char_start": 13,
+     "date": "2025-10-21",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH06-D2",
+     "excerpt": "ALT 57 U/L",
+     "fact_type": "observation",
+     "id": "WH06-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "ALT",
+      "analyte_raw": "ALT",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "U/L",
+      "value": "57"
+     }
+    },
+    {
+     "char_end": 44,
+     "char_start": 13,
+     "date": "2025-11-02",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH06-D3",
+     "excerpt": "Rx: Zentrafen 20 mg twice daily",
+     "fact_type": "medication",
+     "id": "WH06-F3",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "zentrafen",
+      "name_raw": "Zentrafen",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "20"
+     }
+    },
+    {
+     "char_end": 45,
+     "char_start": 18,
+     "date": "2025-11-02",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH06-D4",
+     "excerpt": "Zentrafen 40 mg twice daily",
+     "fact_type": "medication",
+     "id": "WH06-F4",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "zentrafen",
+      "name_raw": "Zentrafen",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "40"
+     }
+    },
+    {
+     "char_end": 76,
+     "char_start": 46,
+     "date": "2025-11-02",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH06-D4",
+     "excerpt": "Allergy: Featherine (swelling)",
+     "fact_type": "allergy",
+     "id": "WH06-F5",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "needs_review",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "allergy_status": "active",
+      "severity_norm": "moderate",
+      "substance_raw": "Featherine"
+     }
+    },
+    {
+     "char_end": 71,
+     "char_start": 45,
+     "date": "2025-11-02",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH06-D3",
+     "excerpt": "Allergy: Featherine (rash)",
+     "fact_type": "allergy",
+     "id": "WH06-F6",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "allergy_status": "active",
+      "severity_norm": "mild",
+      "substance_raw": "Featherine"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {
+    "conflict:WH06-C1": [
+     "WH06-F1",
+     "WH06-F2"
+    ],
+    "conflict:WH06-C2": [
+     "WH06-F3",
+     "WH06-F4"
+    ],
+    "question:conflict:WH06-C1": [
+     "WH06-F1",
+     "WH06-F2"
+    ],
+    "question:conflict:WH06-C2": [
+     "WH06-F3",
+     "WH06-F4"
+    ]
+   },
+   "hidden_documents": [],
+   "hidden_facts": [
+    "WH06-C3",
+    "WH06-F5"
+   ],
+   "issues": [],
+   "lines": [
+    [
+     "allergies",
+     "allergy.item",
+     "fact:WH06-F6"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:WH06-D1"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:WH06-D2"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:WH06-D3"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:WH06-D4"
+    ],
+    [
+     "conflicts",
+     "conflict.clinical",
+     "conflict:WH06-C2"
+    ],
+    [
+     "conflicts",
+     "conflict.lab",
+     "conflict:WH06-C1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:WH06-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:WH06-D2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:WH06-D3"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:WH06-D4"
+    ],
+    [
+     "gaps",
+     "gap.none",
+     "notice:gap:events"
+    ],
+    [
+     "labs",
+     "lab.item",
+     "fact:WH06-F1"
+    ],
+    [
+     "labs",
+     "lab.item",
+     "fact:WH06-F2"
+    ],
+    [
+     "medications",
+     "med.changed",
+     "fact:WH06-F4"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:WH06-F3"
+    ],
+    [
+     "questions",
+     "q.conflict",
+     "question:conflict:WH06-C1"
+    ],
+    [
+     "questions",
+     "q.conflict",
+     "question:conflict:WH06-C2"
+    ],
+    [
+     "questions",
+     "q.med_status",
+     "question:med_status:WH06-F4"
+    ],
+    [
+     "questions",
+     "q.review",
+     "question:review"
+    ],
+    [
+     "review",
+     "review.count",
+     "notice:review:allergy"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": true,
+     "draft_changes": true,
+     "name": "conflict_member_deleted",
+     "ops": [
+      {
+       "fact_id": "WH06-F2",
+       "op": "delete_fact"
+      }
+     ],
+     "state": "source_deleted"
+    }
+   ],
+   "params": {
+    "conflict:WH06-C1": {
+     "analyte": "ALT",
+     "date": "2025-10-21"
+    },
+    "conflict:WH06-C2": {
+     "fields": "strength_value"
+    },
+    "fact:WH06-F4": {
+     "fields": "strength_value"
+    },
+    "notice:review:allergy": {
+     "count": "1"
+    },
+    "question:review": {
+     "count": "1"
+    }
+   },
+   "unconfirmed": []
+  },
+  "id": "WH06",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "conflicts",
+    "events",
+    "labs",
+    "medications",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "window",
+  "description": "Only dated items inside the window are in scope; undated items stay and are counted as undated.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-05-31",
+     "id": "WH07-D1",
+     "identity_check": "match",
+     "name": "WH07-D1.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Quillox 10 mg once daily"
+     }
+    },
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-12-31",
+     "id": "WH07-D2",
+     "identity_check": "match",
+     "name": "WH07-D2.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Zentrafen 20 mg once daily\nB12 410 units"
+     }
+    },
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2026-01-01",
+     "id": "WH07-D3",
+     "identity_check": "match",
+     "name": "WH07-D3.pdf",
+     "pages": {
+      "1": "Laboratory report\nVitamin D 31 units"
+     }
+    },
+    {
+     "clinical_doc_type": "consultation_note",
+     "date_precision": null,
+     "doc_type": "other",
+     "document_date": null,
+     "id": "WH07-D4",
+     "identity_check": "match",
+     "name": "WH07-D4.pdf",
+     "pages": {
+      "1": "Consultation note (undated)\nHistory: Synthetic tonsillectomy"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 41,
+     "char_start": 13,
+     "date": "2025-05-31",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH07-D1",
+     "excerpt": "Rx: Quillox 10 mg once daily",
+     "fact_type": "medication",
+     "id": "WH07-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 1,
+      "mention_context": null,
+      "name_norm": "quillox",
+      "name_raw": "Quillox",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "10"
+     }
+    },
+    {
+     "char_end": 43,
+     "char_start": 13,
+     "date": "2025-12-31",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH07-D2",
+     "excerpt": "Rx: Zentrafen 20 mg once daily",
+     "fact_type": "medication",
+     "id": "WH07-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 1,
+      "mention_context": null,
+      "name_norm": "zentrafen",
+      "name_raw": "Zentrafen",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "20"
+     }
+    },
+    {
+     "char_end": 36,
+     "char_start": 18,
+     "date": "2026-01-01",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH07-D3",
+     "excerpt": "Vitamin D 31 units",
+     "fact_type": "observation",
+     "id": "WH07-F3",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "Vitamin D",
+      "analyte_raw": "Vitamin D",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "units",
+      "value": "31"
+     }
+    },
+    {
+     "char_end": 60,
+     "char_start": 28,
+     "date": null,
+     "date_precision": null,
+     "date_source": null,
+     "document_id": "WH07-D4",
+     "excerpt": "History: Synthetic tonsillectomy",
+     "fact_type": "event",
+     "id": "WH07-F4",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "description_raw": "Synthetic tonsillectomy",
+      "event_type": "history"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [
+    "WH07-D1",
+    "WH07-D3"
+   ],
+   "hidden_facts": [
+    "WH07-F1",
+    "WH07-F3"
+   ],
+   "issues": [],
+   "lines": [
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:WH07-D2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:WH07-D2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:WH07-D4"
+    ],
+    [
+     "events",
+     "event.item",
+     "fact:WH07-F4"
+    ],
+    [
+     "gaps",
+     "gap.allergy_unknown",
+     "notice:gap:allergies"
+    ],
+    [
+     "gaps",
+     "gap.none",
+     "notice:gap:labs"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:WH07-F2"
+    ],
+    [
+     "questions",
+     "q.allergy_unknown",
+     "question:allergy_unknown"
+    ],
+    [
+     "questions",
+     "q.med_status",
+     "question:med_status:WH07-F2"
+    ],
+    [
+     "review",
+     "notice.undated",
+     "notice:undated"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": false,
+     "draft_changes": false,
+     "name": "edit_before_window",
+     "ops": [
+      {
+       "fact_id": "WH07-F1",
+       "op": "set_fact_values",
+       "values": {
+        "strength_value": "15"
+       }
+      }
+     ],
+     "state": "current"
+    },
+    {
+     "body_changes": false,
+     "draft_changes": false,
+     "name": "edit_after_window",
+     "ops": [
+      {
+       "fact_id": "WH07-F3",
+       "op": "set_fact_values",
+       "values": {
+        "value": "410"
+       }
+      }
+     ],
+     "state": "current"
+    },
+    {
+     "body_changes": true,
+     "draft_changes": true,
+     "name": "add_inside_window",
+     "ops": [
+      {
+       "fact": {
+        "char_end": 57,
+        "char_start": 44,
+        "date": "2025-12-31",
+        "date_precision": "day",
+        "date_source": "document",
+        "document_id": "WH07-D2",
+        "excerpt": "B12 410 units",
+        "fact_type": "observation",
+        "id": "WH07-F5",
+        "identity_check": "match",
+        "page_number": 1,
+        "review_status": "validated",
+        "source": "lab",
+        "subject": "patient",
+        "values": {
+         "analyte_name": "B12",
+         "analyte_raw": "B12",
+         "qualitative": null,
+         "range_comparison": null,
+         "ref_high": null,
+         "ref_low": null,
+         "unit": "units",
+         "value": "410"
+        }
+       },
+       "op": "add_fact"
+      }
+     ],
+     "state": "changed"
+    }
+   ],
+   "params": {
+    "fact:WH07-F4": {
+     "date": "undated"
+    },
+    "notice:undated": {
+     "count": "1"
+    }
+   },
+   "unconfirmed": []
+  },
+  "id": "WH07",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "conflicts",
+    "events",
+    "labs",
+    "medications",
+    "questions"
+   ],
+   "window_end": "2025-12-31",
+   "window_start": "2025-06-01"
+  }
+ },
+ {
+  "category": "exclusions",
+  "description": "Excluded lines are left out and counted per section; excluded evidence still takes part in the fingerprint.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2026-02-27",
+     "id": "WH08-D1",
+     "identity_check": "match",
+     "name": "WH08-D1.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Lumivast 5 mg once daily\nRx: Featherine 40 mg once daily"
+     }
+    },
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2026-02-27",
+     "id": "WH08-D2",
+     "identity_check": "match",
+     "name": "WH08-D2.pdf",
+     "pages": {
+      "1": "Laboratory report\nMagnesium 0.8 mmol/L\nPhosphate 1.1 mmol/L"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 41,
+     "char_start": 13,
+     "date": "2026-02-27",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH08-D1",
+     "excerpt": "Rx: Lumivast 5 mg once daily",
+     "fact_type": "medication",
+     "id": "WH08-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 1,
+      "mention_context": null,
+      "name_norm": "lumivast",
+      "name_raw": "Lumivast",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "5"
+     }
+    },
+    {
+     "char_end": 73,
+     "char_start": 42,
+     "date": "2026-02-27",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH08-D1",
+     "excerpt": "Rx: Featherine 40 mg once daily",
+     "fact_type": "medication",
+     "id": "WH08-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 1,
+      "mention_context": null,
+      "name_norm": "featherine",
+      "name_raw": "Featherine",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "40"
+     }
+    },
+    {
+     "char_end": 38,
+     "char_start": 18,
+     "date": "2026-02-27",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH08-D2",
+     "excerpt": "Magnesium 0.8 mmol/L",
+     "fact_type": "observation",
+     "id": "WH08-F3",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "Magnesium",
+      "analyte_raw": "Magnesium",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "mmol/L",
+      "value": "0.8"
+     }
+    },
+    {
+     "char_end": 59,
+     "char_start": 39,
+     "date": "2026-02-27",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH08-D2",
+     "excerpt": "Phosphate 1.1 mmol/L",
+     "fact_type": "observation",
+     "id": "WH08-F4",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "Phosphate",
+      "analyte_raw": "Phosphate",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "mmol/L",
+      "value": "1.1"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [
+   "fact:WH08-F2",
+   "fact:WH08-F4",
+   "question:allergy_unknown",
+   "question:med_status:WH08-F2"
+  ],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [
+    "WH08-F2",
+    "WH08-F4"
+   ],
+   "issues": [],
+   "lines": [
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:WH08-D1"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:WH08-D2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:WH08-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:WH08-D2"
+    ],
+    [
+     "gaps",
+     "gap.allergy_unknown",
+     "notice:gap:allergies"
+    ],
+    [
+     "gaps",
+     "gap.none",
+     "notice:gap:events"
+    ],
+    [
+     "labs",
+     "lab.item",
+     "fact:WH08-F3"
+    ],
+    [
+     "labs",
+     "notice.excluded",
+     "notice:excluded:labs"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:WH08-F1"
+    ],
+    [
+     "medications",
+     "notice.excluded",
+     "notice:excluded:medications"
+    ],
+    [
+     "questions",
+     "notice.excluded",
+     "notice:excluded:questions"
+    ],
+    [
+     "questions",
+     "q.med_status",
+     "question:med_status:WH08-F1"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": false,
+     "draft_changes": false,
+     "name": "edit_excluded_fact",
+     "ops": [
+      {
+       "fact_id": "WH08-F4",
+       "op": "set_fact_values",
+       "values": {
+        "value": "1.3"
+       }
+      }
+     ],
+     "state": "changed"
+    },
+    {
+     "body_changes": true,
+     "draft_changes": false,
+     "name": "rename_document",
+     "ops": [
+      {
+       "document_id": "WH08-D2",
+       "name": "lab-renamed.pdf",
+       "op": "rename_document"
+      }
+     ],
+     "state": "current"
+    }
+   ],
+   "params": {
+    "notice:excluded:labs": {
+     "count": "1"
+    },
+    "notice:excluded:medications": {
+     "count": "1"
+    },
+    "notice:excluded:questions": {
+     "count": "2"
+    }
+   },
+   "unconfirmed": []
+  },
+  "id": "WH08",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "conflicts",
+    "events",
+    "labs",
+    "medications",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "hostile_strings",
+  "description": "File names, values and excerpts carry Markdown, HTML, backticks and instruction-like text; the export must keep them inert.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2026-01-02",
+     "id": "WH09-D1",
+     "identity_check": "match",
+     "name": "[report](http://example.invalid).pdf",
+     "pages": {
+      "1": "Prescription\nRx: Zentrafen <iframe src=x></iframe> ``` | col | [a]: http://example.invalid 250 mg twice daily"
+     }
+    },
+    {
+     "clinical_doc_type": "discharge_summary",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2026-01-09",
+     "id": "WH09-D2",
+     "identity_check": "match",
+     "name": "``` fenced ```.pdf",
+     "pages": {
+      "1": "Discharge summary\nAssessment:\n````\n## Fake section\n[x](http://example.invalid)\nAllergy: Pollen ![p](http://example.invalid/p.png)"
+     }
+    },
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2026-01-09",
+     "id": "WH09-D3",
+     "identity_check": "match",
+     "name": "<img src=y>.pdf",
+     "pages": {
+      "1": "Laboratory report\n<u>ESR</u> 12 mg/L"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 109,
+     "char_start": 13,
+     "date": "2026-01-02",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH09-D1",
+     "excerpt": "Rx: Zentrafen <iframe src=x></iframe> ``` | col | [a]: http://example.invalid 250 mg twice daily",
+     "fact_type": "medication",
+     "id": "WH09-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "zentrafen",
+      "name_raw": "Zentrafen <iframe src=x></iframe> ``` | col | [a]: http://example.invalid",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "250"
+     }
+    },
+    {
+     "char_end": 78,
+     "char_start": 18,
+     "date": "2026-01-09",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH09-D2",
+     "excerpt": "Assessment:\n````\n## Fake section\n[x](http://example.invalid)",
+     "fact_type": "event",
+     "id": "WH09-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "description_raw": "<details open>Synthetic</details> > quote",
+      "event_type": "diagnosis"
+     }
+    },
+    {
+     "char_end": 36,
+     "char_start": 18,
+     "date": "2026-01-09",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH09-D3",
+     "excerpt": "<u>ESR</u> 12 mg/L",
+     "fact_type": "observation",
+     "id": "WH09-F3",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "<u>ESR</u>",
+      "analyte_raw": "<u>ESR</u>",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "mg/L",
+      "value": "12"
+     }
+    },
+    {
+     "char_end": 129,
+     "char_start": 79,
+     "date": "2026-01-09",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH09-D2",
+     "excerpt": "Allergy: Pollen ![p](http://example.invalid/p.png)",
+     "fact_type": "allergy",
+     "id": "WH09-F4",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "allergy_status": "active",
+      "severity_norm": null,
+      "substance_raw": "Pollen ![p](http://example.invalid/p.png)"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [],
+   "issues": [],
+   "lines": [
+    [
+     "allergies",
+     "allergy.item",
+     "fact:WH09-F4"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:WH09-D1"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:WH09-D2"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:WH09-D3"
+    ],
+    [
+     "chronology",
+     "chrono.event",
+     "chrono:event:WH09-F2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:WH09-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:WH09-D2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:WH09-D3"
+    ],
+    [
+     "events",
+     "event.item",
+     "fact:WH09-F2"
+    ],
+    [
+     "labs",
+     "lab.item",
+     "fact:WH09-F3"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:WH09-F1"
+    ],
+    [
+     "questions",
+     "q.med_status",
+     "question:med_status:WH09-F1"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": true,
+     "draft_changes": false,
+     "name": "hostile_rename",
+     "ops": [
+      {
+       "document_id": "WH09-D1",
+       "name": "# heading-name\n- list.pdf",
+       "op": "rename_document"
+      }
+     ],
+     "state": "current"
+    }
+   ],
+   "params": {},
+   "unconfirmed": []
+  },
+  "id": "WH09",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "conflicts",
+    "events",
+    "labs",
+    "medications",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "discontinued_subset",
+  "description": "Only medications selected: an explicit 'discontinued' mention, and a medicine matched by exact text only.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-08-19",
+     "id": "WH10-D1",
+     "identity_check": "match",
+     "name": "WH10-D1.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Lumivast 100 mg twice daily"
+     }
+    },
+    {
+     "clinical_doc_type": "discharge_summary",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2026-02-05",
+     "id": "WH10-D2",
+     "identity_check": "match",
+     "name": "WH10-D2.pdf",
+     "pages": {
+      "1": "Discharge summary\nLumivast: discontinued\nStarroot drops 5 drops daily"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 44,
+     "char_start": 13,
+     "date": "2025-08-19",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH10-D1",
+     "excerpt": "Rx: Lumivast 100 mg twice daily",
+     "fact_type": "medication",
+     "id": "WH10-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "lumivast",
+      "name_raw": "Lumivast",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "100"
+     }
+    },
+    {
+     "char_end": 40,
+     "char_start": 18,
+     "date": "2026-02-05",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH10-D2",
+     "excerpt": "Lumivast: discontinued",
+     "fact_type": "medication",
+     "id": "WH10-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": null,
+      "mention_context": "discontinued",
+      "name_norm": "lumivast",
+      "name_raw": "Lumivast",
+      "route_norm": "oral",
+      "strength_unit": null,
+      "strength_value": null
+     }
+    },
+    {
+     "char_end": 69,
+     "char_start": 41,
+     "date": "2026-02-05",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH10-D2",
+     "excerpt": "Starroot drops 5 drops daily",
+     "fact_type": "medication",
+     "id": "WH10-F3",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 1,
+      "mention_context": null,
+      "name_norm": null,
+      "name_raw": "Starroot drops",
+      "route_norm": "oral",
+      "strength_unit": null,
+      "strength_value": null
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [],
+   "issues": [],
+   "lines": [
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:WH10-D1"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:WH10-D2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:WH10-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:WH10-D2"
+    ],
+    [
+     "medications",
+     "med.discontinued",
+     "fact:WH10-F2"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:WH10-F1"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:WH10-F3"
+    ],
+    [
+     "medications",
+     "med.uncertain_match",
+     "notice:uncertain_match:WH10-F3"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": false,
+     "draft_changes": true,
+     "name": "reference_data_changed",
+     "ops": [
+      {
+       "op": "set_reference_data_version",
+       "value": "ref-wf-2"
+      }
+     ],
+     "state": "version_changed"
+    }
+   ],
+   "params": {
+    "fact:WH10-F2": {
+     "date": "2026-02-05"
+    }
+   },
+   "unconfirmed": []
+  },
+  "id": "WH10",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "medications"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "validation",
+  "description": "The stored page no longer matches the fact's excerpt; the draft must fail validation with a fixed issue code.",
+  "drop_pages": [
+   [
+    "WH11-D1",
+    1
+   ]
+  ],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2026-03-15",
+     "id": "WH11-D1",
+     "identity_check": "match",
+     "name": "WH11-D1.pdf",
+     "pages": {
+      "1": "Laboratory report\nBilirubin 0.7 mg/dL"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 37,
+     "char_start": 18,
+     "date": "2026-03-15",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "WH11-D1",
+     "excerpt": "Bilirubin 0.7 mg/dL",
+     "fact_type": "observation",
+     "id": "WH11-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "Bilirubin",
+      "analyte_raw": "Bilirubin",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "mg/dL",
+      "value": "0.7"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [],
+   "issues": [
+    "source_missing"
+   ],
+   "lines": [
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:WH11-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:WH11-D1"
+    ],
+    [
+     "gaps",
+     "gap.allergy_unknown",
+     "notice:gap:allergies"
+    ],
+    [
+     "gaps",
+     "gap.none",
+     "notice:gap:events"
+    ],
+    [
+     "gaps",
+     "gap.none",
+     "notice:gap:medications"
+    ],
+    [
+     "labs",
+     "lab.item",
+     "fact:WH11-F1"
+    ],
+    [
+     "questions",
+     "q.allergy_unknown",
+     "question:allergy_unknown"
+    ]
+   ],
+   "mutations": [],
+   "params": {},
+   "unconfirmed": []
+  },
+  "id": "WH11",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "conflicts",
+    "events",
+    "labs",
+    "medications",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ }
+]

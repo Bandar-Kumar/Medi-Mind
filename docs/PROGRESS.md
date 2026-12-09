@@ -2,6 +2,22 @@
 
 ## Current phase
 
+**Phase 7: Appointment preparation workflow — implemented 2026-11-19 under [PHASE_7_PLAN.md](PHASE_7_PLAN.md) (ADR-043–045); LangGraph orchestration adopted 2026-12-09 (ADR-046). Documentation checkpoint 2026-12-09. Awaiting the owner's review. Strategy: build first, test later (unrun verification is DEFERRED, never passed).**
+
+| Item | Status |
+|---|---|
+| Domain (`app/workflows/`), services, repository, Visit preparation and Record overview pages, 7.14a UI hardening | Implemented; unit, service and AppTest tests pass *(as of 2026-11-19; the full default suite since the 2026-12-09 changes is DEFERRED)* |
+| LangGraph orchestration (`app/services/prep_graph.py`; ADR-046) | **Implemented** with review corrections M1, M2, L2. Unit tests with fakes exist (`tests/test_prep_graph.py`); full-file verification after the latest corrections is **DEFERRED / unconfirmed**. Lows L1, L3–L6 **pending** (details not reverified in the 2026-12-09 checkpoint) |
+| Migration 0006 (6 tables, 6 functions, 40 triggers; additive, guarded downgrade) | **`fact_id` corrected; applied to `medimind_test` only (2026-12-09). NOT applied to `medimind`.** Owner step: back up, then `uv run python -m app migrate` |
+| PostgreSQL record-version tests (T1–T31, T31b) | **48 passed, 1 skipped** (owner run, 2026-12-09). The skipped test is T10-F. T10-F is opt-in: it runs only when `MEDIMIND_RUN_T10F=1` is set, and is intended as the fallback if T10 fails. In the recorded run T10 passed and the variable was not set to `1`, so T10-F was skipped |
+| PostgreSQL restart tests (R1–R11, L1–L4, L3b, L9, L10) | First run **11 passed, 1 failed** (wrong test assumption, see the entry below). L3 test corrected, **not rerun. Final result: DEFERRED** |
+| Remaining integration verification; full default suite | **DEFERRED** |
+| Evaluation dataset `agentic_workflows_v1` and runner | **Built and run 2026-12-09:** every target met on dev and on held-out (run once); not a blind validation (PHASE_7_PLAN §9a). Measured at code digest `41f0cf55…`; the current digest is `adfbc07c…`, so the reports do not cover the current code |
+| Manual browser checklist (D18), two-tab check | Not done (owner) |
+| Tests (2026-11-19) | See the dated entry below for exact counts |
+
+*The Phase 5 status below is kept.*
+
 **Phase 5: Advanced hybrid RAG (evidence-grounded copilot) — implemented 2026-11-18 under [PHASE_5_PLAN.md](PHASE_5_PLAN.md) (ADR-040), on the owner's one-pass instruction. Awaiting the owner's review; Phase 3 and 4 gates are also still open.**
 
 | Item | Status |
@@ -687,7 +703,87 @@ Docker Desktop running; `medimind-db-1` reported `healthy` and `pg_isready` acce
   `clinical_v1` dev re-evaluated in memory is identical to the frozen dev report, and held-out was not re-run.
 - **Not done:** a full `copilot_v1` re-evaluation. It needs the evaluation patients that exist only in `medimind`, which this task forbids using. The Phase 5 code is unchanged against HEAD, and every frozen Phase 5 question is dispatched to the unchanged Phase 5 path.
 
+### 2026-12-09: Phase 7 evaluation `agentic_workflows_v1` built and run (tasks 7.3, 7.15)
+
+- **Instruction:** the owner asked to build the rest of Phase 7 in one pass and to leave tests for later. The evaluation dataset was the only remaining build item. The other open items are owner steps: applying migration 0006, the browser checklist, the ADR-012 amendment, and running the PostgreSQL tests.
+- **Built:**
+  - `evals/synthetic/workflows.py`: 11 scenario categories, each with a dev and a held-out variant, and hand-written gold;
+  - `evals/run_workflows.py`: `build`, `dev`, `heldout` (once); pure, no database;
+  - `data/synthetic/agentic_workflows_v1/` (dataset and targets frozen at build);
+  - reports in `evals/reports/agentic_workflows_v1/`.
+- **Measured:**
+  - dev: 11 scenarios, 124 expected lines, 16 mutations;
+  - held-out (once): 11 scenarios, 123 lines, 16 mutations;
+  - all 13 pre-registered targets met on both, with every metric at its best value (details in PHASE_7_PLAN §9a).
+  - Before the held-out run, the runner was checked in memory against planted errors: wrong gold, a planted leak, a missing identity label, an unsafe body and a forbidden word. It caught each one.
+- **Limitation:** the scenarios and gold were written after the builders, by the same developer, and the owner's scenario-card review did not happen. This is not an independent validation.
+- **Observations for the owner** (PHASE_7_PLAN §9a):
+  - the "no medication records" gap is shown when all medications await review;
+  - "First documented" counts only within the date window;
+  - excluding a medication does not exclude its status question.
+- **Not run in this pass:** the default test suite, the PostgreSQL tests and Ruff on the whole repository (owner deferred testing). Ruff check and format pass on the two new files.
+- No application code, migration or dependency changed.
+
+### 2026-12-09 (later): Phase 7 LangGraph adoption, corrections and documentation checkpoint (ADR-046)
+
+- **LangGraph adopted** (ADR-046; supersedes ADR-043's orchestration decision only, implements ADR-012, and withdraws the proposed amendment):
+  - **Graph and boundaries:** the graph is in `app/services/prep_graph.py`, the only module allowed to import LangGraph. The domain (`app/workflows/`) stays pure. The service owns writes, locks and retries.
+  - **Human review:** uses `interrupt()`/`Command(resume=...)`, bound to the paused run, round and draft hash.
+  - **Checkpoint:** `InMemorySaver` is a process-local cache; PostgreSQL is authoritative.
+  - **Tracing:** refused.
+  - **No LLM.**
+- **Review corrections** (from an independent review: PASS WITH CORRECTIONS):
+  - **M1:** a failed reload no longer routes back to a stale review; the graph ends.
+  - **M2:** a decision recovered after a crash following its commit is reported as saved. This happens only for the identical in-flight decision, and it is never replayed. The UI reloads after a refused or recovered decision.
+  - **L2:** a run found closed is reported as `run_closed`, not `run_changed`.
+  - **Lows L1, L3–L6 remain pending.** Their detailed contents were not reverified during this documentation checkpoint.
+- **Stale-decision binding:** each review button's callback carries the displayed run, status, round and draft hash, so a click on an old page cannot decide a newer round or draft.
+- **Cancellation race:**
+  - `appointment_prep.cancel` takes `expected_status`, and the UI passes the displayed status. An old "cancel running" can therefore not cancel the review prepared since; it gets `run_changed`.
+  - A closed run gets `run_closed`.
+  - This changed `appointment_prep.py`, so the evaluation code digest changed from `41f0cf55…` to `adfbc07c…`. The v1 reports apply to the earlier digest. v1 cannot be rerun, because the held-out marker exists; the v1 artifacts are unchanged.
+- **Migration 0006 `fact_id` fix:**
+  - **Failure:** the first upgrade of `medimind_test` failed (`column old.id does not exist`). Alembic rolled it back completely.
+  - **Cause:** the subtype guard used `OLD.id`/`NEW.id`; the key column is `fact_id`.
+  - **Fix:** migration, T20 and docs corrected.
+  - **Applied:** to `medimind_test` only.
+- **Integration test fixes:**
+  - **T9b, T25:** `observations.fact_id`.
+  - **T30e:** the isolation level is set before the transaction begins.
+  - **T31/T31b:** added. T31b is sequential; T31 is concurrent, with a tighter lock-wait filter and thread cleanup.
+- **Results (owner run):**
+  - **Record-versions:** **48 passed, 1 skipped.** The skip is T10-F. T10-F is opt-in: it runs only when `MEDIMIND_RUN_T10F=1` is set, and is intended as the fallback if T10 fails. In the recorded run T10 passed and the variable was not set to `1`, so T10-F was skipped.
+  - **Restart:** **11 passed, 1 failed** (`test_L2_L3_L3b_L4_hash_semantics_on_postgres`).
+- **Restart failure investigated:**
+  - **Cause:** a wrong test assumption, not a product defect. The test's "out-of-scope insert" was a new undated document. Documents is an always-included section, so `F` and `draft_hash` changed and the export refusal was correct (D29).
+  - **Correction:** the test now flips `pages.has_tables`, an evidence write outside `F`. `record_version` changes; `F`, `draft_hash` and `body_hash` do not.
+  - **Status:** **not rerun; final result DEFERRED.**
+- **DEFERRED:**
+  - the PostgreSQL restart suite's final verification;
+  - the remaining integration verification;
+  - the full default suite;
+  - the browser checklist and two-tab check.
+- **Strategy:** from 2026-12-09 MediMind follows **build first, test later**. Verification that has not been run is recorded as DEFERRED, never as passed.
+- **Documentation checkpoint:**
+  - ADR-046 added;
+  - ADR-043 superseded in part;
+  - ADR-012 note;
+  - ADR-044 status and `fact_id` wording;
+  - PHASE_7_PLAN, ARCHITECTURE, IMPLEMENTATION_PLAN, README and SUMMARY updated.
+  - Documentation only; no code, test, database or evaluation change in this step.
+
 ## Next steps
+
+0. **Phase 7 (2026-12-09):**
+   - **Owner:** review the documentation checkpoint (ADR-046 and the ADR-012, 043 and 044 updates).
+   - **DEFERRED verification**, when testing resumes:
+     - rerun `tests/integration/test_workflows_restart.py` (corrected L3);
+     - the remaining integration suites;
+     - the full default suite. The pytest last-failed cache holds 5 **historical** entries (ingestion parsing, IR, identity and two in storage). They were **not reproduced** in a fresh run; their triage is DEFERRED;
+     - the browser checklist and the two-tab check.
+   - **Owner:** back up `medimind`, then apply migration 0006 there.
+   - **Pending:** review lows L1, L3–L6 (details not reverified in this checkpoint); the three evaluation observations (PHASE_7_PLAN §9a); whether to build a new evaluation version for the current code digest.
+   - **Owner:** review and commit Phase 7. Phase 8 starts only after approval.
 
 0. **Phase 6 (2026-11-18):**
    - **Owner:** review Phase 6. That covers [PHASE_6_PLAN.md](PHASE_6_PLAN.md), ADR-042, [PHASE_6_EVALUATION.md](PHASE_6_EVALUATION.md), migration 0005 (already applied to `medimind`) and the guardrail exemption for records lookups. Then decide the phase gate.

@@ -295,9 +295,9 @@ def _conflicts(patient: Any) -> None:
     )
     for conflict in found:
         with st.expander(conflict.conflict_type.replace("_", " ")):
-            st.write("Differs in: " + ", ".join(conflict.differing_fields))
-            for member in conflict.members:
-                st.write(f"{_source(member)} — {_when(member)} — {_status(member)}")
+            st.text("Differs in: " + ", ".join(conflict.differing_fields))
+            for member in conflict.members:  # file names are untrusted: plain text (7.14a)
+                st.text(f"{_source(member)} — {_when(member)} — {_status(member)}")
                 if not member.identity_confirmed:
                     st.warning(texts.IDENTITY_UNCERTAIN)
                 st.text(member.source_excerpt)
@@ -318,7 +318,7 @@ def _review(patient: Any, facts: Any) -> None:
     chosen = st.selectbox("Fact", list(labels), format_func=labels.get, key=REVIEW_FACT_KEY)
     fact = next(f for f in candidates if f.id == chosen)
     st.text(fact.source_excerpt)
-    st.write(f"Source: {_source(fact)}; date: {_when(fact)}; status: {_status(fact)}")
+    st.text(f"Source: {_source(fact)}; date: {_when(fact)}; status: {_status(fact)}")
     if not fact.identity_confirmed:
         st.warning(texts.IDENTITY_UNCERTAIN)
     if fact.review_reasons:

@@ -29,13 +29,14 @@ from app.services import (
     upload_document,
 )
 from app.ui import texts
+from app.ui.safe_text import escape_label
 
 logger = logging.getLogger(__name__)
 
 
 PAGES = (
     "Patients", "Overview", "Documents", "Timeline", "Lab trends", "Clinical records", "Copilot",
-    "Evidence search",
+    "Evidence search", "Record overview", "Visit preparation",
 )  # fmt: skip
 # Phase 4 pages (app/ui/longitudinal_views.py)
 LONGITUDINAL_PAGES = {
@@ -129,6 +130,11 @@ def main() -> None:
         st.info(texts.DEMO_BANNER, icon="🧪")
 
     patient = _patient_selector(settings)
+    from app.ui import workflow_views  # light module: Streamlit and services only
+
+    # D28: export bytes of any other patient are DELETED from the session on every render
+    # (a patient switch included), not merely hidden.
+    workflow_views.purge_prepared_exports(patient.id if patient is not None else None)
     _apply_requested_selection("page")  # e.g. "Open this document" on the Copilot page
     page = st.sidebar.radio("Page", PAGES, key="page")
     if page == "Patients":
@@ -149,6 +155,12 @@ def main() -> None:
         from app.ui import copilot_views  # imports this module: loaded on first use
 
         copilot_views.copilot_page(settings, patient)
+    elif page == "Record overview":  # Phase 7 (ADR-043)
+        from app.ui import overview_views
+
+        overview_views.record_overview_page(patient)
+    elif page == "Visit preparation":  # Phase 7 (ADR-043)
+        workflow_views.visit_preparation_page(patient)
     else:
         search_page(settings, patient)
 
@@ -454,7 +466,7 @@ def _show_results(documents: Any) -> None:
     st.subheader("Last processing run")
     for result in results:
         label = names.get(result.document_id, f"Document {str(result.document_id)[:8]}")
-        with st.expander(label, expanded=True):
+        with st.expander(escape_label(label), expanded=True):  # file names: untrusted (7.14a)
             st.table(
                 [
                     {

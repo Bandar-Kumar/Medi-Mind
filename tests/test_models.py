@@ -29,6 +29,13 @@ DIRECTLY_OWNED = {
     "conflicts",
     "conflict_members",
     "pipeline_runs",
+    # Migration 0006 (Phase 7): workflow records and the per-patient record version.
+    "patient_record_versions",
+    "workflow_runs",
+    "workflow_steps",
+    "workflow_reviews",
+    "workflow_drafts",
+    "workflow_exports",
 }
 SUBTYPES = {
     "observations": "observation",
@@ -57,6 +64,15 @@ OWNERSHIP_FKS: dict[str, set[tuple[str, tuple[str, ...]]]] = {
         ("extracted_facts", ("id", "patient_id")),
     },
     "pipeline_runs": {("patients", ("id",)), ("documents", ("id", "patient_id"))},
+    "patient_record_versions": {("patients", ("id",))},
+    "workflow_runs": {("patients", ("id",))},
+    "workflow_steps": {("workflow_runs", ("id", "patient_id"))},
+    "workflow_reviews": {("workflow_runs", ("id", "patient_id"))},
+    "workflow_drafts": {("workflow_runs", ("id", "patient_id"))},
+    "workflow_exports": {
+        ("workflow_runs", ("id", "patient_id")),
+        ("workflow_reviews", ("id", "run_id", "patient_id")),
+    },
 }
 
 # (table, local columns) -> ON DELETE action
@@ -84,6 +100,15 @@ DELETE_RULES: dict[tuple[str, tuple[str, ...]], str] = {
     ("conflict_members", ("fact_id", "patient_id")): "CASCADE",
     ("chunks", ("document_id", "patient_id")): "CASCADE",
     ("chunks", ("document_id", "page_number")): "CASCADE",
+    # Migration 0006: workflow history blocks deleting a patient (ADR-034 kept, D6); the version
+    # row is derived and cascades; everything under a run cascades from the run.
+    ("patient_record_versions", ("patient_id",)): "CASCADE",
+    ("workflow_runs", ("patient_id",)): "RESTRICT",
+    ("workflow_steps", ("run_id", "patient_id")): "CASCADE",
+    ("workflow_reviews", ("run_id", "patient_id")): "CASCADE",
+    ("workflow_drafts", ("run_id", "patient_id")): "CASCADE",
+    ("workflow_exports", ("run_id", "patient_id")): "CASCADE",
+    ("workflow_exports", ("approval_review_id", "run_id", "patient_id")): "CASCADE",
 }
 
 DATE_TRIPLES = {
@@ -144,10 +169,11 @@ def _checks(table: Table) -> dict[str, str]:
 
 
 def test_exactly_sixteen_tables_each_classified_once() -> None:
+    # Sixteen tables through migration 0005, plus six from 0006 (Phase 7): 22.
     classes = [ROOT, DIRECTLY_OWNED, set(SUBTYPES), REFERENCE]
-    assert sum(len(c) for c in classes) == 16
+    assert sum(len(c) for c in classes) == 22
     assert set().union(*classes) == set(TABLES)
-    assert len(TABLES) == 16
+    assert len(TABLES) == 22
 
 
 @pytest.mark.parametrize("name", sorted(DIRECTLY_OWNED))
@@ -305,6 +331,9 @@ def test_postgres_ddl_compiles_with_the_planned_types() -> None:
     ddl = {name: str(CreateTable(t).compile(dialect=dialect)) for name, t in TABLES.items()}
     for name, sql in ddl.items():
         if "id" in TABLES[name].c and name not in REFERENCE:
+            if name == "workflow_exports":  # the export id is in the hashed header (D29)
+                assert "id UUID NOT NULL" in sql, name
+                continue
             assert "id UUID DEFAULT uuidv7() NOT NULL" in sql, name
     assert "embedding VECTOR(384)" in ddl["chunks"]
     assert (

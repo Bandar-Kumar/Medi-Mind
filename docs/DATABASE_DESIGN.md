@@ -175,6 +175,20 @@ The change is additive: no table is added and no existing value changes.
 - `list_patients` and `create_patient` are the only repository functions without `patient_id` (ADR-034).
 - **Tests:** For two patients, A and B, every repository and retrieval function returns only rows for the requested patient.
 
+## 5a. Phase 7 workflow tables (migration 0006; ADR-044; created, not applied)
+
+- **Tables:**
+  - `patient_record_versions`: one counter per patient; cascades on patient deletion; incremented ONLY by triggers;
+  - `workflow_runs`: patient RESTRICT, so workflow history makes a patient non-empty (`patient_not_empty`); at most one active run per patient;
+  - `workflow_steps`, `workflow_reviews`, `workflow_drafts`, `workflow_exports`: composite FKs to the run, cascading from it.
+
+  They hold identifiers, codes, counts and hashes only: no medical text and no export bytes.
+- **Functions:** `medimind_bump_one`, `medimind_bump_pair`, `medimind_bump_record_version`, `medimind_bump_record_version_subtype`, `medimind_bump_all_on_truncate`, `medimind_guard_evidence_owner`.
+- **Triggers:** four on each of the 10 evidence tables (`documents`, `pages`, `extracted_facts`, `review_decisions`, `conflicts`, `conflict_members` and the four subtype tables): an ownership guard, row increments on INSERT/DELETE and on real UPDATEs, and a TRUNCATE increment for every patient.
+- **Ownership is immutable:** `patient_id` and subtype `fact_id` updates are refused.
+- **Downgrade** refuses while workflow rows exist.
+- **Not visible to `alembic check`:** functions and triggers. The integration test T18 checks the catalog.
+
 ## 6. Deferred or optional
 
 - Postgres row-level security as a second isolation layer (Phase 8, optional).

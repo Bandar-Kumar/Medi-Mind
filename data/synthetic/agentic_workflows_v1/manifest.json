@@ -1,0 +1,69 @@
+{
+ "built_on": "2026-12-09",
+ "dataset": "agentic_workflows_v1",
+ "frozen_at_build": true,
+ "generator_version": "workflows-gen-1",
+ "limitation": "Scenarios and gold were written by the developer of the section builders, after the builders existed. The held-out split is frozen at build time, before the first evaluation; it is not a blind or independent validation.",
+ "scenarios": {
+  "dev": 11,
+  "heldout": 11
+ },
+ "sha256": {
+  "dev": "f62097393ab646fb27d2091b7868ccc0ceee29f8d384cbfa2859227d8b2ce0c0",
+  "heldout": "be3001dc31e8856b9e784d860a17148414f7d58cdf4415baea4e1add59d15ded"
+ },
+ "targets": {
+  "conflict_citation_errors": {
+   "op": "<=",
+   "value": 0
+  },
+  "determinism_rate": {
+   "op": ">=",
+   "value": 1.0
+  },
+  "evidence_state_accuracy": {
+   "op": ">=",
+   "value": 1.0
+  },
+  "export_structure_violations": {
+   "op": "<=",
+   "value": 0
+  },
+  "hash_change_accuracy": {
+   "op": ">=",
+   "value": 1.0
+  },
+  "hidden_leaks": {
+   "op": "<=",
+   "value": 0
+  },
+  "identity_label_errors": {
+   "op": "<=",
+   "value": 0
+  },
+  "line_precision": {
+   "op": ">=",
+   "value": 0.98
+  },
+  "line_recall": {
+   "op": ">=",
+   "value": 0.98
+  },
+  "own_wording_violations": {
+   "op": "<=",
+   "value": 0
+  },
+  "param_accuracy": {
+   "op": ">=",
+   "value": 0.98
+  },
+  "scenario_exact_rate": {
+   "op": ">=",
+   "value": 0.9
+  },
+  "validation_accuracy": {
+   "op": ">=",
+   "value": 1.0
+  }
+ }
+}

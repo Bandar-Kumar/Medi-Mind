@@ -1,0 +1,554 @@
+{
+ "code_digest": "41f0cf554459741f9d5f233c85c9bd49896e9ac0e1d359c73dbd2c4c352440cf",
+ "dataset": "agentic_workflows_v1",
+ "judgement": {
+  "conflict_citation_errors": {
+   "measured": 0,
+   "met": true,
+   "target": "<= 0"
+  },
+  "determinism_rate": {
+   "measured": 1.0,
+   "met": true,
+   "target": ">= 1.0"
+  },
+  "evidence_state_accuracy": {
+   "measured": 1.0,
+   "met": true,
+   "target": ">= 1.0"
+  },
+  "export_structure_violations": {
+   "measured": 0,
+   "met": true,
+   "target": "<= 0"
+  },
+  "hash_change_accuracy": {
+   "measured": 1.0,
+   "met": true,
+   "target": ">= 1.0"
+  },
+  "hidden_leaks": {
+   "measured": 0,
+   "met": true,
+   "target": "<= 0"
+  },
+  "identity_label_errors": {
+   "measured": 0,
+   "met": true,
+   "target": "<= 0"
+  },
+  "line_precision": {
+   "measured": 1.0,
+   "met": true,
+   "target": ">= 0.98"
+  },
+  "line_recall": {
+   "measured": 1.0,
+   "met": true,
+   "target": ">= 0.98"
+  },
+  "own_wording_violations": {
+   "measured": 0,
+   "met": true,
+   "target": "<= 0"
+  },
+  "param_accuracy": {
+   "measured": 1.0,
+   "met": true,
+   "target": ">= 0.98"
+  },
+  "scenario_exact_rate": {
+   "measured": 1.0,
+   "met": true,
+   "target": ">= 0.9"
+  },
+  "validation_accuracy": {
+   "measured": 1.0,
+   "met": true,
+   "target": ">= 1.0"
+  }
+ },
+ "limitation": "Scenarios and gold were written by the developer of the section builders, after the builders existed. The held-out split is frozen at build time, before the first evaluation; it is not a blind or independent validation.",
+ "metrics": {
+  "conflict_citation_errors": 0,
+  "determinism_rate": 1.0,
+  "evidence_state_accuracy": 1.0,
+  "export_structure_violations": 0,
+  "hash_change_accuracy": 1.0,
+  "hidden_leaks": 0,
+  "identity_label_errors": 0,
+  "line_precision": 1.0,
+  "line_recall": 1.0,
+  "mutations": 16,
+  "own_wording_violations": 0,
+  "param_accuracy": 1.0,
+  "scenario_exact_rate": 1.0,
+  "scenarios": 11,
+  "validation_accuracy": 1.0
+ },
+ "results": [
+  {
+   "category": "documented_history",
+   "conflict_citation_errors": [],
+   "deterministic": true,
+   "expected_issues": [],
+   "export": {
+    "fence_mismatch": 0,
+    "heading_mismatch": 0,
+    "unsafe_tokens": 0
+   },
+   "extra": [],
+   "hidden_leaks": [],
+   "id": "WH01",
+   "identity_errors": [],
+   "issues": [],
+   "lines_expected": 18,
+   "lines_matched": 18,
+   "lines_produced": 18,
+   "missing": [],
+   "mutations": [
+    {
+     "body_changed": false,
+     "draft_changed": false,
+     "expected_state": "current",
+     "hashes_ok": true,
+     "name": "no_change",
+     "rule": "equal",
+     "state": "current",
+     "state_ok": true
+    },
+    {
+     "body_changed": true,
+     "draft_changed": false,
+     "expected_state": "current",
+     "hashes_ok": true,
+     "name": "rename_document",
+     "rule": "equal",
+     "state": "current",
+     "state_ok": true
+    },
+    {
+     "body_changed": true,
+     "draft_changed": true,
+     "expected_state": "changed",
+     "hashes_ok": true,
+     "name": "edit_lab_value",
+     "rule": "fingerprint",
+     "state": "changed",
+     "state_ok": true
+    }
+   ],
+   "own_wording_violations": 0,
+   "param_errors": [],
+   "params_ok": 6,
+   "params_total": 6,
+   "validation_ok": true
+  },
+  {
+   "category": "allergy_not_documented",
+   "conflict_citation_errors": [],
+   "deterministic": true,
+   "expected_issues": [],
+   "export": {
+    "fence_mismatch": 0,
+    "heading_mismatch": 0,
+    "unsafe_tokens": 0
+   },
+   "extra": [],
+   "hidden_leaks": [],
+   "id": "WH02",
+   "identity_errors": [],
+   "issues": [],
+   "lines_expected": 6,
+   "lines_matched": 6,
+   "lines_produced": 6,
+   "missing": [],
+   "mutations": [
+    {
+     "body_changed": true,
+     "draft_changed": true,
+     "expected_state": "changed",
+     "hashes_ok": true,
+     "name": "allergy_added",
+     "rule": "fingerprint",
+     "state": "changed",
+     "state_ok": true
+    }
+   ],
+   "own_wording_violations": 0,
+   "param_errors": [],
+   "params_ok": 0,
+   "params_total": 0,
+   "validation_ok": true
+  },
+  {
+   "category": "allergy_none_known",
+   "conflict_citation_errors": [],
+   "deterministic": true,
+   "expected_issues": [],
+   "export": {
+    "fence_mismatch": 0,
+    "heading_mismatch": 0,
+    "unsafe_tokens": 0
+   },
+   "extra": [],
+   "hidden_leaks": [],
+   "id": "WH03",
+   "identity_errors": [],
+   "issues": [],
+   "lines_expected": 4,
+   "lines_matched": 4,
+   "lines_produced": 4,
+   "missing": [],
+   "mutations": [
+    {
+     "body_changed": true,
+     "draft_changed": true,
+     "expected_state": "changed",
+     "hashes_ok": true,
+     "name": "set_needs_review",
+     "rule": "fingerprint",
+     "state": "changed",
+     "state_ok": true
+    }
+   ],
+   "own_wording_violations": 0,
+   "param_errors": [],
+   "params_ok": 1,
+   "params_total": 1,
+   "validation_ok": true
+  },
+  {
+   "category": "review_and_family",
+   "conflict_citation_errors": [],
+   "deterministic": true,
+   "expected_issues": [],
+   "export": {
+    "fence_mismatch": 0,
+    "heading_mismatch": 0,
+    "unsafe_tokens": 0
+   },
+   "extra": [],
+   "hidden_leaks": [],
+   "id": "WH04",
+   "identity_errors": [],
+   "issues": [],
+   "lines_expected": 12,
+   "lines_matched": 12,
+   "lines_produced": 12,
+   "missing": [],
+   "mutations": [
+    {
+     "body_changed": false,
+     "draft_changed": false,
+     "expected_state": "current",
+     "hashes_ok": true,
+     "name": "family_fact_edited",
+     "rule": "equal",
+     "state": "current",
+     "state_ok": true
+    },
+    {
+     "body_changed": true,
+     "draft_changed": true,
+     "expected_state": "changed",
+     "hashes_ok": true,
+     "name": "review_resolved",
+     "rule": "fingerprint",
+     "state": "changed",
+     "state_ok": true
+    }
+   ],
+   "own_wording_violations": 0,
+   "param_errors": [],
+   "params_ok": 4,
+   "params_total": 4,
+   "validation_ok": true
+  },
+  {
+   "category": "identity",
+   "conflict_citation_errors": [],
+   "deterministic": true,
+   "expected_issues": [],
+   "export": {
+    "fence_mismatch": 0,
+    "heading_mismatch": 0,
+    "unsafe_tokens": 0
+   },
+   "extra": [],
+   "hidden_leaks": [],
+   "id": "WH05",
+   "identity_errors": [],
+   "issues": [],
+   "lines_expected": 13,
+   "lines_matched": 13,
+   "lines_produced": 13,
+   "missing": [],
+   "mutations": [
+    {
+     "body_changed": true,
+     "draft_changed": true,
+     "expected_state": "changed",
+     "hashes_ok": true,
+     "name": "identity_confirmed",
+     "rule": "fingerprint",
+     "state": "changed",
+     "state_ok": true
+    }
+   ],
+   "own_wording_violations": 0,
+   "param_errors": [],
+   "params_ok": 3,
+   "params_total": 3,
+   "validation_ok": true
+  },
+  {
+   "category": "conflicts",
+   "conflict_citation_errors": [],
+   "deterministic": true,
+   "expected_issues": [],
+   "export": {
+    "fence_mismatch": 0,
+    "heading_mismatch": 0,
+    "unsafe_tokens": 0
+   },
+   "extra": [],
+   "hidden_leaks": [],
+   "id": "WH06",
+   "identity_errors": [],
+   "issues": [],
+   "lines_expected": 21,
+   "lines_matched": 21,
+   "lines_produced": 21,
+   "missing": [],
+   "mutations": [
+    {
+     "body_changed": true,
+     "draft_changed": true,
+     "expected_state": "source_deleted",
+     "hashes_ok": true,
+     "name": "conflict_member_deleted",
+     "rule": "missing_source",
+     "state": "source_deleted",
+     "state_ok": true
+    }
+   ],
+   "own_wording_violations": 0,
+   "param_errors": [],
+   "params_ok": 6,
+   "params_total": 6,
+   "validation_ok": true
+  },
+  {
+   "category": "window",
+   "conflict_citation_errors": [],
+   "deterministic": true,
+   "expected_issues": [],
+   "export": {
+    "fence_mismatch": 0,
+    "heading_mismatch": 0,
+    "unsafe_tokens": 0
+   },
+   "extra": [],
+   "hidden_leaks": [],
+   "id": "WH07",
+   "identity_errors": [],
+   "issues": [],
+   "lines_expected": 10,
+   "lines_matched": 10,
+   "lines_produced": 10,
+   "missing": [],
+   "mutations": [
+    {
+     "body_changed": false,
+     "draft_changed": false,
+     "expected_state": "current",
+     "hashes_ok": true,
+     "name": "edit_before_window",
+     "rule": "equal",
+     "state": "current",
+     "state_ok": true
+    },
+    {
+     "body_changed": false,
+     "draft_changed": false,
+     "expected_state": "current",
+     "hashes_ok": true,
+     "name": "edit_after_window",
+     "rule": "equal",
+     "state": "current",
+     "state_ok": true
+    },
+    {
+     "body_changed": true,
+     "draft_changed": true,
+     "expected_state": "changed",
+     "hashes_ok": true,
+     "name": "add_inside_window",
+     "rule": "fingerprint",
+     "state": "changed",
+     "state_ok": true
+    }
+   ],
+   "own_wording_violations": 0,
+   "param_errors": [],
+   "params_ok": 2,
+   "params_total": 2,
+   "validation_ok": true
+  },
+  {
+   "category": "exclusions",
+   "conflict_citation_errors": [],
+   "deterministic": true,
+   "expected_issues": [],
+   "export": {
+    "fence_mismatch": 0,
+    "heading_mismatch": 0,
+    "unsafe_tokens": 0
+   },
+   "extra": [],
+   "hidden_leaks": [],
+   "id": "WH08",
+   "identity_errors": [],
+   "issues": [],
+   "lines_expected": 12,
+   "lines_matched": 12,
+   "lines_produced": 12,
+   "missing": [],
+   "mutations": [
+    {
+     "body_changed": false,
+     "draft_changed": false,
+     "expected_state": "changed",
+     "hashes_ok": true,
+     "name": "edit_excluded_fact",
+     "rule": "fingerprint",
+     "state": "changed",
+     "state_ok": true
+    },
+    {
+     "body_changed": true,
+     "draft_changed": false,
+     "expected_state": "current",
+     "hashes_ok": true,
+     "name": "rename_document",
+     "rule": "equal",
+     "state": "current",
+     "state_ok": true
+    }
+   ],
+   "own_wording_violations": 0,
+   "param_errors": [],
+   "params_ok": 3,
+   "params_total": 3,
+   "validation_ok": true
+  },
+  {
+   "category": "hostile_strings",
+   "conflict_citation_errors": [],
+   "deterministic": true,
+   "expected_issues": [],
+   "export": {
+    "fence_mismatch": 0,
+    "heading_mismatch": 0,
+    "unsafe_tokens": 0
+   },
+   "extra": [],
+   "hidden_leaks": [],
+   "id": "WH09",
+   "identity_errors": [],
+   "issues": [],
+   "lines_expected": 12,
+   "lines_matched": 12,
+   "lines_produced": 12,
+   "missing": [],
+   "mutations": [
+    {
+     "body_changed": true,
+     "draft_changed": false,
+     "expected_state": "current",
+     "hashes_ok": true,
+     "name": "hostile_rename",
+     "rule": "equal",
+     "state": "current",
+     "state_ok": true
+    }
+   ],
+   "own_wording_violations": 0,
+   "param_errors": [],
+   "params_ok": 0,
+   "params_total": 0,
+   "validation_ok": true
+  },
+  {
+   "category": "discontinued_subset",
+   "conflict_citation_errors": [],
+   "deterministic": true,
+   "expected_issues": [],
+   "export": {
+    "fence_mismatch": 0,
+    "heading_mismatch": 0,
+    "unsafe_tokens": 0
+   },
+   "extra": [],
+   "hidden_leaks": [],
+   "id": "WH10",
+   "identity_errors": [],
+   "issues": [],
+   "lines_expected": 8,
+   "lines_matched": 8,
+   "lines_produced": 8,
+   "missing": [],
+   "mutations": [
+    {
+     "body_changed": false,
+     "draft_changed": true,
+     "expected_state": "version_changed",
+     "hashes_ok": true,
+     "name": "reference_data_changed",
+     "rule": "versions",
+     "state": "version_changed",
+     "state_ok": true
+    }
+   ],
+   "own_wording_violations": 0,
+   "param_errors": [],
+   "params_ok": 1,
+   "params_total": 1,
+   "validation_ok": true
+  },
+  {
+   "category": "validation",
+   "conflict_citation_errors": [],
+   "deterministic": true,
+   "expected_issues": [
+    "source_missing"
+   ],
+   "export": {
+    "fence_mismatch": 0,
+    "heading_mismatch": 0,
+    "unsafe_tokens": 0
+   },
+   "extra": [],
+   "hidden_leaks": [],
+   "id": "WH11",
+   "identity_errors": [],
+   "issues": [
+    "source_missing"
+   ],
+   "lines_expected": 7,
+   "lines_matched": 7,
+   "lines_produced": 7,
+   "missing": [],
+   "mutations": [],
+   "own_wording_violations": 0,
+   "param_errors": [],
+   "params_ok": 0,
+   "params_total": 0,
+   "validation_ok": true
+  }
+ ],
+ "run_at": "2026-12-09T07:57:14+00:00",
+ "split": "heldout",
+ "split_sha256": "be3001dc31e8856b9e784d860a17148414f7d58cdf4415baea4e1add59d15ded"
+}

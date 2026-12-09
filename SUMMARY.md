@@ -22,6 +22,95 @@ Only work that actually happened and was verified is recorded.
 
 ---
 
+## 2026-12-09: Project restarted; Phase 7 evaluation `agentic_workflows_v1` built and run (all targets met on dev and held-out, once); LangGraph adopted (ADR-046); migration 0006 `fact_id` fix; documentation checkpoint
+
+**Phase:** 7 (owner's instruction: build the rest of Phase 7 in one pass, tests later; from later in the day, build first, test later)
+
+### Done
+- **Status review on restart:**
+  - Phase 7 code from 2026-11-19 is uncommitted;
+  - migration 0006 is not applied;
+  - the PostgreSQL tests are written but not run;
+  - the evaluation dataset was the one remaining build item.
+  - This file has no entry for the 2026-11-19 Phase 7 implementation; PROGRESS.md and PHASE_7_PLAN.md hold its record.
+- **Built:**
+  - `evals/synthetic/workflows.py`: 11 scenario categories × dev/held-out, with hand-written gold;
+  - `evals/run_workflows.py`: build / dev / held-out once; pure, no database;
+  - the frozen `data/synthetic/agentic_workflows_v1/`.
+- **Measured:**
+  - dev: 11 scenarios, 124 lines, 16 mutations;
+  - held-out (once): 11 scenarios, 123 lines, 16 mutations;
+  - all 13 targets met, with line precision and recall, evidence-state accuracy and determinism all at 1.0;
+  - 0 leaks, 0 identity-label errors, 0 unsafe export tokens.
+- **Runner sanity check:** before the held-out run, each check caught an error planted in memory.
+- **Docs:** PHASE_7_PLAN §9, §9a and §10; PROGRESS; README status.
+- **Later the same day: LangGraph and corrections**
+  - **LangGraph orchestration** (`app/services/prep_graph.py`) with an `interrupt()`/`Command(resume=...)` human review, bound to the paused run, round and draft hash. PostgreSQL is authoritative; `InMemorySaver` is a process-local cache; tracing is refused; no LLM.
+  - **Independent review:** PASS WITH CORRECTIONS. M1 (a failed reload ended in a stale review), M2 (a recovered decision was reported as an error) and L2 (wrong error kind) were fixed. Lows L1, L3–L6 are pending; their details were not reverified during the documentation checkpoint.
+  - **Stale-decision binding:** button callbacks carry the displayed run, status, round and draft hash.
+  - **Cancellation race:** `cancel(..., expected_status=...)`, with the UI passing the displayed status. Unit, UI and PostgreSQL tests were added (T31 concurrent, T31b sequential).
+  - **Migration 0006:** the first upgrade on `medimind_test` failed (`column old.id does not exist`) and rolled back completely. The subtype guard now uses `fact_id`; T20 and the docs were fixed. 0006 is now applied to `medimind_test` only.
+  - **Test fixes:**
+    - T9b and T25 (`fact_id`);
+    - T30e (the isolation level is set before `begin()`, not by a statement after a query).
+  - **Owner-run results:**
+    - record-versions: **48 passed, 1 skipped** (T10-F: opt-in via `MEDIMIND_RUN_T10F=1`, intended as the fallback if T10 fails; T10 passed and the variable was not set to `1`, so it was skipped);
+    - restart: **11 passed, 1 failed**.
+  - **Restart failure:** a wrong test assumption. The L3 test now flips `pages.has_tables` instead of inserting a document. **Not rerun: DEFERRED.**
+  - **Documentation checkpoint:**
+    - ADR-046;
+    - ADR-043 superseded in part;
+    - ADR-012 note (amendment withdrawn);
+    - ADR-044 status;
+    - PHASE_7_PLAN §2a and status;
+    - ARCHITECTURE as-built diagram;
+    - IMPLEMENTATION_PLAN;
+    - PROGRESS;
+    - README.
+
+### Decisions
+- **Evaluation approach:** a fresh dataset frozen before its first run, with the ordering limitation stated. This was the option PHASE_7_PLAN §10 offered, taken under the owner's "build it all" instruction.
+- **Code digest:** the held-out run is tied to the dev run's code digest, so no workflow code can change in between.
+- **ADR-046 (owner, 2026-12-09):** LangGraph orchestrates appointment preparation. ADR-012 stands, ADR-043's orchestration is superseded in part, and its proposed amendment is withdrawn.
+- **Digest change accepted as a consequence:** the cancellation fix changed `appointment_prep.py`, so the evaluation digest moved from `41f0cf55…` to `adfbc07c…`.
+  - The v1 reports describe the earlier code only. v1 can't be rerun (the held-out marker exists), and its artifacts are unchanged.
+  - The `transitions.py` docstring stays stale on purpose, to avoid a further digest change.
+- **Build first, test later:** verification that has not run is recorded as DEFERRED, never as passed.
+- **L3 test, not product:** refusing an export after a new document is correct under D29. The test was changed, not the code.
+
+### Learned
+- A perfect score needs proof that the evaluator can fail. Planting errors in memory (wrong gold, an unsafe body) is a cheap way to show the checks are not vacuous.
+- An evidence change can alter the fingerprint while leaving the draft and body unchanged; an edit to an excluded fact is one example. The evaluation checks the two kinds of change separately.
+- **Keep the database authoritative and the checkpoint disposable.** That removes ADR-043's objection to LangGraph: a lost checkpoint costs a re-read, not a lost review. A resume must never trust a checkpoint it cannot match to the saved run.
+- **A compare-and-set must compare what the user saw.** Cancelling with the status read at click time, instead of the status displayed, let an old page cancel a newer review. Passing `expected_status` closes the gap, because PostgreSQL re-checks the `WHERE` clause after a blocked `UPDATE` waits (READ COMMITTED).
+- **Design docs can carry a wrong column name into code.** `OLD.id` passed `CREATE FUNCTION`, because a PL/pgSQL body is not validated until it runs. The error surfaced only when the trigger fired during the upgrade. Alembic's single transaction made the failure harmless.
+- **`SET TRANSACTION ISOLATION LEVEL` must be the transaction's first statement.** In SQLAlchemy, set it with `execution_options(isolation_level=...)` before `begin()`.
+- **"Out of scope" depends on which sections are always included.** Documents, Chronology, Review and Gaps are always in scope, and undated items pass any date window. So a new document always changes `F` and the draft.
+- **Lab review count is patient-wide:** the `lab_needs_review` header count ignores the date window, so a review-pending lab outside the window still changes `F`.
+
+### Issues / blockers
+- Same-author gold, written after the code; no owner card review. Not an independent validation.
+- Observations, not fixed:
+  - the "no medication records" gap is shown when all medications await review;
+  - "First documented" counts only within the date window;
+  - excluding a medication fact does not exclude its status question.
+- Tests not run in this pass (owner deferred).
+- **Later the same day:**
+  - **DEFERRED:**
+    - the restart suite rerun (corrected L3);
+    - the remaining integration verification;
+    - the full default suite;
+    - the browser checklist and two-tab check.
+  - **Pending:** review lows L1, L3–L6.
+  - **Not applied:** migration 0006 on `medimind`.
+  - **Evaluation coverage:** the v1 results do not cover the current code digest.
+
+### Next
+1. **Owner:** decide on the three observations. ~~and on the ADR-012 amendment (ADR-043)~~ *Resolved later the same day by ADR-046 (amendment withdrawn).*
+2. **Owner:** back up, then apply migration 0006; run the PostgreSQL tests and the default suite. *(Update: 0006 is applied to `medimind_test` and the record-version suite ran; `medimind` and the rest are still open, DEFERRED.)*
+3. **Owner:** manual browser checklist (D18); then review and commit Phase 7.
+4. **Owner:** review the documentation checkpoint. Phase 8 starts only after approval.
+
 ## 2026-11-18 (night): Phase 6 multi-document clinical intelligence implemented (ADR-042); all targets met on dev and held-out (once)
 
 **Phase:** 6 (owner's master execution prompt; autonomous within the stated approval limits)

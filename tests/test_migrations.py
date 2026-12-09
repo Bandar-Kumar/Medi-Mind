@@ -40,6 +40,14 @@ EXPECTED_ORDER = {
     "0003": ["chunks"],
     "0004": [],  # Phase 3: columns, constraints and indexes on existing tables only
     "0005": [],  # Phase 6: columns and checks on existing tables only (ADR-042)
+    "0006": [  # Phase 7 workflow (ADR-044): additive tables; functions and triggers via SQL
+        "patient_record_versions",
+        "workflow_runs",
+        "workflow_steps",
+        "workflow_reviews",
+        "workflow_drafts",
+        "workflow_exports",
+    ],
 }
 
 
@@ -69,7 +77,7 @@ def downgrade_sql() -> str:
 
 def test_linear_chain_with_a_single_head() -> None:
     script = ScriptDirectory.from_config(migrations.alembic_config())
-    assert script.get_heads() == ["0005"]
+    assert script.get_heads() == ["0006"]
     chain = {rev.revision: rev.down_revision for rev in script.walk_revisions()}
     assert chain == {
         "0001": None,
@@ -77,9 +85,10 @@ def test_linear_chain_with_a_single_head() -> None:
         "0003": "0002",
         "0004": "0003",
         "0005": "0004",
+        "0006": "0005",
     }
-    assert migrations.head_revision() == "0005"
-    assert migrations.known_revisions() == {"0001", "0002", "0003", "0004", "0005"}
+    assert migrations.head_revision() == "0006"
+    assert migrations.known_revisions() == {"0001", "0002", "0003", "0004", "0005", "0006"}
 
 
 def test_migrations_are_frozen_and_import_no_application_code() -> None:
@@ -91,6 +100,7 @@ def test_migrations_are_frozen_and_import_no_application_code() -> None:
         "0003_retrieval.py",
         "0004_extraction.py",
         "0005_clinical.py",
+        "0006_workflows.py",
     ]
     for path in files:
         tree = ast.parse(path.read_text(encoding="utf-8"))
@@ -204,7 +214,9 @@ def test_alembic_ini_has_no_database_url() -> None:
 def test_downgrade_drops_everything_in_reverse_order(downgrade_sql: str) -> None:
     dropped = re.findall(r"^DROP TABLE (\w+);", downgrade_sql, flags=re.M)
     expected = [
-        t for rev in ("0005", "0004", "0003", "0002", "0001") for t in reversed(EXPECTED_ORDER[rev])
+        t
+        for rev in ("0006", "0005", "0004", "0003", "0002", "0001")
+        for t in reversed(EXPECTED_ORDER[rev])
     ]
     assert dropped == expected
     # Alembic keeps its own version table and only removes the version row.

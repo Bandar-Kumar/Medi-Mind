@@ -20,6 +20,7 @@ import streamlit as st
 
 from app.services import clinical_records, copilot, ui_runtime
 from app.ui import texts
+from app.ui.safe_text import escape_label
 from app.ui.views import (
     DOCUMENT_KEY,
     _embedder,
@@ -34,7 +35,7 @@ PAGE_KEY = "page"
 def copilot_page(settings: Any, patient: Any) -> None:
     st.header("Copilot")
     synthetic = " (synthetic)" if patient.is_synthetic else ""
-    st.markdown(f"Answering about: **{patient.display_name}**{synthetic}")
+    st.markdown(f"Answering about: **{escape_label(patient.display_name)}**{synthetic}")
     st.caption(texts.COPILOT_NOTE)
     with st.form("copilot"):
         question = st.text_input("Ask about this patient's records", max_chars=500)
@@ -92,7 +93,9 @@ def show_clinical_answer(answer: Any) -> None:
             st.text(f"• {item.text}")
             with st.expander(f"Sources for item {index + 1}"):
                 for citation in item.citations:
-                    st.caption(f"{citation.document_name}, page {citation.page_number}")
+                    st.caption(
+                        f"{escape_label(citation.document_name)}, page {citation.page_number}"
+                    )
                     if not citation.identity_confirmed:
                         st.warning(texts.IDENTITY_UNCERTAIN)
                     st.text(citation.excerpt)
@@ -104,10 +107,11 @@ def _show_status(answer: Any) -> None:
 
 
 def _source_label(source: Any) -> str:
-    where = f"page {source.page_number} of {source.filename or 'a document'}"
+    # An expander label renders Markdown: the file name and analyte are escaped (Task 7.14a).
+    where = f"page {source.page_number} of {escape_label(source.filename or 'a document')}"
     if source.kind.value == "fact":
         date = source.effective_date.isoformat() if source.effective_date else "no date"
-        return f"[{source.source_id}] {source.analyte} · {date} · {where}"
+        return f"[{source.source_id}] {escape_label(source.analyte)} · {date} · {where}"
     date = source.document_date.isoformat() if source.document_date else "date unknown"
     return f"[{source.source_id}] passage · {date} · {where}"
 

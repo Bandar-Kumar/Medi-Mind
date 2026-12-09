@@ -51,6 +51,11 @@ evals/           datasets (dev / held-out), runners, metrics, reports
 migrations/      Alembic
 ```
 
+> **Correction (2026-12-09, ADR-046):** the `workflows/` line above is the original design. As built:
+> - `app/workflows/` holds the **pure, deterministic** appointment-preparation domain logic and imports no LangGraph;
+> - the LangGraph graph lives in **`app/services/prep_graph.py`**, the only application module allowed to import LangGraph;
+> - the workflow service is `app/services/appointment_prep.py`, not `prepare_appointment`.
+
 > **As built (2026-11-18, Phase 6; ADR-042, [PHASE_6_PLAN.md](PHASE_6_PLAN.md)):** a pure package `app/clinical/` holds Phase 6 logic:
 > - `classify` (`clinical-doctype-1`);
 > - `segments`, `medications`, `allergies` and `extract` (`clinical-rules-1`);
@@ -113,6 +118,8 @@ flowchart TD
 
 ### 4.3 Appointment preparation (LangGraph, Phase 7)
 
+**Original Phase 0 design (not the current implementation).** As built, there is no LLM drafting, no citation-retry loop, no "edits" loop back to drafting and no PDF export. The as-built graph follows this diagram.
+
 ```mermaid
 flowchart TD
     A["Select patient + date window"] --> B["Gather timeline and lab changes (SQL)"]
@@ -126,6 +133,28 @@ flowchart TD
     H -->|edits| E
     H -->|approve| I["Export PDF / Markdown"]
 ```
+
+**As built (2026-12-09; ADR-046; `app/services/prep_graph.py`):**
+
+```mermaid
+flowchart TD
+    S([START]) --> EN["enter: new run, or re-read the run from PostgreSQL"]
+    EN -->|new run| PR["prepare: one service call, start_preparation (compute-then-lock, deterministic builders, validation)"]
+    EN -->|run awaiting review| HR["human_review: interrupt() with run id, round, draft hash"]
+    EN -->|closed, re-read refused, or error| X([END])
+    PR -->|awaiting review| HR
+    PR -->|failed or refused| X
+    HR -->|"Command(resume=decision)"| VR{"validate_resume: same run, round and draft hash?"}
+    VR -->|mismatch: re-read| EN
+    VR -->|invalid decision| HR
+    VR -->|valid| AD["apply_decision: one service call (approve / reject / cancel / revise_exclusions)"]
+    AD -->|new round, or refused while still awaiting review| HR
+    AD -->|approved, rejected, cancelled, stale| X
+```
+
+Exports, the Record overview, history reads and cancelling a run still `running` call the service directly. They are not graph steps.
+
+*Known minor discrepancy:* the ASCII diagram in the `prep_graph.py` module docstring omits the invalid-decision route from `validate_resume` back to `human_review`. The diagram above includes it, matching the code. The application code is left unchanged.
 
 ## 5. Ingestion design
 
@@ -247,8 +276,37 @@ This compares dense only, +lexical, +RRF and +rerank on the dev set, then report
 
 ## 10. Workflows (LangGraph)
 
-- **Appointment preparation:** Used here because it has real state, branching, retries and a human-review interrupt (§4.3).
+- **Appointment preparation:** Used here because it has real state, branching, retries and a human-review interrupt (§4.3). *(Original design rationale. As built, there are no LLM retries; the graph's value is the review interrupt and resume, branching and decision binding.)*
 - **Record analysis:** **Deferred.** Ingestion and extraction run as a plain Python pipeline. A graph is adopted only once a concrete need for branching or review is defined (ADR-012).
+
+> **As built (2026-11-19, Phase 7; ADR-043–045, [PHASE_7_PLAN.md](PHASE_7_PLAN.md)). Historical: the orchestration line is superseded by ADR-046 (2026-12-09, below).**
+> - appointment preparation runs on a **hand-written state machine** (`app/workflows/transitions.py`); LangGraph was declined (the ADR-012 amendment is Proposed);
+> - the domain logic is pure (`app/workflows/`); the service `app/services/appointment_prep.py` owns every write; the records layer adds `app/records/workflows.py`;
+> - consistency comes from per-patient record versions maintained by database triggers (migration 0006, not applied yet), compute-then-lock with explicit READ COMMITTED, and the ordered evidence-state procedure;
+> - exports are authorised snapshots whose bytes live only in the requesting Streamlit session;
+> - the PostgreSQL tests of these guarantees are written but not yet run.
+
+**As built (2026-12-09; ADR-046, [PHASE_7_PLAN.md](PHASE_7_PLAN.md) §2a):**
+- **Orchestration:** a LangGraph graph in `app/services/prep_graph.py` (diagram in §4.3). The reviewer's pause uses `interrupt()`, and the decision resumes it with `Command(resume=...)`. A decision is accepted only for the paused run, review round and draft hash.
+- **Boundaries:**
+  - **Domain** (`app/workflows/`): pure and deterministic; no LangGraph import.
+  - **Service** (`app/services/appointment_prep.py`): validation, persistence, transactions, version locks, compare-and-set and retries. Each graph node makes one whole service call.
+  - **Records** (`app/records/workflows.py`): database access.
+  - **UI** (`app/ui/workflow_views.py`): presentation only.
+  - Architecture tests enforce the LangGraph import rule and the graph-to-service boundary.
+- **Authority:** PostgreSQL is authoritative. `InMemorySaver` is a process-local checkpoint cache. A missing or foreign checkpoint is never resumed: the graph re-reads the run from the database.
+- **Concurrency:** a per-patient lock in one process only. Across processes, the database compare-and-set and the version locks decide.
+- **Limitations:**
+  - checkpoints are lost on restart; this is by design, and the run is re-read;
+  - no cross-process graph coordination;
+  - no LLM (ADR-024 Deferred) and no LLM retry loop;
+  - Markdown export only (no PDF);
+  - exports are outside the graph;
+  - LangSmith and LangChain tracing are refused, because they could send patient data externally.
+- **Database:** migration 0006 is applied to `medimind_test` only.
+- **PostgreSQL tests:**
+  - record-versions: 48 passed, 1 skipped;
+  - restart: first run 11 passed, 1 failed (a wrong test assumption, since corrected). The rerun and the remaining integration verification are **DEFERRED**.
 
 ## 11. LLM provider abstraction
 

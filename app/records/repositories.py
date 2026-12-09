@@ -87,13 +87,15 @@ _FK_SQLSTATES = frozenset({_FOREIGN_KEY_VIOLATION, _RESTRICT_VIOLATION})
 # documents.patient_id -> patients.id (models.NAMING_CONVENTION; migration 0001). Only this
 # constraint means "unknown patient"; any other foreign-key violation propagates unchanged.
 _DOCUMENT_PATIENT_FK = "fk_documents_patient_id_patients"
-# The foreign keys that RESTRICT deleting a patient who still owns rows (migrations 0001, 0002).
-# A violation of exactly one of these means "the patient is not empty" (Task 1.8b).
+# The foreign keys that RESTRICT deleting a patient who still owns rows (migrations 0001, 0002,
+# and 0006 for workflow history: Phase 7, D6). A violation of exactly one of these means "the
+# patient is not empty" (Task 1.8b). ``patient_record_versions`` cascades instead: it is derived.
 _PATIENT_RESTRICT_FKS = frozenset(
     {
         _DOCUMENT_PATIENT_FK,
         "fk_pipeline_runs_patient_id_patients",
         "fk_conflicts_patient_id_patients",
+        "fk_workflow_runs_patient_id_patients",
     }
 )
 # documents.(supersedes_document_id, patient_id) -> documents (migration 0001, RESTRICT): a newer
@@ -440,7 +442,8 @@ def delete_patient(patient_id: uuid.UUID, *, factory: sessionmaker[Session] | No
         if not_empty:
             raise _patient_error(
                 PATIENT_NOT_EMPTY,
-                f"Patient {patient_id} still has documents, pipeline runs or conflicts",
+                f"Patient {patient_id} still has documents, pipeline runs, conflicts or "
+                "workflow history",
             )
         if deleted is None:
             raise _patient_error(PATIENT_NOT_FOUND, f"Patient {patient_id} does not exist")

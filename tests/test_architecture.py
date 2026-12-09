@@ -121,6 +121,37 @@ ALLOWED_RECORDS_NAMES: dict[str, set[str]] = {
         "list_timeline_documents",
         "list_usable_facts",
     },
+    "app.records.workflows": {  # Phase 7 service (docs/PHASE_7_PLAN.md; ADR-043-045)
+        "OK",
+        "RUN_CHANGED",
+        "VERSION_CHANGED",
+        "AuthorizedExport",
+        "DraftRecord",
+        "ExportRecord",
+        "ReviewRecord",
+        "RunRecord",
+        "StepRecord",
+        "WorkflowRecordError",
+        "add_step",
+        "approve_run",
+        "authorize_export",
+        "create_run",
+        "decide_run",
+        "delete_workflow_history",
+        "ensure_record_version",
+        "fail_run",
+        "fail_stale_running",
+        "finalize_prepare",
+        "get_draft",
+        "get_export",
+        "get_run",
+        "list_exports",
+        "list_reviews",
+        "list_runs",
+        "list_steps",
+        "mark_stale",
+        "read_record_version",
+    },
     "app.records.chunks": {
         "ALREADY_INDEXED",  # app/services/index_document.py (Milestone R1.6)
         "GATE_REFUSALS",  # the indexing gate's refusal kinds (Task 2.8)
@@ -559,3 +590,117 @@ def test_records_layer_never_imports_domain_rules() -> None:
             assert not module.startswith(("app.extraction", "app.services", "app.ingestion")), (
                 f"{path.name} imports {module}"
             )
+
+
+# --- Phase 7 workflow boundaries (docs/PHASE_7_PLAN.md §5, §10; ADR-043-045) ---------------------
+
+PUBLIC_WORKFLOW_API = frozenset(
+    {
+        "ensure_record_version",
+        "read_record_version",
+        "create_run",
+        "get_run",
+        "list_runs",
+        "add_step",
+        "list_steps",
+        "fail_run",
+        "fail_stale_running",
+        "finalize_prepare",
+        "get_draft",
+        "approve_run",
+        "decide_run",
+        "mark_stale",
+        "list_reviews",
+        "authorize_export",
+        "get_export",
+        "list_exports",
+        "delete_workflow_history",
+    }
+)
+# Tier W2 (medical-record writes) never exists in Phase 7 code (D7; no workflow writes facts).
+MEDICAL_WRITE_NAMES = frozenset(
+    {
+        "record_review_decision",
+        "review_fact",
+        "review_clinical_fact",
+        "reextract_and_supersede",
+        "record_extraction",
+        "record_clinical_extraction",
+        "delete_document",
+        "create_document",
+        "persist_parsed_pages",
+        "acknowledge_conflict",
+        "acknowledge",
+        "upload_document",
+    }
+)
+PHASE7_FILES = (
+    APP_DIR / "services" / "appointment_prep.py",
+    APP_DIR / "services" / "workflow_tools.py",
+    APP_DIR / "services" / "record_overview.py",
+    APP_DIR / "services" / "prep_graph.py",
+    APP_DIR / "records" / "workflows.py",
+    *sorted((APP_DIR / "workflows").glob("*.py")),
+)
+
+
+def test_every_workflow_repository_function_is_patient_scoped_and_reviewed() -> None:
+    from app.records import workflows
+
+    functions = {
+        name: function
+        for name, function in inspect.getmembers(workflows, inspect.isfunction)
+        if not name.startswith("_") and function.__module__ == workflows.__name__
+    }
+    assert set(functions) == PUBLIC_WORKFLOW_API
+    for name, function in functions.items():
+        assert next(iter(inspect.signature(function).parameters)) == "patient_id", name
+
+
+def test_the_workflow_repository_never_increments_versions_or_reads_evidence() -> None:
+    """Versions are incremented only by the 0006 triggers; locked functions read no evidence."""
+    source = (RECORDS_DIR / "workflows.py").read_text(encoding="utf-8")
+    assert "version + 1" not in source and "medimind_bump" not in source
+    for model in ("ExtractedFact", "Observation", "Document,", "Page,", "ReviewDecision"):
+        assert model not in source, model
+
+
+def test_workflow_domain_logic_is_pure() -> None:
+    """app/workflows/: no database, records, services, UI, network or model libraries."""
+    forbidden = ("sqlalchemy", "psycopg", "app.records", "app.services", "app.ui", "streamlit",
+                 "urllib", "http", "socket", "requests", "torch", "transformers", "docling",
+                 "app.llm", "langgraph", "langchain")  # fmt: skip
+    for path in (APP_DIR / "workflows").glob("*.py"):
+        for module in _imports(path):
+            assert not module.startswith(forbidden), f"{path.name} imports {module}"
+
+
+def test_phase7_code_never_imports_medical_record_writes() -> None:
+    for path in PHASE7_FILES:
+        tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ImportFrom):
+                for alias in node.names:
+                    assert alias.name not in MEDICAL_WRITE_NAMES, f"{path.name}: {alias.name}"
+            if isinstance(node, ast.Attribute):
+                assert node.attr not in MEDICAL_WRITE_NAMES, f"{path.name}: .{node.attr}"
+
+
+LANGGRAPH_MODULES = (APP_DIR / "services" / "prep_graph.py",)
+
+
+def test_langgraph_is_used_only_by_the_workflow_orchestration_module() -> None:
+    """LangGraph orchestrates appointment preparation in ``prep_graph`` only. LangChain
+    (models, agents, tools) is not used anywhere; the domain modules stay framework-free."""
+    for path in APP_DIR.rglob("*.py"):
+        for module in _imports(path):
+            assert not module.startswith("langchain"), f"{path.name}: {module}"
+            if path not in LANGGRAPH_MODULES:
+                assert not module.startswith("langgraph"), f"{path.name}: {module}"
+
+
+def test_the_graph_reaches_the_records_only_through_the_service() -> None:
+    """Every write, lock and validation stays in ``appointment_prep``; the graph never imports the
+    repository, the database or the evidence gateway's internals directly."""
+    for module in _imports(APP_DIR / "services" / "prep_graph.py"):
+        assert not module.startswith(("app.records", "sqlalchemy", "psycopg", "app.db")), module

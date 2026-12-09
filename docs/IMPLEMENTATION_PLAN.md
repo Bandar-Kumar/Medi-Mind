@@ -282,10 +282,28 @@ Tasks 2.1–2.5 cover the outline's "Docling spike", "upload validation", "stora
 
 ## Phase 7: LangGraph workflows (outline)
 
-- **Objective:** The appointment-preparation graph, with retries and a human-review interrupt, plus export. Record analysis only if ADR-012 is revisited.
-- **Acceptance criteria:**
+> **As implemented (2026-11-19; ADR-043–045):** an appointment-preparation workflow on a hand-written state machine (LangGraph declined; the ADR-012 amendment is Proposed). The tasks and their status are in [PHASE_7_PLAN.md](PHASE_7_PLAN.md) §9–§10: migration 0006 is not applied, the PostgreSQL tests are not run, and the evaluation dataset is not built.
+> *Superseded 2026-12-09:* the orchestration statement above (hand-written state machine, LangGraph declined, amendment Proposed) is replaced by ADR-046 below. The evaluation dataset was built on 2026-12-09.
+
+> **As implemented (2026-12-09; ADR-046):**
+> - **Orchestration:** a LangGraph graph (`app/services/prep_graph.py`) runs the appointment-preparation lifecycle, with a human-review `interrupt()`/`Command(resume=...)` bound to the paused run, round and draft hash. The domain logic in `app/workflows/` stays pure, and the service `app/services/appointment_prep.py` owns every write. There is no LLM, and no LLM retry loop; the only retries are the service's compute-then-lock attempts. Export is Markdown only and is not a graph step.
+> - **Migration 0006:** `fact_id` corrected; applied to `medimind_test` only.
+> - **PostgreSQL tests:** record-versions 48 passed, 1 skipped; restart first run 11 passed, 1 failed (L3 test assumption corrected, not rerun).
+> - Details: [PHASE_7_PLAN.md](PHASE_7_PLAN.md) §2a, §8–§10.
+
+- **Objective:** The appointment-preparation graph, with retries and a human-review interrupt, plus export. Record analysis only if ADR-012 is revisited. *(Original wording. As built, there are no LLM retries.)*
+- **Acceptance criteria** (original), with status as of 2026-12-09:
   - The graph is tested path by path, including retry exhaustion.
+    - **Path by path:** unit tests with fakes exist in `tests/test_prep_graph.py`. Full-file verification after the latest corrections is **DEFERRED / unconfirmed**.
+    - **Retry exhaustion:** there is **no LLM retry loop**, so no LLM retry exhaustion exists to test. The service's compute-then-lock retries (`records_busy` after 3 attempts) are covered by the service and record-version tests.
+    - **Across a real process restart on PostgreSQL:** **DEFERRED** (restart suite rerun).
   - Exported summaries pass citation validation.
+    - Covered for the deterministic builders by the domain and service tests and by `agentic_workflows_v1`. That evaluation was measured at the earlier code digest `41f0cf55…`; the current digest is `adfbc07c…`.
+  - Not in the original criteria, all **DEFERRED** or pending:
+    - the remaining integration verification;
+    - the full default suite;
+    - the manual browser checklist and the two-tab check;
+    - applying 0006 to `medimind`.
 
 ## Phase 8: Evaluation, security and reliability (outline)
 

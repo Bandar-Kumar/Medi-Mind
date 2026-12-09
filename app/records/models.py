@@ -1053,3 +1053,263 @@ class Chunk(Base):
         TSVECTOR, Computed("to_tsvector('simple'::regconfig, content)", persisted=True)
     )
     created_at: Mapped[dt.datetime] = _created_at()
+
+
+# --- Migration 0006_workflows (Phase 7; docs/PHASE_7_PLAN.md §11) ---------------------------------
+#
+# Workflow tables hold identifiers, codes, counts and hashes only: never medical text and never
+# export bytes (D7, D28). Version increments of ``patient_record_versions`` are made ONLY by the
+# evidence-table triggers of migration 0006 (``medimind_bump_one``); application code reads and
+# locks the rows but never increments them.
+
+
+class WorkflowStatus(StrEnum):
+    RUNNING = "running"
+    AWAITING_REVIEW = "awaiting_review"
+    APPROVED = "approved"
+    REJECTED = "rejected"
+    FAILED = "failed"
+    CANCELLED = "cancelled"
+    STALE = "stale"
+
+
+class WorkflowClosedReason(StrEnum):
+    REJECTED = "rejected"
+    CANCELLED = "cancelled"
+    VALIDATION_FAILED = "validation_failed"
+    TOOL_DENIED = "tool_denied"
+    DB_ERROR = "db_error"
+    RECORDS_BUSY = "records_busy"
+    INTERRUPTED = "interrupted"
+    EVIDENCE_CHANGED = "evidence_changed"
+    VERSION_CHANGED = "version_changed"
+    SOURCE_DELETED = "source_deleted"
+
+
+class WorkflowDecision(StrEnum):
+    APPROVE = "approve"
+    REJECT = "reject"
+    REVISE_EXCLUSIONS = "revise_exclusions"
+    CANCEL = "cancel"
+
+
+class WorkflowStepStatus(StrEnum):
+    SUCCEEDED = "succeeded"
+    FAILED = "failed"
+
+
+HASH_REGEX = "'^[0-9a-f]{64}$'"
+
+
+def _hash_check(column: str, *, nullable: bool) -> CheckConstraint:
+    rule = f"{column} ~ {HASH_REGEX}"
+    return CheckConstraint(
+        f"{column} IS NULL OR {rule}" if nullable else rule, name=f"{column}_format"
+    )
+
+
+class PatientRecordVersion(Base):
+    """One counter per patient, incremented once per evidence-changing transaction (triggers)."""
+
+    __tablename__ = "patient_record_versions"
+    __table_args__ = (CheckConstraint("version >= 0", name="version_non_negative"),)
+
+    patient_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("patients.id", ondelete="CASCADE"), primary_key=True
+    )
+    version: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    last_xact: Mapped[int | None] = mapped_column(BigInteger)  # pg_current_xact_id() as bigint
+
+
+class WorkflowRun(Base):
+    __tablename__ = "workflow_runs"
+    __table_args__ = (
+        UniqueConstraint("id", "patient_id"),
+        CheckConstraint("workflow_type IN ('appointment_prep')", name="workflow_type_values"),
+        enum_check("status", WorkflowStatus),
+        enum_check("closed_reason", WorkflowClosedReason),
+        CheckConstraint(
+            "(status IN ('rejected', 'failed', 'cancelled', 'stale')) "
+            "= (closed_reason IS NOT NULL)",
+            name="closed_reason_matches",
+        ),
+        CheckConstraint(
+            "(status IN ('approved', 'rejected', 'failed', 'cancelled', 'stale')) "
+            "= (finished_at IS NOT NULL)",
+            name="finished_at_matches",
+        ),
+        CheckConstraint("review_round >= 0", name="review_round_non_negative"),
+        CheckConstraint(
+            "record_version IS NULL OR record_version >= 0", name="record_version_non_negative"
+        ),
+        _hash_check("evidence_fingerprint", nullable=True),
+        _hash_check("included_fp", nullable=True),
+        _hash_check("excluded_fp", nullable=True),
+        _hash_check("draft_hash", nullable=True),
+        Index("ix_workflow_runs_patient_id_created_at", "patient_id", "created_at"),
+        Index(
+            "uq_workflow_runs_one_active_per_patient",
+            "patient_id",
+            unique=True,
+            postgresql_where=sql_text("status IN ('running', 'awaiting_review')"),
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = _uuid_pk()
+    patient_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("patients.id", ondelete="RESTRICT"), nullable=False
+    )
+    workflow_type: Mapped[str] = mapped_column(Text, nullable=False)
+    status: Mapped[str] = mapped_column(Text, nullable=False)
+    closed_reason: Mapped[str | None] = mapped_column(Text)
+    review_round: Mapped[int] = mapped_column(Integer, nullable=False, server_default=sql_text("0"))
+    request: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    versions: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    record_version: Mapped[int | None] = mapped_column(BigInteger)
+    evidence_fingerprint: Mapped[str | None] = mapped_column(Text)
+    included_fp: Mapped[str | None] = mapped_column(Text)
+    excluded_fp: Mapped[str | None] = mapped_column(Text)
+    section_hashes: Mapped[dict[str, Any] | None] = mapped_column(JSONB(none_as_null=True))
+    draft_hash: Mapped[str | None] = mapped_column(Text)
+    changed_sections: Mapped[list[str] | None] = mapped_column(JSONB(none_as_null=True))
+    error_kind: Mapped[str | None] = mapped_column(Text)
+    error_class: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[dt.datetime] = _created_at()
+    updated_at: Mapped[dt.datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+    finished_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+def _run_fk() -> ForeignKeyConstraint:
+    return ForeignKeyConstraint(
+        ["run_id", "patient_id"],
+        ["workflow_runs.id", "workflow_runs.patient_id"],
+        ondelete="CASCADE",
+    )
+
+
+class WorkflowStep(Base):
+    __tablename__ = "workflow_steps"
+    __table_args__ = (
+        _run_fk(),
+        UniqueConstraint("run_id", "review_round", "seq"),
+        enum_check("status", WorkflowStepStatus),
+        CheckConstraint("seq >= 0 AND attempt >= 1", name="seq_attempt_positive"),
+        CheckConstraint("duration_ms >= 0", name="duration_ms_non_negative"),
+        Index("ix_workflow_steps_patient_id", "patient_id"),
+    )
+
+    id: Mapped[uuid.UUID] = _uuid_pk()
+    run_id: Mapped[uuid.UUID] = mapped_column(Uuid, nullable=False)
+    patient_id: Mapped[uuid.UUID] = mapped_column(Uuid, nullable=False)
+    review_round: Mapped[int] = mapped_column(Integer, nullable=False)
+    seq: Mapped[int] = mapped_column(Integer, nullable=False)
+    step: Mapped[str] = mapped_column(Text, nullable=False)
+    attempt: Mapped[int] = mapped_column(Integer, nullable=False)
+    status: Mapped[str] = mapped_column(Text, nullable=False)
+    duration_ms: Mapped[int] = mapped_column(Integer, nullable=False)
+    counts: Mapped[dict[str, Any]] = mapped_column(
+        JSONB, nullable=False, server_default=sql_text("'{}'::jsonb")
+    )
+    issue_codes: Mapped[list[str]] = mapped_column(
+        JSONB, nullable=False, server_default=sql_text("'[]'::jsonb")
+    )
+    error_kind: Mapped[str | None] = mapped_column(Text)
+    error_class: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[dt.datetime] = _created_at()
+
+
+class WorkflowReview(Base):
+    """One human decision per review round (append-only at the application level)."""
+
+    __tablename__ = "workflow_reviews"
+    __table_args__ = (
+        _run_fk(),
+        UniqueConstraint("run_id", "review_round"),
+        UniqueConstraint("id", "run_id", "patient_id"),
+        enum_check("decision", WorkflowDecision),
+        CheckConstraint(
+            "(decision = 'revise_exclusions') = (exclusion_revision IS NOT NULL)",
+            name="exclusion_revision_matches",
+        ),
+        CheckConstraint(
+            "(decision = 'approve') = (record_version IS NOT NULL)",
+            name="record_version_matches",
+        ),
+        _hash_check("draft_hash", nullable=True),
+        _hash_check("evidence_fingerprint", nullable=True),
+        Index("ix_workflow_reviews_patient_id", "patient_id"),
+    )
+
+    id: Mapped[uuid.UUID] = _uuid_pk()
+    run_id: Mapped[uuid.UUID] = mapped_column(Uuid, nullable=False)
+    patient_id: Mapped[uuid.UUID] = mapped_column(Uuid, nullable=False)
+    review_round: Mapped[int] = mapped_column(Integer, nullable=False)
+    decision: Mapped[str] = mapped_column(Text, nullable=False)
+    exclusion_revision: Mapped[dict[str, Any] | None] = mapped_column(JSONB(none_as_null=True))
+    record_version: Mapped[int | None] = mapped_column(BigInteger)
+    draft_hash: Mapped[str | None] = mapped_column(Text)
+    evidence_fingerprint: Mapped[str | None] = mapped_column(Text)
+    decided_at: Mapped[dt.datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
+class WorkflowDraft(Base):
+    """A round's draft manifest: references, codes and hashes (D7: no medical text)."""
+
+    __tablename__ = "workflow_drafts"
+    __table_args__ = (
+        _run_fk(),
+        UniqueConstraint("run_id", "review_round"),
+        CheckConstraint("record_version >= 0", name="record_version_non_negative"),
+        _hash_check("draft_hash", nullable=False),
+        _hash_check("evidence_fingerprint", nullable=False),
+        Index("ix_workflow_drafts_patient_id", "patient_id"),
+    )
+
+    id: Mapped[uuid.UUID] = _uuid_pk()
+    run_id: Mapped[uuid.UUID] = mapped_column(Uuid, nullable=False)
+    patient_id: Mapped[uuid.UUID] = mapped_column(Uuid, nullable=False)
+    review_round: Mapped[int] = mapped_column(Integer, nullable=False)
+    manifest: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False)
+    record_version: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    draft_hash: Mapped[str] = mapped_column(Text, nullable=False)
+    evidence_fingerprint: Mapped[str] = mapped_column(Text, nullable=False)
+    format_version: Mapped[str] = mapped_column(Text, nullable=False)
+    created_at: Mapped[dt.datetime] = _created_at()
+
+
+class WorkflowExport(Base):
+    """An export AUTHORISATION (D26, D28, D29): never content, never a delivery record."""
+
+    __tablename__ = "workflow_exports"
+    __table_args__ = (
+        _run_fk(),
+        ForeignKeyConstraint(
+            ["approval_review_id", "run_id", "patient_id"],
+            ["workflow_reviews.id", "workflow_reviews.run_id", "workflow_reviews.patient_id"],
+            name="fk_workflow_exports_approval_review_workflow_reviews",
+            ondelete="CASCADE",
+        ),
+        CheckConstraint("record_version >= 0", name="record_version_non_negative"),
+        _hash_check("evidence_fingerprint", nullable=False),
+        _hash_check("draft_hash", nullable=False),
+        _hash_check("body_hash", nullable=False),
+        _hash_check("content_hash", nullable=False),
+        Index("ix_workflow_exports_run_id_verified_at", "run_id", "verified_at"),
+        Index("ix_workflow_exports_patient_id", "patient_id"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid, primary_key=True)  # chosen by the service
+    run_id: Mapped[uuid.UUID] = mapped_column(Uuid, nullable=False)
+    patient_id: Mapped[uuid.UUID] = mapped_column(Uuid, nullable=False)
+    approval_review_id: Mapped[uuid.UUID] = mapped_column(Uuid, nullable=False)
+    record_version: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    evidence_fingerprint: Mapped[str] = mapped_column(Text, nullable=False)
+    draft_hash: Mapped[str] = mapped_column(Text, nullable=False)
+    body_hash: Mapped[str] = mapped_column(Text, nullable=False)
+    content_hash: Mapped[str] = mapped_column(Text, nullable=False)
+    format_version: Mapped[str] = mapped_column(Text, nullable=False)
+    verified_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), nullable=False)

@@ -133,6 +133,15 @@ The prototype is single-user and runs locally (ADR-013).
 4. **Human review:** the user edits or approves the draft.
 5. The user exports it to PDF or Markdown, and every factual line keeps its citation.
 
+> **As built (2026-11-19, Phase 7; ADR-043–045):** the "Visit preparation" page.
+> 1. The user picks an optional date window and sections from a fixed list (no free-text topics).
+> 2. MediMind prepares a cited, template-worded draft (no LLM).
+> 3. The user reviews it in rounds: exclude or include items again (each change is a new round and needs a new approval), approve, reject, or cancel.
+> 4. The page shows the evidence state "as of" its check time.
+> 5. "Prepare a new export" authorises a Markdown snapshot while the records still equal the approved ones. The file is kept only in this browser session (up to 3), may be lost on refresh or restart, and MediMind does not record downloads.
+>
+> A read-only "Record overview" page shows the same sections for all dates. PDF export is not implemented (D8).
+
 ## F10. Delete data [MVP]
 1. The user deletes a document. A confirmation lists what will be removed: pages, chunks, facts and reviews.
 2. The deletion cascades. Any conflicts that depended on the document are closed.
