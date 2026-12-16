@@ -98,7 +98,7 @@ Results will be measured and reported. No targets are claimed in advance; they a
 |---|---|
 | Development machine | Windows 11, 16 GB RAM, CPU only |
 | Maximum upload size | 20 MB |
-| Maximum pages per document | 30 |
+| Maximum pages per document | 20 (`DEFAULT_MAX_PAGES` in `app/core/config.py`; corrected from 30 on 2026-12-10 to match the code, Phase 8 D6) |
 | Embeddings and reranking | Run locally on CPU (BGE-small, MiniLM cross-encoder) |
 | Heavier LLM tasks | Provider chosen by measured comparison at the start of Phase 3; **target: zero spend (free tier or local model)** (ADR-024) |
 | Cost and latency | Measured and logged per document and per question; budgets set after the Phase 3 baseline |

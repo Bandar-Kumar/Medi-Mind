@@ -246,6 +246,36 @@ def test_medication_history_is_documentary_and_never_claims_current_or_stopped()
     assert "stopped" not in rendered  # only an explicit "discontinued" mention is reported
 
 
+def _line(draft, key):
+    (line,) = [x for x in draft.lines() if x.key == key]
+    return line
+
+
+def test_first_documented_is_worded_relative_to_the_records_considered() -> None:
+    snap = snapshot()
+    draft = draft_of(snap, PrepRequest(window_start=D2))  # Fictomol m1 (D1) is outside
+    keys = {line.key for line in draft.lines()}
+    assert "fact:m1" not in keys
+    line = _line(draft, "fact:m2")
+    assert line.template_id == "med.first"  # first within the window, by design (D29 scope)
+    assert templates.render_line(line, snap.names()).endswith(
+        "First documented in the records considered for this summary on 2024-03-15"
+    )
+
+
+def test_last_documented_question_is_worded_relative_to_the_records_considered() -> None:
+    snap = snapshot()
+    draft = draft_of(snap, PrepRequest(window_end=D1))  # Fictomol m2 (D2) is outside
+    keys = {line.key for line in draft.lines()}
+    assert "question:med_status:m2" not in keys
+    question = _line(draft, "question:med_status:m1")
+    assert question.template_id == "q.med_status"
+    assert templates.render_line(question, snap.names()) == (
+        "Fictomol was last documented in the records considered for this summary on "
+        "2024-01-10. You may wish to confirm its status with your clinician"
+    )
+
+
 def test_needs_review_items_are_counted_never_shown_and_family_history_is_left_out() -> None:
     snap = snapshot()
     draft = draft_of(snap)
@@ -264,6 +294,89 @@ def test_unknown_allergy_status_is_unavailable_never_none() -> None:
     assert "gap.allergy_unknown" in gaps
     questions = [line.template_id for line in draft.section(SectionKey.QUESTIONS).lines]
     assert "q.allergy_unknown" in questions
+
+
+def _without(snap, *fact_ids):
+    return dataclasses.replace(snap, facts=tuple(f for f in snap.facts if f.id not in fact_ids))
+
+
+def _with_allergies(snap, *statuses):
+    pages = Pages()
+    added = tuple(
+        _fact(pages, f"a{i}", DOC_B, "allergy", f"Allergy: Fictocillin {i}",
+              {"substance_raw": f"Fictocillin {i}", "allergy_status": "allergic"},
+              day=D2, status=status)
+        for i, status in enumerate(statuses, start=1)
+    )  # fmt: skip
+    return dataclasses.replace(snap, facts=(*snap.facts, *added))
+
+
+def _gap(draft, section):
+    return [line for line in draft.section(SectionKey.GAPS).lines
+            if line.key == f"notice:gap:{section}"]  # fmt: skip
+
+
+def test_a_section_whose_items_all_await_review_says_so_not_none_found() -> None:
+    snap = replace_fact(replace_fact(snapshot(), "m1", review_status="needs_review"),
+                        "m2", review_status="needs_review")  # fmt: skip
+    snap = _without(snap, "m3")
+    draft = draft_of(snap)
+    assert not draft.section(SectionKey.MEDICATIONS).lines
+    (gap,) = _gap(draft, "medications")
+    assert gap.template_id == "gap.awaiting_review"
+    assert dict(gap.params)["what"] == "medication records"
+    assert "No medication records found" not in " ".join(texts(draft, snap))
+
+
+def test_a_lab_section_with_only_pending_results_says_awaiting_review() -> None:
+    snap = _without(snapshot(), "l1")  # lab_needs_review stays 1
+    draft = draft_of(snap)
+    (gap,) = _gap(draft, "labs")
+    assert gap.template_id == "gap.awaiting_review"
+
+
+def test_a_section_with_no_facts_at_all_still_says_none_found() -> None:
+    snap = _without(snapshot(), "m1", "m2", "m3", "m4")
+    draft = draft_of(snap)
+    (gap,) = _gap(draft, "medications")
+    assert gap.template_id == "gap.none"
+    assert "No medication records found" in " ".join(texts(draft, snap))
+
+
+def test_allergy_records_that_all_await_review_are_noted_not_called_undocumented() -> None:
+    snap = _with_allergies(snapshot(), "needs_review")
+    draft = draft_of(snap)
+    assert not draft.section(SectionKey.ALLERGIES).lines
+    (gap,) = _gap(draft, "allergies")  # exactly one allergy gap notice, never two
+    assert gap.template_id == "gap.awaiting_review"
+    assert dict(gap.params)["what"] == "allergy records"
+    questions = [line.template_id for line in draft.section(SectionKey.QUESTIONS).lines]
+    assert "q.allergy_unknown" not in questions
+    assert "q.review" in questions  # the pending allergy is counted there instead
+    review = draft.section(SectionKey.REVIEW)
+    counts = {dict(line.params)["what"]: dict(line.params)["count"] for line in review.lines
+              if line.template_id == "review.count"}  # fmt: skip
+    assert counts["allergy item(s)"] == "1"
+    rendered = " ".join(texts(draft, snap))
+    assert "Allergy status is not documented" not in rendered
+    assert "No allergy status is documented" not in rendered
+
+
+def test_a_documented_allergy_next_to_a_pending_one_needs_no_gap_or_unknown_question() -> None:
+    snap = _with_allergies(snapshot(), "validated", "needs_review")
+    draft = draft_of(snap)
+    assert [line.key for line in draft.section(SectionKey.ALLERGIES).lines] == ["fact:a1"]
+    assert _gap(draft, "allergies") == []
+    questions = [line.template_id for line in draft.section(SectionKey.QUESTIONS).lines]
+    assert "q.allergy_unknown" not in questions
+
+
+def test_with_no_allergy_record_at_all_the_unknown_status_wording_is_kept() -> None:
+    draft = draft_of(snapshot())
+    (gap,) = _gap(draft, "allergies")
+    assert gap.template_id == "gap.allergy_unknown"
+    questions = [line.template_id for line in draft.section(SectionKey.QUESTIONS).lines]
+    assert questions.count("q.allergy_unknown") == 1
 
 
 def test_conflicts_are_listed_with_both_sources_and_a_question() -> None:
@@ -296,6 +409,34 @@ def test_exclusions_remove_lines_keep_a_visible_count_and_never_touch_notices() 
     assert meds.excluded == 1
     assert "fact:m1" not in {line.key for line in meds.lines}
     assert meds.lines[-1].template_id == "notice.excluded"
+
+
+def test_excluding_a_medication_fact_also_excludes_its_status_question() -> None:
+    snap = snapshot()
+    assert "question:med_status:m2" in {line.key for line in draft_of(snap).lines()}
+    draft = draft_of(snap, exclusions={"fact:m2"})
+    assert "question:med_status:m2" not in {line.key for line in draft.lines()}
+    questions = draft.section(SectionKey.QUESTIONS)
+    assert questions.excluded == 1
+    assert questions.lines[-1].template_id == "notice.excluded"
+    assert draft.exclusions == frozenset({"fact:m2"})  # stored exclusions are the reviewer's own
+    assert validate_draft(draft, snap) == ()
+
+
+def test_excluding_an_earlier_record_keeps_the_status_question() -> None:
+    draft = draft_of(snapshot(), exclusions={"fact:m1"})
+    assert "question:med_status:m2" in {line.key for line in draft.lines()}
+    assert draft.section(SectionKey.QUESTIONS).excluded == 0
+
+
+def test_excluding_fact_and_question_together_gives_the_same_lines() -> None:
+    snap = snapshot()
+    alone = draft_of(snap, exclusions={"fact:m2"})
+    both = draft_of(snap, exclusions={"fact:m2", "question:med_status:m2"})
+    assert [line.key for line in alone.lines()] == [line.key for line in both.lines()]
+    assert [(s.key, s.excluded) for s in alone.sections] == [
+        (s.key, s.excluded) for s in both.sections
+    ]
 
 
 def test_exclusion_revision_algebra() -> None:
@@ -393,7 +534,7 @@ def _state(**kw):
 
 
 def test_evidence_state_examples_a_to_f() -> None:
-    other = {**VERSIONS, "templates": "templates-2"}
+    other = {**VERSIONS, "templates": "templates-1"}
     # A: unrelated insert -> version up, F equal -> current
     assert _state(current_record_version=11, mode="locked").state == EvidenceState.CURRENT
     # B and C: included or excluded change -> F differs -> changed

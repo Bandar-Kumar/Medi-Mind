@@ -24,6 +24,7 @@ from app.clinical import medications as md
 from app.clinical.lexicon import load_lexicon
 from app.clinical.versions import CLINICAL_NORMALIZER_VERSION
 from app.core.errors import DocumentProcessingError
+from app.core.logging import operation
 from app.extraction.normalize.dates import parse_date
 from app.records.clinical import get_clinical_fact, get_clinical_target
 from app.records.facts import ReviewRecord, record_review_decision
@@ -146,6 +147,7 @@ def corrected_values(
     }
 
 
+@operation("review.clinical_fact")
 def review_clinical_fact(
     patient_id: uuid.UUID,
     fact_id: uuid.UUID,

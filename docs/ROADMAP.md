@@ -59,6 +59,13 @@ These estimates will be revised with actual progress after Phase 1.
 >
 > Measured results are in [PHASE_6_EVALUATION.md](PHASE_6_EVALUATION.md). The phase gate needs the owner's approval.
 
+> **Phase 8 (2026-12-16): closed with documented deferrals** (ADR-049). It is not fully verified.
+> - **Run:** the default suite on 2026-12-14 (2,681 passed, 0 failed, 373 deselected).
+> - **Not done:** the final held-out evaluation named in the table above, the PostgreSQL integration checks, the performance profile and the dependency audit.
+> - **Gate:** the owner amended the original exit criteria ([PHASE_8_PLAN.md](PHASE_8_PLAN.md) §17a). Gates 1 and 2 below are met only as amended.
+>
+> **Phase 9 is not authorized.**
+
 ## Phase gates
 
 A phase is complete only when:

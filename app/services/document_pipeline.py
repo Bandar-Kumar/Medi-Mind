@@ -64,8 +64,11 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Final
 
+from app.core import events
 from app.core.config import Settings
 from app.core.errors import MediMindError
+from app.core.events import log_event
+from app.core.logging import log_context, operation
 from app.records.chunks import ALREADY_INDEXED, GATE_REFUSALS, NOT_PARSED
 from app.records.db import is_database_error
 from app.records.facts import ALREADY_EXTRACTED, EXTRACT_GATE_REFUSALS
@@ -166,6 +169,7 @@ class DocumentPipelineResult:
 StageCallback = Callable[[uuid.UUID, StageResult], None]
 
 
+@operation("pipeline.document")
 def run_document_pipeline(
     settings: Settings,
     parser: Parser,
@@ -188,6 +192,7 @@ def run_document_pipeline(
     return _run_stages(settings, parser, embedder, patient_id, document_id, on_stage)
 
 
+@operation("pipeline.patient")
 def run_patient_pipeline(
     settings: Settings,
     parser: Parser,
@@ -210,12 +215,13 @@ def run_patient_pipeline(
         _run_stages(settings, parser, embedder, patient_id, document.id, on_stage)
         for document in documents
     )
-    logger.info(
-        "Patient pipeline: patient_id=%s documents=%d indexed=%d with_failed_stage=%d",
-        patient_id,
-        len(results),
-        sum(result.indexed for result in results),
-        sum(any(s.status == FAILED for s in result.stages) for result in results),
+    log_event(
+        logger,
+        events.PIPELINE_FINISH,
+        patient_id=patient_id,
+        documents=len(results),
+        indexed=sum(result.indexed for result in results),
+        failed=sum(any(s.status == FAILED for s in result.stages) for result in results),
     )
     return results
 
@@ -238,17 +244,20 @@ def _run_stages(
     )
     results = []
     for stage, call in calls:
-        result = _run_stage(stage, call)
-        logger.info(
-            "Pipeline stage: document_id=%s stage=%s status=%s reason=%s error_class=%s "
-            "duration_ms=%d",
-            document_id,
-            stage,
-            result.status,
-            result.reason,
-            result.error_class,
-            result.duration_ms,
-        )
+        # One nested context per stage: the stage's own service logs inherit the correlation id.
+        with log_context(f"stage.{stage}", document_id=document_id):
+            log_event(logger, events.STAGE_START, level=logging.DEBUG, stage=stage)
+            result = _run_stage(stage, call)
+            log_event(
+                logger,
+                events.STAGE_FAIL if result.status == FAILED else events.STAGE_FINISH,
+                document_id=document_id,
+                stage=stage,
+                status=result.status,
+                reason=result.reason,
+                error_class=result.error_class,
+                duration_ms=result.duration_ms,
+            )
         results.append(result)
         if on_stage is not None:
             on_stage(document_id, result)

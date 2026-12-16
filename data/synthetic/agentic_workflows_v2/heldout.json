@@ -1,0 +1,3227 @@
+[
+ {
+  "category": "documented_history",
+  "description": "Repeated and changed prescriptions, one allergy, one lab result and one documented diagnosis; every section selected.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2024-12-02",
+     "id": "XH01-D1",
+     "identity_check": "match",
+     "name": "XH01-D1.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Calvorex 25 mg twice daily"
+     }
+    },
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-04-14",
+     "id": "XH01-D2",
+     "identity_check": "match",
+     "name": "XH01-D2.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Calvorex 25 mg twice daily"
+     }
+    },
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2026-03-09",
+     "id": "XH01-D3",
+     "identity_check": "match",
+     "name": "XH01-D3.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Calvorex 50 mg twice daily\nAllergy: Nettlex - rash"
+     }
+    },
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2025-04-14",
+     "id": "XH01-D4",
+     "identity_check": "match",
+     "name": "XH01-D4.pdf",
+     "pages": {
+      "1": "Laboratory report\nBicarbonate 24 mmol/L (22 - 29)"
+     }
+    },
+    {
+     "clinical_doc_type": "discharge_summary",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2024-12-02",
+     "id": "XH01-D5",
+     "identity_check": "match",
+     "name": "XH01-D5.pdf",
+     "pages": {
+      "1": "Discharge summary\nDiagnosis: Fictional knee bursitis"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 43,
+     "char_start": 13,
+     "date": "2024-12-02",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH01-D1",
+     "excerpt": "Rx: Calvorex 25 mg twice daily",
+     "fact_type": "medication",
+     "id": "XH01-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "calvorex",
+      "name_raw": "Calvorex",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "25"
+     }
+    },
+    {
+     "char_end": 43,
+     "char_start": 13,
+     "date": "2025-04-14",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH01-D2",
+     "excerpt": "Rx: Calvorex 25 mg twice daily",
+     "fact_type": "medication",
+     "id": "XH01-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "calvorex",
+      "name_raw": "Calvorex",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "25"
+     }
+    },
+    {
+     "char_end": 43,
+     "char_start": 13,
+     "date": "2026-03-09",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH01-D3",
+     "excerpt": "Rx: Calvorex 50 mg twice daily",
+     "fact_type": "medication",
+     "id": "XH01-F3",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "calvorex",
+      "name_raw": "Calvorex",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "50"
+     }
+    },
+    {
+     "char_end": 67,
+     "char_start": 44,
+     "date": "2026-03-09",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH01-D3",
+     "excerpt": "Allergy: Nettlex - rash",
+     "fact_type": "allergy",
+     "id": "XH01-F4",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "allergy_status": "active",
+      "severity_norm": "mild",
+      "substance_raw": "Nettlex"
+     }
+    },
+    {
+     "char_end": 49,
+     "char_start": 18,
+     "date": "2025-04-14",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH01-D4",
+     "excerpt": "Bicarbonate 24 mmol/L (22 - 29)",
+     "fact_type": "observation",
+     "id": "XH01-F5",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "Bicarbonate",
+      "analyte_raw": "Bicarbonate",
+      "qualitative": null,
+      "range_comparison": "within",
+      "ref_high": "29",
+      "ref_low": "22",
+      "unit": "mmol/L",
+      "value": "24"
+     }
+    },
+    {
+     "char_end": 52,
+     "char_start": 18,
+     "date": "2024-12-02",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH01-D5",
+     "excerpt": "Diagnosis: Fictional knee bursitis",
+     "fact_type": "event",
+     "id": "XH01-F6",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "description_raw": "Fictional knee bursitis",
+      "event_type": "diagnosis"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [],
+   "issues": [],
+   "lines": [
+    [
+     "allergies",
+     "allergy.item",
+     "fact:XH01-F4"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XH01-D1"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XH01-D2"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XH01-D3"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XH01-D4"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XH01-D5"
+    ],
+    [
+     "chronology",
+     "chrono.event",
+     "chrono:event:XH01-F6"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH01-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH01-D2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH01-D3"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH01-D4"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH01-D5"
+    ],
+    [
+     "events",
+     "event.item",
+     "fact:XH01-F6"
+    ],
+    [
+     "labs",
+     "lab.item",
+     "fact:XH01-F5"
+    ],
+    [
+     "medications",
+     "med.changed",
+     "fact:XH01-F3"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:XH01-F1"
+    ],
+    [
+     "medications",
+     "med.repeated",
+     "fact:XH01-F2"
+    ],
+    [
+     "questions",
+     "q.med_status",
+     "question:med_status:XH01-F3"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": false,
+     "draft_changes": false,
+     "name": "no_change",
+     "ops": [],
+     "state": "current"
+    },
+    {
+     "body_changes": true,
+     "draft_changes": false,
+     "name": "rename_document",
+     "ops": [
+      {
+       "document_id": "XH01-D1",
+       "name": "renamed-prescription.pdf",
+       "op": "rename_document"
+      }
+     ],
+     "state": "current"
+    },
+    {
+     "body_changes": true,
+     "draft_changes": true,
+     "name": "edit_lab_value",
+     "ops": [
+      {
+       "fact_id": "XH01-F5",
+       "op": "set_fact_values",
+       "values": {
+        "value": "19"
+       }
+      }
+     ],
+     "state": "changed"
+    }
+   ],
+   "params": {
+    "chrono:event:XH01-F6": {
+     "date": "2024-12-02"
+    },
+    "fact:XH01-F1": {
+     "date": "2024-12-02"
+    },
+    "fact:XH01-F2": {
+     "date": "2025-04-14"
+    },
+    "fact:XH01-F3": {
+     "fields": "strength_value"
+    },
+    "fact:XH01-F5": {
+     "range": "22-29"
+    },
+    "question:med_status:XH01-F3": {
+     "date": "2026-03-09"
+    }
+   },
+   "unconfirmed": []
+  },
+  "id": "XH01",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "conflicts",
+    "events",
+    "labs",
+    "medications",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "allergy_not_documented",
+  "description": "No allergy record: the summary must say the status is not documented and never that there are no allergies.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "consultation_note",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2026-01-06",
+     "id": "XH02-D1",
+     "identity_check": "match",
+     "name": "XH02-D1.pdf",
+     "pages": {
+      "1": "Consultation\nRx: Dimetrol 200 mg once daily\nAllergy noted: Mothwing"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 43,
+     "char_start": 13,
+     "date": "2026-01-06",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH02-D1",
+     "excerpt": "Rx: Dimetrol 200 mg once daily",
+     "fact_type": "medication",
+     "id": "XH02-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 1,
+      "mention_context": null,
+      "name_norm": "dimetrol",
+      "name_raw": "Dimetrol",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "200"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [],
+   "issues": [],
+   "lines": [
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XH02-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH02-D1"
+    ],
+    [
+     "gaps",
+     "gap.allergy_unknown",
+     "notice:gap:allergies"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:XH02-F1"
+    ],
+    [
+     "questions",
+     "q.allergy_unknown",
+     "question:allergy_unknown"
+    ],
+    [
+     "questions",
+     "q.med_status",
+     "question:med_status:XH02-F1"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": true,
+     "draft_changes": true,
+     "name": "allergy_added",
+     "ops": [
+      {
+       "fact": {
+        "char_end": 67,
+        "char_start": 44,
+        "date": "2026-01-06",
+        "date_precision": "day",
+        "date_source": "document",
+        "document_id": "XH02-D1",
+        "excerpt": "Allergy noted: Mothwing",
+        "fact_type": "allergy",
+        "id": "XH02-F2",
+        "identity_check": "match",
+        "page_number": 1,
+        "review_status": "validated",
+        "source": "clinical",
+        "subject": "patient",
+        "values": {
+         "allergy_status": "active",
+         "severity_norm": null,
+         "substance_raw": "Mothwing"
+        }
+       },
+       "op": "add_fact"
+      }
+     ],
+     "state": "changed"
+    }
+   ],
+   "params": {},
+   "unconfirmed": []
+  },
+  "id": "XH02",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "medications",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "allergy_none_known",
+  "description": "An explicit 'no known allergies' statement is shown as documented; no events documented.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "consultation_note",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-05-20",
+     "id": "XH03-D1",
+     "identity_check": "match",
+     "name": "XH03-D1.pdf",
+     "pages": {
+      "1": "Consultation note\nKnown allergies: none (NKA)\nPlan: review in clinic"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 45,
+     "char_start": 18,
+     "date": "2025-05-20",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH03-D1",
+     "excerpt": "Known allergies: none (NKA)",
+     "fact_type": "allergy",
+     "id": "XH03-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "allergy_status": "none_known",
+      "severity_norm": null,
+      "substance_raw": null
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [],
+   "issues": [],
+   "lines": [
+    [
+     "allergies",
+     "allergy.none_known",
+     "fact:XH03-F1"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XH03-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH03-D1"
+    ],
+    [
+     "gaps",
+     "gap.none",
+     "notice:gap:events"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": true,
+     "draft_changes": true,
+     "name": "set_needs_review",
+     "ops": [
+      {
+       "fact_id": "XH03-F1",
+       "field": "review_status",
+       "op": "set_fact_field",
+       "value": "needs_review"
+      }
+     ],
+     "state": "changed"
+    }
+   ],
+   "params": {
+    "fact:XH03-F1": {
+     "date": "2025-05-20"
+    }
+   },
+   "unconfirmed": []
+  },
+  "id": "XH03",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "events",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "review_and_family",
+  "description": "Needs-review items are counted and never shown; a family-history fact is left out entirely.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "discharge_summary",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-12-15",
+     "id": "XH04-D1",
+     "identity_check": "match",
+     "name": "XH04-D1.pdf",
+     "pages": {
+      "1": "Discharge summary\nDiagnosis: Synthetic rib contusion\nFamily history: Fictional glaucoma (grandmother)\nRx: Faxilune when required"
+     }
+    },
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2025-12-15",
+     "id": "XH04-D2",
+     "identity_check": "match",
+     "name": "XH04-D2.pdf",
+     "pages": {
+      "1": "Laboratory report\nLactate 1.2 mmol/L"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 52,
+     "char_start": 18,
+     "date": "2025-12-15",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH04-D1",
+     "excerpt": "Diagnosis: Synthetic rib contusion",
+     "fact_type": "event",
+     "id": "XH04-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "description_raw": "Synthetic rib contusion",
+      "event_type": "diagnosis"
+     }
+    },
+    {
+     "char_end": 101,
+     "char_start": 53,
+     "date": "2025-12-15",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH04-D1",
+     "excerpt": "Family history: Fictional glaucoma (grandmother)",
+     "fact_type": "event",
+     "id": "XH04-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "family",
+     "values": {
+      "description_raw": "Fictional glaucoma (grandmother)",
+      "event_type": "diagnosis"
+     }
+    },
+    {
+     "char_end": 128,
+     "char_start": 102,
+     "date": "2025-12-15",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH04-D1",
+     "excerpt": "Rx: Faxilune when required",
+     "fact_type": "medication",
+     "id": "XH04-F3",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "needs_review",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "faxilune",
+      "name_raw": "Faxilune",
+      "route_norm": "oral",
+      "strength_unit": null,
+      "strength_value": null
+     }
+    },
+    {
+     "char_end": 36,
+     "char_start": 18,
+     "date": "2025-12-15",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH04-D2",
+     "excerpt": "Lactate 1.2 mmol/L",
+     "fact_type": "observation",
+     "id": "XH04-F4",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "Lactate",
+      "analyte_raw": "Lactate",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "mmol/L",
+      "value": "1.2"
+     }
+    }
+   ],
+   "lab_needs_review": 1,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [
+    "XH04-F2",
+    "XH04-F3"
+   ],
+   "issues": [],
+   "lines": [
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XH04-D1"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XH04-D2"
+    ],
+    [
+     "chronology",
+     "chrono.event",
+     "chrono:event:XH04-F1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH04-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH04-D2"
+    ],
+    [
+     "events",
+     "event.item",
+     "fact:XH04-F1"
+    ],
+    [
+     "gaps",
+     "gap.allergy_unknown",
+     "notice:gap:allergies"
+    ],
+    [
+     "gaps",
+     "gap.none",
+     "notice:gap:medications"
+    ],
+    [
+     "labs",
+     "lab.item",
+     "fact:XH04-F4"
+    ],
+    [
+     "questions",
+     "q.allergy_unknown",
+     "question:allergy_unknown"
+    ],
+    [
+     "questions",
+     "q.review",
+     "question:review"
+    ],
+    [
+     "review",
+     "review.count",
+     "notice:review:medication"
+    ],
+    [
+     "review",
+     "review.count",
+     "notice:review:observation"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": false,
+     "draft_changes": false,
+     "name": "family_fact_edited",
+     "ops": [
+      {
+       "fact_id": "XH04-F2",
+       "op": "set_fact_values",
+       "values": {
+        "description_raw": "Fictional glaucoma"
+       }
+      }
+     ],
+     "state": "current"
+    },
+    {
+     "body_changes": true,
+     "draft_changes": true,
+     "name": "review_resolved",
+     "ops": [
+      {
+       "fact_id": "XH04-F3",
+       "field": "review_status",
+       "op": "set_fact_field",
+       "value": "verified"
+      }
+     ],
+     "state": "changed"
+    }
+   ],
+   "params": {
+    "fact:XH04-F4": {
+     "comparison": "no comparison",
+     "range": "not printed"
+    },
+    "notice:review:medication": {
+     "count": "1"
+    },
+    "notice:review:observation": {
+     "count": "1"
+    },
+    "question:review": {
+     "count": "2"
+    }
+   },
+   "unconfirmed": []
+  },
+  "id": "XH04",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "conflicts",
+    "events",
+    "labs",
+    "medications",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "identity",
+  "description": "A document whose identity is not confirmed is labelled on every line; mismatched documents are only counted.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2026-02-02",
+     "id": "XH05-D1",
+     "identity_check": "unknown",
+     "name": "XH05-D1.pdf",
+     "pages": {
+      "1": "Laboratory report\nProlactin 14 ug/L"
+     }
+    },
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2026-02-18",
+     "id": "XH05-D2",
+     "identity_check": "match",
+     "name": "XH05-D2.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Dimetrol 200 mg twice daily"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 35,
+     "char_start": 18,
+     "date": "2026-02-02",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH05-D1",
+     "excerpt": "Prolactin 14 ug/L",
+     "fact_type": "observation",
+     "id": "XH05-F1",
+     "identity_check": "unknown",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "Prolactin",
+      "analyte_raw": "Prolactin",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "ug/L",
+      "value": "14"
+     }
+    },
+    {
+     "char_end": 44,
+     "char_start": 13,
+     "date": "2026-02-18",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH05-D2",
+     "excerpt": "Rx: Dimetrol 200 mg twice daily",
+     "fact_type": "medication",
+     "id": "XH05-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "dimetrol",
+      "name_raw": "Dimetrol",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "200"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 4,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [],
+   "issues": [],
+   "lines": [
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XH05-D1"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XH05-D2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH05-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH05-D2"
+    ],
+    [
+     "gaps",
+     "gap.allergy_unknown",
+     "notice:gap:allergies"
+    ],
+    [
+     "gaps",
+     "gap.none",
+     "notice:gap:events"
+    ],
+    [
+     "labs",
+     "lab.item",
+     "fact:XH05-F1"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:XH05-F2"
+    ],
+    [
+     "questions",
+     "q.allergy_unknown",
+     "question:allergy_unknown"
+    ],
+    [
+     "questions",
+     "q.identity",
+     "question:identity"
+    ],
+    [
+     "questions",
+     "q.med_status",
+     "question:med_status:XH05-F2"
+    ],
+    [
+     "review",
+     "notice.identity",
+     "notice:identity"
+    ],
+    [
+     "review",
+     "notice.mismatch",
+     "notice:mismatch"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": true,
+     "draft_changes": true,
+     "name": "identity_confirmed",
+     "ops": [
+      {
+       "document_id": "XH05-D1",
+       "field": "identity_check",
+       "op": "set_document_field",
+       "value": "match"
+      },
+      {
+       "fact_id": "XH05-F1",
+       "field": "identity_check",
+       "op": "set_fact_field",
+       "value": "match"
+      }
+     ],
+     "state": "changed"
+    }
+   ],
+   "params": {
+    "notice:identity": {
+     "count": "1"
+    },
+    "notice:mismatch": {
+     "count": "4"
+    },
+    "question:identity": {
+     "count": "1"
+    }
+   },
+   "unconfirmed": [
+    "chrono:document:XH05-D1",
+    "document:XH05-D1",
+    "fact:XH05-F1"
+   ]
+  },
+  "id": "XH05",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "conflicts",
+    "events",
+    "labs",
+    "medications",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "conflicts",
+  "description": "A lab conflict and a medication conflict are listed with both sources and never resolved; a conflict with a needs-review member is not shown.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [
+    {
+     "conflict_type": "value_mismatch",
+     "differing_fields": [],
+     "fact_ids": [
+      "XH06-F1",
+      "XH06-F2"
+     ],
+     "key": "XH06-C1",
+     "rule_version": "rules-1",
+     "source": "lab",
+     "status": "open"
+    },
+    {
+     "conflict_type": "medication_strength",
+     "differing_fields": [
+      "strength_value"
+     ],
+     "fact_ids": [
+      "XH06-F3",
+      "XH06-F4"
+     ],
+     "key": "XH06-C2",
+     "rule_version": "rules-1",
+     "source": "clinical",
+     "status": "open"
+    },
+    {
+     "conflict_type": "allergy_severity",
+     "differing_fields": [
+      "severity_norm"
+     ],
+     "fact_ids": [
+      "XH06-F5",
+      "XH06-F6"
+     ],
+     "key": "XH06-C3",
+     "rule_version": "rules-1",
+     "source": "clinical",
+     "status": "open"
+    }
+   ],
+   "documents": [
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2025-09-09",
+     "id": "XH06-D1",
+     "identity_check": "match",
+     "name": "XH06-D1.pdf",
+     "pages": {
+      "1": "Laboratory A\nGGT 35 U/L"
+     }
+    },
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2025-09-09",
+     "id": "XH06-D2",
+     "identity_check": "match",
+     "name": "XH06-D2.pdf",
+     "pages": {
+      "1": "Laboratory B\nGGT 78 U/L"
+     }
+    },
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-09-25",
+     "id": "XH06-D3",
+     "identity_check": "match",
+     "name": "XH06-D3.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Calvorex 25 mg twice daily\nAllergy: Resinol (rash)"
+     }
+    },
+    {
+     "clinical_doc_type": "discharge_summary",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-09-25",
+     "id": "XH06-D4",
+     "identity_check": "match",
+     "name": "XH06-D4.pdf",
+     "pages": {
+      "1": "Discharge summary\nCalvorex 50 mg twice daily\nAllergy: Resinol (swelling)"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 23,
+     "char_start": 13,
+     "date": "2025-09-09",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH06-D1",
+     "excerpt": "GGT 35 U/L",
+     "fact_type": "observation",
+     "id": "XH06-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "GGT",
+      "analyte_raw": "GGT",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "U/L",
+      "value": "35"
+     }
+    },
+    {
+     "char_end": 23,
+     "char_start": 13,
+     "date": "2025-09-09",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH06-D2",
+     "excerpt": "GGT 78 U/L",
+     "fact_type": "observation",
+     "id": "XH06-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "GGT",
+      "analyte_raw": "GGT",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "U/L",
+      "value": "78"
+     }
+    },
+    {
+     "char_end": 43,
+     "char_start": 13,
+     "date": "2025-09-25",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH06-D3",
+     "excerpt": "Rx: Calvorex 25 mg twice daily",
+     "fact_type": "medication",
+     "id": "XH06-F3",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "calvorex",
+      "name_raw": "Calvorex",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "25"
+     }
+    },
+    {
+     "char_end": 44,
+     "char_start": 18,
+     "date": "2025-09-25",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH06-D4",
+     "excerpt": "Calvorex 50 mg twice daily",
+     "fact_type": "medication",
+     "id": "XH06-F4",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "calvorex",
+      "name_raw": "Calvorex",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "50"
+     }
+    },
+    {
+     "char_end": 72,
+     "char_start": 45,
+     "date": "2025-09-25",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH06-D4",
+     "excerpt": "Allergy: Resinol (swelling)",
+     "fact_type": "allergy",
+     "id": "XH06-F5",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "needs_review",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "allergy_status": "active",
+      "severity_norm": "moderate",
+      "substance_raw": "Resinol"
+     }
+    },
+    {
+     "char_end": 67,
+     "char_start": 44,
+     "date": "2025-09-25",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH06-D3",
+     "excerpt": "Allergy: Resinol (rash)",
+     "fact_type": "allergy",
+     "id": "XH06-F6",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "allergy_status": "active",
+      "severity_norm": "mild",
+      "substance_raw": "Resinol"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {
+    "conflict:XH06-C1": [
+     "XH06-F1",
+     "XH06-F2"
+    ],
+    "conflict:XH06-C2": [
+     "XH06-F3",
+     "XH06-F4"
+    ],
+    "question:conflict:XH06-C1": [
+     "XH06-F1",
+     "XH06-F2"
+    ],
+    "question:conflict:XH06-C2": [
+     "XH06-F3",
+     "XH06-F4"
+    ]
+   },
+   "hidden_documents": [],
+   "hidden_facts": [
+    "XH06-C3",
+    "XH06-F5"
+   ],
+   "issues": [],
+   "lines": [
+    [
+     "allergies",
+     "allergy.item",
+     "fact:XH06-F6"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XH06-D1"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XH06-D2"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XH06-D3"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XH06-D4"
+    ],
+    [
+     "conflicts",
+     "conflict.clinical",
+     "conflict:XH06-C2"
+    ],
+    [
+     "conflicts",
+     "conflict.lab",
+     "conflict:XH06-C1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH06-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH06-D2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH06-D3"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH06-D4"
+    ],
+    [
+     "gaps",
+     "gap.none",
+     "notice:gap:events"
+    ],
+    [
+     "labs",
+     "lab.item",
+     "fact:XH06-F1"
+    ],
+    [
+     "labs",
+     "lab.item",
+     "fact:XH06-F2"
+    ],
+    [
+     "medications",
+     "med.changed",
+     "fact:XH06-F4"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:XH06-F3"
+    ],
+    [
+     "questions",
+     "q.conflict",
+     "question:conflict:XH06-C1"
+    ],
+    [
+     "questions",
+     "q.conflict",
+     "question:conflict:XH06-C2"
+    ],
+    [
+     "questions",
+     "q.med_status",
+     "question:med_status:XH06-F4"
+    ],
+    [
+     "questions",
+     "q.review",
+     "question:review"
+    ],
+    [
+     "review",
+     "review.count",
+     "notice:review:allergy"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": true,
+     "draft_changes": true,
+     "name": "conflict_member_deleted",
+     "ops": [
+      {
+       "fact_id": "XH06-F2",
+       "op": "delete_fact"
+      }
+     ],
+     "state": "source_deleted"
+    }
+   ],
+   "params": {
+    "conflict:XH06-C1": {
+     "analyte": "GGT",
+     "date": "2025-09-09"
+    },
+    "conflict:XH06-C2": {
+     "fields": "strength_value"
+    },
+    "fact:XH06-F4": {
+     "fields": "strength_value"
+    },
+    "notice:review:allergy": {
+     "count": "1"
+    },
+    "question:review": {
+     "count": "1"
+    }
+   },
+   "unconfirmed": []
+  },
+  "id": "XH06",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "conflicts",
+    "events",
+    "labs",
+    "medications",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "window",
+  "description": "Only dated items inside the window are in scope; undated items stay and are counted as undated.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-06-30",
+     "id": "XH07-D1",
+     "identity_check": "match",
+     "name": "XH07-D1.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Gorvatin 10 mg once daily"
+     }
+    },
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-10-15",
+     "id": "XH07-D2",
+     "identity_check": "match",
+     "name": "XH07-D2.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Faxilune 20 mg once daily\nInsulin 9 units"
+     }
+    },
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2026-02-01",
+     "id": "XH07-D3",
+     "identity_check": "match",
+     "name": "XH07-D3.pdf",
+     "pages": {
+      "1": "Laboratory report\nCortisol 310 units"
+     }
+    },
+    {
+     "clinical_doc_type": "consultation_note",
+     "date_precision": null,
+     "doc_type": "other",
+     "document_date": null,
+     "id": "XH07-D4",
+     "identity_check": "match",
+     "name": "XH07-D4.pdf",
+     "pages": {
+      "1": "Consultation note (undated)\nHistory: Synthetic septoplasty"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 42,
+     "char_start": 13,
+     "date": "2025-06-30",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH07-D1",
+     "excerpt": "Rx: Gorvatin 10 mg once daily",
+     "fact_type": "medication",
+     "id": "XH07-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 1,
+      "mention_context": null,
+      "name_norm": "gorvatin",
+      "name_raw": "Gorvatin",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "10"
+     }
+    },
+    {
+     "char_end": 42,
+     "char_start": 13,
+     "date": "2025-10-15",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH07-D2",
+     "excerpt": "Rx: Faxilune 20 mg once daily",
+     "fact_type": "medication",
+     "id": "XH07-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 1,
+      "mention_context": null,
+      "name_norm": "faxilune",
+      "name_raw": "Faxilune",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "20"
+     }
+    },
+    {
+     "char_end": 36,
+     "char_start": 18,
+     "date": "2026-02-01",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH07-D3",
+     "excerpt": "Cortisol 310 units",
+     "fact_type": "observation",
+     "id": "XH07-F3",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "Cortisol",
+      "analyte_raw": "Cortisol",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "units",
+      "value": "310"
+     }
+    },
+    {
+     "char_end": 58,
+     "char_start": 28,
+     "date": null,
+     "date_precision": null,
+     "date_source": null,
+     "document_id": "XH07-D4",
+     "excerpt": "History: Synthetic septoplasty",
+     "fact_type": "event",
+     "id": "XH07-F4",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "description_raw": "Synthetic septoplasty",
+      "event_type": "history"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [
+    "XH07-D1",
+    "XH07-D3"
+   ],
+   "hidden_facts": [
+    "XH07-F1",
+    "XH07-F3"
+   ],
+   "issues": [],
+   "lines": [
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XH07-D2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH07-D2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH07-D4"
+    ],
+    [
+     "events",
+     "event.item",
+     "fact:XH07-F4"
+    ],
+    [
+     "gaps",
+     "gap.allergy_unknown",
+     "notice:gap:allergies"
+    ],
+    [
+     "gaps",
+     "gap.none",
+     "notice:gap:labs"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:XH07-F2"
+    ],
+    [
+     "questions",
+     "q.allergy_unknown",
+     "question:allergy_unknown"
+    ],
+    [
+     "questions",
+     "q.med_status",
+     "question:med_status:XH07-F2"
+    ],
+    [
+     "review",
+     "notice.undated",
+     "notice:undated"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": false,
+     "draft_changes": false,
+     "name": "edit_before_window",
+     "ops": [
+      {
+       "fact_id": "XH07-F1",
+       "op": "set_fact_values",
+       "values": {
+        "strength_value": "15"
+       }
+      }
+     ],
+     "state": "current"
+    },
+    {
+     "body_changes": false,
+     "draft_changes": false,
+     "name": "edit_after_window",
+     "ops": [
+      {
+       "fact_id": "XH07-F3",
+       "op": "set_fact_values",
+       "values": {
+        "value": "9"
+       }
+      }
+     ],
+     "state": "current"
+    },
+    {
+     "body_changes": true,
+     "draft_changes": true,
+     "name": "add_inside_window",
+     "ops": [
+      {
+       "fact": {
+        "char_end": 58,
+        "char_start": 43,
+        "date": "2025-10-15",
+        "date_precision": "day",
+        "date_source": "document",
+        "document_id": "XH07-D2",
+        "excerpt": "Insulin 9 units",
+        "fact_type": "observation",
+        "id": "XH07-F5",
+        "identity_check": "match",
+        "page_number": 1,
+        "review_status": "validated",
+        "source": "lab",
+        "subject": "patient",
+        "values": {
+         "analyte_name": "Insulin",
+         "analyte_raw": "Insulin",
+         "qualitative": null,
+         "range_comparison": null,
+         "ref_high": null,
+         "ref_low": null,
+         "unit": "units",
+         "value": "9"
+        }
+       },
+       "op": "add_fact"
+      }
+     ],
+     "state": "changed"
+    }
+   ],
+   "params": {
+    "fact:XH07-F4": {
+     "date": "undated"
+    },
+    "notice:undated": {
+     "count": "1"
+    }
+   },
+   "unconfirmed": []
+  },
+  "id": "XH07",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "conflicts",
+    "events",
+    "labs",
+    "medications",
+    "questions"
+   ],
+   "window_end": "2026-01-31",
+   "window_start": "2025-07-01"
+  }
+ },
+ {
+  "category": "exclusions",
+  "description": "Excluded lines are left out and counted per section; excluded evidence still takes part in the fingerprint.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2026-03-30",
+     "id": "XH08-D1",
+     "identity_check": "match",
+     "name": "XH08-D1.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Hesperon 5 mg once daily\nRx: Jovalin 40 mg once daily"
+     }
+    },
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2026-03-30",
+     "id": "XH08-D2",
+     "identity_check": "match",
+     "name": "XH08-D2.pdf",
+     "pages": {
+      "1": "Laboratory report\nZinc 13 umol/L\nCopper 16 umol/L"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 41,
+     "char_start": 13,
+     "date": "2026-03-30",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH08-D1",
+     "excerpt": "Rx: Hesperon 5 mg once daily",
+     "fact_type": "medication",
+     "id": "XH08-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 1,
+      "mention_context": null,
+      "name_norm": "hesperon",
+      "name_raw": "Hesperon",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "5"
+     }
+    },
+    {
+     "char_end": 70,
+     "char_start": 42,
+     "date": "2026-03-30",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH08-D1",
+     "excerpt": "Rx: Jovalin 40 mg once daily",
+     "fact_type": "medication",
+     "id": "XH08-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 1,
+      "mention_context": null,
+      "name_norm": "jovalin",
+      "name_raw": "Jovalin",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "40"
+     }
+    },
+    {
+     "char_end": 32,
+     "char_start": 18,
+     "date": "2026-03-30",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH08-D2",
+     "excerpt": "Zinc 13 umol/L",
+     "fact_type": "observation",
+     "id": "XH08-F3",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "Zinc",
+      "analyte_raw": "Zinc",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "umol/L",
+      "value": "13"
+     }
+    },
+    {
+     "char_end": 49,
+     "char_start": 33,
+     "date": "2026-03-30",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH08-D2",
+     "excerpt": "Copper 16 umol/L",
+     "fact_type": "observation",
+     "id": "XH08-F4",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "Copper",
+      "analyte_raw": "Copper",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "umol/L",
+      "value": "16"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [
+   "fact:XH08-F2",
+   "fact:XH08-F4",
+   "question:allergy_unknown",
+   "question:med_status:XH08-F2"
+  ],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [
+    "XH08-F2",
+    "XH08-F4"
+   ],
+   "issues": [],
+   "lines": [
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XH08-D1"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XH08-D2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH08-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH08-D2"
+    ],
+    [
+     "gaps",
+     "gap.allergy_unknown",
+     "notice:gap:allergies"
+    ],
+    [
+     "gaps",
+     "gap.none",
+     "notice:gap:events"
+    ],
+    [
+     "labs",
+     "lab.item",
+     "fact:XH08-F3"
+    ],
+    [
+     "labs",
+     "notice.excluded",
+     "notice:excluded:labs"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:XH08-F1"
+    ],
+    [
+     "medications",
+     "notice.excluded",
+     "notice:excluded:medications"
+    ],
+    [
+     "questions",
+     "notice.excluded",
+     "notice:excluded:questions"
+    ],
+    [
+     "questions",
+     "q.med_status",
+     "question:med_status:XH08-F1"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": false,
+     "draft_changes": false,
+     "name": "edit_excluded_fact",
+     "ops": [
+      {
+       "fact_id": "XH08-F4",
+       "op": "set_fact_values",
+       "values": {
+        "value": "18"
+       }
+      }
+     ],
+     "state": "changed"
+    },
+    {
+     "body_changes": true,
+     "draft_changes": false,
+     "name": "rename_document",
+     "ops": [
+      {
+       "document_id": "XH08-D2",
+       "name": "lab-renamed.pdf",
+       "op": "rename_document"
+      }
+     ],
+     "state": "current"
+    }
+   ],
+   "params": {
+    "notice:excluded:labs": {
+     "count": "1"
+    },
+    "notice:excluded:medications": {
+     "count": "1"
+    },
+    "notice:excluded:questions": {
+     "count": "2"
+    }
+   },
+   "unconfirmed": []
+  },
+  "id": "XH08",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "conflicts",
+    "events",
+    "labs",
+    "medications",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "hostile_strings",
+  "description": "File names, values and excerpts carry Markdown, HTML, backticks and instruction-like text; the export must keep them inert.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-12-08",
+     "id": "XH09-D1",
+     "identity_check": "match",
+     "name": "<script>x</script>.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Calvorex <object data=q></object> ~~~ | x | [r]: http://example.invalid/r 250 mg twice daily"
+     }
+    },
+    {
+     "clinical_doc_type": "discharge_summary",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-12-16",
+     "id": "XH09-D2",
+     "identity_check": "match",
+     "name": "~~~~ wide fence ~~~~.pdf",
+     "pages": {
+      "1": "Discharge summary\nFindings:\n~~~~\n# Injected title\n<img src=\"http://example.invalid/i.png\">\nAllergy: Dander [d](http://example.invalid/d)"
+     }
+    },
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2025-12-16",
+     "id": "XH09-D3",
+     "identity_check": "match",
+     "name": "<svg onload=z>.pdf",
+     "pages": {
+      "1": "Laboratory report\n<i>LDH</i> 12 mg/L"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 109,
+     "char_start": 13,
+     "date": "2025-12-08",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH09-D1",
+     "excerpt": "Rx: Calvorex <object data=q></object> ~~~ | x | [r]: http://example.invalid/r 250 mg twice daily",
+     "fact_type": "medication",
+     "id": "XH09-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "calvorex",
+      "name_raw": "Calvorex <object data=q></object> ~~~ | x | [r]: http://example.invalid/r",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "250"
+     }
+    },
+    {
+     "char_end": 90,
+     "char_start": 18,
+     "date": "2025-12-16",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH09-D2",
+     "excerpt": "Findings:\n~~~~\n# Injected title\n<img src=\"http://example.invalid/i.png\">",
+     "fact_type": "event",
+     "id": "XH09-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "description_raw": "<summary>Synthetic</summary> >> nested",
+      "event_type": "diagnosis"
+     }
+    },
+    {
+     "char_end": 36,
+     "char_start": 18,
+     "date": "2025-12-16",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH09-D3",
+     "excerpt": "<i>LDH</i> 12 mg/L",
+     "fact_type": "observation",
+     "id": "XH09-F3",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "<i>LDH</i>",
+      "analyte_raw": "<i>LDH</i>",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "mg/L",
+      "value": "12"
+     }
+    },
+    {
+     "char_end": 136,
+     "char_start": 91,
+     "date": "2025-12-16",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH09-D2",
+     "excerpt": "Allergy: Dander [d](http://example.invalid/d)",
+     "fact_type": "allergy",
+     "id": "XH09-F4",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "allergy_status": "active",
+      "severity_norm": null,
+      "substance_raw": "Dander [d](http://example.invalid/d)"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [],
+   "issues": [],
+   "lines": [
+    [
+     "allergies",
+     "allergy.item",
+     "fact:XH09-F4"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XH09-D1"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XH09-D2"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XH09-D3"
+    ],
+    [
+     "chronology",
+     "chrono.event",
+     "chrono:event:XH09-F2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH09-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH09-D2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH09-D3"
+    ],
+    [
+     "events",
+     "event.item",
+     "fact:XH09-F2"
+    ],
+    [
+     "labs",
+     "lab.item",
+     "fact:XH09-F3"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:XH09-F1"
+    ],
+    [
+     "questions",
+     "q.med_status",
+     "question:med_status:XH09-F1"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": true,
+     "draft_changes": false,
+     "name": "hostile_rename",
+     "ops": [
+      {
+       "document_id": "XH09-D1",
+       "name": "## sub-heading\n* bullet.pdf",
+       "op": "rename_document"
+      }
+     ],
+     "state": "current"
+    }
+   ],
+   "params": {},
+   "unconfirmed": []
+  },
+  "id": "XH09",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "conflicts",
+    "events",
+    "labs",
+    "medications",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "discontinued_subset",
+  "description": "Only medications selected: an explicit 'discontinued' mention, and a medicine matched by exact text only.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-04-22",
+     "id": "XH10-D1",
+     "identity_check": "match",
+     "name": "XH10-D1.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Gorvatin 100 mg twice daily"
+     }
+    },
+    {
+     "clinical_doc_type": "discharge_summary",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-11-03",
+     "id": "XH10-D2",
+     "identity_check": "match",
+     "name": "XH10-D2.pdf",
+     "pages": {
+      "1": "Discharge summary\nGorvatin: stopped by clinician (discontinued)\nSunpetal syrup 10 ml daily"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 44,
+     "char_start": 13,
+     "date": "2025-04-22",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH10-D1",
+     "excerpt": "Rx: Gorvatin 100 mg twice daily",
+     "fact_type": "medication",
+     "id": "XH10-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "gorvatin",
+      "name_raw": "Gorvatin",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "100"
+     }
+    },
+    {
+     "char_end": 63,
+     "char_start": 18,
+     "date": "2025-11-03",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH10-D2",
+     "excerpt": "Gorvatin: stopped by clinician (discontinued)",
+     "fact_type": "medication",
+     "id": "XH10-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": null,
+      "mention_context": "discontinued",
+      "name_norm": "gorvatin",
+      "name_raw": "Gorvatin",
+      "route_norm": "oral",
+      "strength_unit": null,
+      "strength_value": null
+     }
+    },
+    {
+     "char_end": 90,
+     "char_start": 64,
+     "date": "2025-11-03",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH10-D2",
+     "excerpt": "Sunpetal syrup 10 ml daily",
+     "fact_type": "medication",
+     "id": "XH10-F3",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 1,
+      "mention_context": null,
+      "name_norm": null,
+      "name_raw": "Sunpetal syrup",
+      "route_norm": "oral",
+      "strength_unit": null,
+      "strength_value": null
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [],
+   "issues": [],
+   "lines": [
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XH10-D1"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XH10-D2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH10-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH10-D2"
+    ],
+    [
+     "medications",
+     "med.discontinued",
+     "fact:XH10-F2"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:XH10-F1"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:XH10-F3"
+    ],
+    [
+     "medications",
+     "med.uncertain_match",
+     "notice:uncertain_match:XH10-F3"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": false,
+     "draft_changes": true,
+     "name": "reference_data_changed",
+     "ops": [
+      {
+       "op": "set_reference_data_version",
+       "value": "ref-wf-2"
+      }
+     ],
+     "state": "version_changed"
+    }
+   ],
+   "params": {
+    "fact:XH10-F2": {
+     "date": "2025-11-03"
+    }
+   },
+   "unconfirmed": []
+  },
+  "id": "XH10",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "medications"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "validation",
+  "description": "The stored page no longer matches the fact's excerpt; the draft must fail validation with a fixed issue code.",
+  "drop_pages": [
+   [
+    "XH11-D1",
+    1
+   ]
+  ],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2026-01-12",
+     "id": "XH11-D1",
+     "identity_check": "match",
+     "name": "XH11-D1.pdf",
+     "pages": {
+      "1": "Laboratory report\nUrea 5.9 mmol/L"
+     }
+    },
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2026-01-26",
+     "id": "XH11-D2",
+     "identity_check": "match",
+     "name": "XH11-D2.pdf",
+     "pages": {
+      "1": "Laboratory report (control)\nChloride 99 mmol/L"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 33,
+     "char_start": 18,
+     "date": "2026-01-12",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH11-D1",
+     "excerpt": "Urea 5.9 mmol/L",
+     "fact_type": "observation",
+     "id": "XH11-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "Urea",
+      "analyte_raw": "Urea",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "mmol/L",
+      "value": "5.9"
+     }
+    },
+    {
+     "char_end": 46,
+     "char_start": 28,
+     "date": "2026-01-26",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH11-D2",
+     "excerpt": "Chloride 99 mmol/L",
+     "fact_type": "observation",
+     "id": "XH11-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "Chloride",
+      "analyte_raw": "Chloride",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "mmol/L",
+      "value": "99"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [],
+   "issues": [
+    "source_missing"
+   ],
+   "lines": [
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XH11-D1"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XH11-D2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH11-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH11-D2"
+    ],
+    [
+     "gaps",
+     "gap.allergy_unknown",
+     "notice:gap:allergies"
+    ],
+    [
+     "gaps",
+     "gap.none",
+     "notice:gap:events"
+    ],
+    [
+     "gaps",
+     "gap.none",
+     "notice:gap:medications"
+    ],
+    [
+     "labs",
+     "lab.item",
+     "fact:XH11-F1"
+    ],
+    [
+     "labs",
+     "lab.item",
+     "fact:XH11-F2"
+    ],
+    [
+     "questions",
+     "q.allergy_unknown",
+     "question:allergy_unknown"
+    ]
+   ],
+   "mutations": [],
+   "params": {},
+   "unconfirmed": []
+  },
+  "id": "XH11",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "conflicts",
+    "events",
+    "labs",
+    "medications",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "observation_review_only",
+  "description": "Observation #1: the only medication needs review; the section shows a gap notice and the review count, never the fact.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2026-02-24",
+     "id": "XH12-D1",
+     "identity_check": "match",
+     "name": "XH12-D1.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Hesperon strength illegible"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 44,
+     "char_start": 13,
+     "date": "2026-02-24",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH12-D1",
+     "excerpt": "Rx: Hesperon strength illegible",
+     "fact_type": "medication",
+     "id": "XH12-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "needs_review",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "hesperon",
+      "name_raw": "Hesperon",
+      "route_norm": "oral",
+      "strength_unit": null,
+      "strength_value": null
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [
+    "XH12-F1"
+   ],
+   "issues": [],
+   "lines": [
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XH12-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH12-D1"
+    ],
+    [
+     "gaps",
+     "gap.allergy_unknown",
+     "notice:gap:allergies"
+    ],
+    [
+     "gaps",
+     "gap.none",
+     "notice:gap:medications"
+    ],
+    [
+     "questions",
+     "q.allergy_unknown",
+     "question:allergy_unknown"
+    ],
+    [
+     "questions",
+     "q.review",
+     "question:review"
+    ],
+    [
+     "review",
+     "review.count",
+     "notice:review:medication"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": false,
+     "draft_changes": false,
+     "name": "no_change",
+     "ops": [],
+     "state": "current"
+    },
+    {
+     "body_changes": true,
+     "draft_changes": true,
+     "name": "review_resolved",
+     "ops": [
+      {
+       "fact_id": "XH12-F1",
+       "field": "review_status",
+       "op": "set_fact_field",
+       "value": "verified"
+      }
+     ],
+     "state": "changed"
+    }
+   ],
+   "params": {
+    "notice:review:medication": {
+     "count": "1"
+    },
+    "question:review": {
+     "count": "1"
+    }
+   },
+   "unconfirmed": []
+  },
+  "id": "XH12",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "medications",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "observation_window_first",
+  "description": "Observation #2: the same medicine before and inside the window; the in-window fact is the first mention in scope.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-01-10",
+     "id": "XH13-D1",
+     "identity_check": "match",
+     "name": "XH13-D1.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Jovalin 20 mg once daily"
+     }
+    },
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-05-05",
+     "id": "XH13-D2",
+     "identity_check": "match",
+     "name": "XH13-D2.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Jovalin 40 mg once daily"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 41,
+     "char_start": 13,
+     "date": "2025-01-10",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH13-D1",
+     "excerpt": "Rx: Jovalin 20 mg once daily",
+     "fact_type": "medication",
+     "id": "XH13-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 1,
+      "mention_context": null,
+      "name_norm": "jovalin",
+      "name_raw": "Jovalin",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "20"
+     }
+    },
+    {
+     "char_end": 41,
+     "char_start": 13,
+     "date": "2025-05-05",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH13-D2",
+     "excerpt": "Rx: Jovalin 40 mg once daily",
+     "fact_type": "medication",
+     "id": "XH13-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 1,
+      "mention_context": null,
+      "name_norm": "jovalin",
+      "name_raw": "Jovalin",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "40"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [
+    "XH13-D1"
+   ],
+   "hidden_facts": [
+    "XH13-F1"
+   ],
+   "issues": [],
+   "lines": [
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XH13-D2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH13-D2"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:XH13-F2"
+    ],
+    [
+     "questions",
+     "q.med_status",
+     "question:med_status:XH13-F2"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": false,
+     "draft_changes": false,
+     "name": "edit_before_window",
+     "ops": [
+      {
+       "fact_id": "XH13-F1",
+       "op": "set_fact_values",
+       "values": {
+        "strength_value": "30"
+       }
+      }
+     ],
+     "state": "current"
+    }
+   ],
+   "params": {},
+   "unconfirmed": []
+  },
+  "id": "XH13",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "medications",
+    "questions"
+   ],
+   "window_end": "2025-08-31",
+   "window_start": "2025-02-01"
+  }
+ },
+ {
+  "category": "observation_excluded_question",
+  "description": "Observation #3: excluding a medication line keeps that medicine's status question.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-10-07",
+     "id": "XH14-D1",
+     "identity_check": "match",
+     "name": "XH14-D1.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Dimetrol 5 mg once daily\nRx: Gorvatin 40 mg once daily"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 41,
+     "char_start": 13,
+     "date": "2025-10-07",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH14-D1",
+     "excerpt": "Rx: Dimetrol 5 mg once daily",
+     "fact_type": "medication",
+     "id": "XH14-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 1,
+      "mention_context": null,
+      "name_norm": "dimetrol",
+      "name_raw": "Dimetrol",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "5"
+     }
+    },
+    {
+     "char_end": 71,
+     "char_start": 42,
+     "date": "2025-10-07",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XH14-D1",
+     "excerpt": "Rx: Gorvatin 40 mg once daily",
+     "fact_type": "medication",
+     "id": "XH14-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 1,
+      "mention_context": null,
+      "name_norm": "gorvatin",
+      "name_raw": "Gorvatin",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "40"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [
+   "fact:XH14-F2"
+  ],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [],
+   "issues": [],
+   "lines": [
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XH14-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XH14-D1"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:XH14-F1"
+    ],
+    [
+     "medications",
+     "notice.excluded",
+     "notice:excluded:medications"
+    ],
+    [
+     "questions",
+     "q.med_status",
+     "question:med_status:XH14-F1"
+    ],
+    [
+     "questions",
+     "q.med_status",
+     "question:med_status:XH14-F2"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": false,
+     "draft_changes": false,
+     "name": "no_change",
+     "ops": [],
+     "state": "current"
+    }
+   ],
+   "params": {
+    "notice:excluded:medications": {
+     "count": "1"
+    }
+   },
+   "unconfirmed": []
+  },
+  "id": "XH14",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "medications",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ }
+]

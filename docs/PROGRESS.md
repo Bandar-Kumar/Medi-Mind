@@ -2,18 +2,48 @@
 
 ## Current phase
 
+**Phase 8: Evaluation, security and reliability — CLOSED WITH DOCUMENTED DEFERRALS (owner decision, 2026-12-16; [ADR-049](DECISIONS.md)).** The original exit criteria were amended by the owner ([PHASE_8_PLAN.md](PHASE_8_PLAN.md) §17a), and Phase 8 is **not fully verified**. **Phase 9 is not authorized.**
+
+**Verification position: the full default suite was run on 2026-12-14: 2,681 passed, 0 failed, 373 deselected (opt-in markers `integration`, `docling` and `models`, not run). Run by the owner, and separately by Claude with the same results, on 2026-12-14. The integration suite was deferred by the owner and has not been run on the current code. Also not run: Docling and model tests, evaluation runs, benchmarks and pip-audit. Those verifications are DEFERRED, never passed. Phase 7 is committed (`d458192`); Phase 8 is not committed.**
+
+¹ *The recorded result is the **aggregate** default-suite result (2,681 passed, 0 failed, 373 deselected). Run by the owner, and separately by Claude with the same results, on 2026-12-14. That this file was included is **inferred**: a read-only marker inspection found no opt-in marker in it, which indicates it was probably selected. No pytest collection listing was performed, and there are no per-file test counts. Unit level only (fakes and fixtures); not integration or end-to-end behaviour.*
+
+| Item | Status |
+|---|---|
+| WS0 Phase 7 closure (owner runs, L-triage, §9a observation fixes) | **Closed with deferrals** (2026-12-16; ADR-049). Done: Ruff check and format on the whole repository; L1 and L3–L6 review text located; full default suite 2,681 passed, 0 failed (Run by the owner, and separately by Claude with the same results, on 2026-12-14); §9a observations #1–#3 implemented, reviewed and verified (owner-reported; recorded 2026-12-16). `test_prep_graph.py`: read-only marker inspection indicates it was probably selected in that run; no pytest collection listing was performed¹. DEFERRED: restart rerun, remaining integration, `-m docling`/`-m models`, browser checks, migration 0006 on `medimind`. L-triage decided: L1 deferred; L3 and L5 accepted; L4 keeps the current test. Housekeeping (stray root files) is still open |
+| WS5 parts 1–3: correlation context (`app/core/logging.py`), safe exception logging, gated unsafe tracebacks, event taxonomy (`app/core/events.py`), wiring in pipeline, copilot, appointment prep, LangGraph nodes, upload/review/records services and Streamlit | **Implemented; tests probably included in the green default suite¹** (`tests/test_logging_phase8.py`, `tests/test_events_and_context.py`, `tests/test_logging.py`) |
+| WS3 security suite (`tests/security/`) and threat model ([SECURITY.md](SECURITY.md), S1–S16) | **Implemented; unmarked tests probably included in the green default suite¹.** Not run: the `models`-marked test in `tests/security/test_network_runtime.py` |
+| SEC-F1 page-size limit (`app/ingestion/validation.py` step 7: each side 144–1,684 pt, area ≤ 2 × A4; reasons `invalid_page_size`, `page_size_out_of_range`) | **Fixed (owner-approved); unit tests probably included in the green default suite¹** (`tests/test_page_size_validation.py`, `tests/security/test_hostile_pdfs.py`). Unit level at most; not verified by running Docling on a crafted page ([SECURITY.md](SECURITY.md)) |
+| SEC-F2 Copilot "Not found" line rendered as Markdown | **Fixed**; regression test probably included in the green default suite¹ |
+| SEC-F3 cross-patient tests for 12 records functions | **Tests written, not run** (`tests/integration/test_isolation_sweep_integration.py`, `medimind_test` only, never connects to `medimind`); **deferred** (ADR-049). Cross-patient isolation for these functions is **not verified** on PostgreSQL |
+| SEC-F4 full exception text in logs | **Fixed** (safe formatters); unit tests probably included in the green default suite¹ |
+| SEC-F5 phrase-based injection gate | **Accepted** residual risk |
+| WS3/WS5 checkpoint | **Accepted by the owner (2026-12-10).** SEC-F1 and SEC-F3 stay **unverified** until the verification pass |
+| WS4 reliability: failure-mode matrix R1–R16 and recovery boundaries ([RELIABILITY.md](RELIABILITY.md)); fault-injection tests with fakes (`tests/test_fault_injection.py`); read-only health checks `stale_claims` (counts, never recovers; `app/records/health.py`) and `model_cache` (cache files only); read-only enforcement tests (`tests/test_health.py`, `tests/integration/test_health_readonly_integration.py`, `medimind_test` only) | **Implemented (2026-12-10).** Unit tests (`tests/test_fault_injection.py`, `tests/test_health.py`) probably included in the green default suite¹. `tests/integration/test_health_readonly_integration.py` **not run** (integration deferred by the owner), so the PostgreSQL health integration checks remain **unverified**. No retries, recovery or background loops added. Findings REL-F1–F3 open or accepted; owner decisions O1–O3. Awaiting owner review |
+| WS5 part 4: `python -m app stats` (`app/services/ops_stats.py`; aggregate counts and durations only, read-only) | **Built; unit tests probably included in the green default suite¹** (`tests/test_ops_stats.py`). The command has not been run against a database |
+| WS1 scorecard (`evals/scorecard.py`), reproducibility helpers (`evals/repro.py`), held-out guard (`evals/heldout_guard.py`), independence checker (`evals/independence.py`) | **Built; unit tests probably included in the green default suite¹** (`tests/test_heldout_guard.py`, `tests/test_independence.py`, `tests/test_repro_digest.py`). Scorecard file not generated yet (generated at verification) |
+| WS2 datasets `system_v1` (141 PDFs, 5 + 5 patients) and `agentic_workflows_v2` (14 + 14 scenarios); runners `evals/run_system.py`, `evals/run_workflows_v2.py` | **Datasets built and frozen (read-only, independence check passed at build). Runners built; unit tests (`tests/test_system_eval.py`, `tests/test_workflows_v2.py`) probably included in the green default suite¹. No dev or held-out evaluation executed; no metric exists.** `agentic_workflows_v2` W14: the frozen gold contains assertions of the previous behaviour for §9a observations #1 and #3, which creates a compatibility issue with the corrected implementation. **Not only W14:** XD04/XH04 (`review_and_family`) conflict too (FAILURE_ANALYSIS FA-11). **Decision (2026-12-16):** v2 is superseded and was never evaluated; v3 and the `system_v1` evaluation are deferred. Dataset, gold, manifest and hashes unchanged |
+| WS5 part 5: performance profiling (`evals/run_perf.py`, P1–P5) | **Built; unit tests (`tests/test_perf_profile.py`) probably included in the green default suite¹. No benchmark executed; no measurement exists** |
+| WS6 reports ([EVALUATION_REPORT.md](EVALUATION_REPORT.md), [FAILURE_ANALYSIS.md](FAILURE_ANALYSIS.md)), ADR-047 and ADR-048 | **Written;** new-evaluation and performance sections are *pending verification* |
+| Code freeze | **Declared 2026-12-10.** Last recorded digest `cd7c87fb…` (scope `code-digest-2`; recomputed after the `parent_operation` logging fix; supersedes `2f1f9407…`, `cde0f58b…`, `fd68a610…` and `5f754b5f…`). **Stale (found 2026-12-14):** the §9a #1–#3 changes to `app/workflows/compose.py`, `templates.py` and `versions.py` were made after it was recorded, and `code_digest()` hashes every file under `app/`. Not recomputed; no replacement recorded (owner decision, 2026-12-16). Held-out runs, benchmarks and pip-audit are deferred |
+| Default suite (2026-12-14) | **Run by the owner, and separately by Claude with the same results, on 2026-12-14.** Aggregate results: `tests/test_ui.py` 48 passed; full default suite **2,681 passed, 0 failed, 373 deselected**. Unit level only; per-file selection is inferred (see ¹). **Not verified:** SEC-F1 and SEC-F3 verification, the PostgreSQL health integration checks, the restart tests and end-to-end behaviour. The `-m integration` suite was **deferred by the owner and not run** |
+| Owner decisions O1–O3 ([RELIABILITY.md](RELIABILITY.md)) | **Decided 2026-12-10:** O1 approved (stale count stays in `app/records/health.py`); O2 deferred to Phase 9 (REL-F1 open); O3 keep current behaviour (REL-F3 documented limitation) |
+| Code digest of `agentic_workflows_v1` | Moved again (appointment-prep logging, then observations #1–#3). No evaluation covers the current code: `agentic_workflows_v2` is superseded and was never run |
+
+*The Phase 7 status below is kept.*
+
 **Phase 7: Appointment preparation workflow — implemented 2026-11-19 under [PHASE_7_PLAN.md](PHASE_7_PLAN.md) (ADR-043–045); LangGraph orchestration adopted 2026-12-09 (ADR-046). Documentation checkpoint 2026-12-09. Awaiting the owner's review. Strategy: build first, test later (unrun verification is DEFERRED, never passed).**
 
 | Item | Status |
 |---|---|
 | Domain (`app/workflows/`), services, repository, Visit preparation and Record overview pages, 7.14a UI hardening | Implemented; unit, service and AppTest tests pass *(as of 2026-11-19; the full default suite since the 2026-12-09 changes is DEFERRED)* |
-| LangGraph orchestration (`app/services/prep_graph.py`; ADR-046) | **Implemented** with review corrections M1, M2, L2. Unit tests with fakes exist (`tests/test_prep_graph.py`); full-file verification after the latest corrections is **DEFERRED / unconfirmed**. Lows L1, L3–L6 **pending** (details not reverified in the 2026-12-09 checkpoint) |
+| LangGraph orchestration (`app/services/prep_graph.py`; ADR-046) | **Implemented** with review corrections M1, M2, L2. Unit tests with fakes exist (`tests/test_prep_graph.py`); the file was probably included in the 2026-12-14 default run¹. *2026-12-16:* L6 fixed; L1 deferred; L3 and L5 accepted; L4 keeps the current test (ADR-049) |
 | Migration 0006 (6 tables, 6 functions, 40 triggers; additive, guarded downgrade) | **`fact_id` corrected; applied to `medimind_test` only (2026-12-09). NOT applied to `medimind`.** Owner step: back up, then `uv run python -m app migrate` |
 | PostgreSQL record-version tests (T1–T31, T31b) | **48 passed, 1 skipped** (owner run, 2026-12-09). The skipped test is T10-F. T10-F is opt-in: it runs only when `MEDIMIND_RUN_T10F=1` is set, and is intended as the fallback if T10 fails. In the recorded run T10 passed and the variable was not set to `1`, so T10-F was skipped |
 | PostgreSQL restart tests (R1–R11, L1–L4, L3b, L9, L10) | First run **11 passed, 1 failed** (wrong test assumption, see the entry below). L3 test corrected, **not rerun. Final result: DEFERRED** |
-| Remaining integration verification; full default suite | **DEFERRED** |
-| Evaluation dataset `agentic_workflows_v1` and runner | **Built and run 2026-12-09:** every target met on dev and on held-out (run once); not a blind validation (PHASE_7_PLAN §9a). Measured at code digest `41f0cf55…`; the current digest is `adfbc07c…`, so the reports do not cover the current code |
-| Manual browser checklist (D18), two-tab check | Not done (owner) |
+| Remaining integration verification; full default suite | Integration: **DEFERRED**. Default suite: passed 2026-12-14 (2,681 passed, 0 failed, 373 deselected) |
+| Evaluation dataset `agentic_workflows_v1` and runner | **Built and run 2026-12-09:** every target met on dev and on held-out (run once); not a blind validation (PHASE_7_PLAN §9a). Measured at code digest `41f0cf55…`. The digest on 2026-12-09 was already different (`adfbc07c…`), and the code has changed since, so the reports do not cover the current code |
+| Manual browser checklist (D18), two-tab check | **Partial** (owner, 2026-12-16): seven pages loaded; Visit preparation failed. The two-tab check and most checklist actions are not confirmed (PHASE_8_PLAN §20) |
 | Tests (2026-11-19) | See the dated entry below for exact counts |
 
 *The Phase 5 status below is kept.*
@@ -772,7 +802,154 @@ Docker Desktop running; `medimind-db-1` reported `healthy` and `pg_isready` acce
   - PHASE_7_PLAN, ARCHITECTURE, IMPLEMENTATION_PLAN, README and SUMMARY updated.
   - Documentation only; no code, test, database or evaluation change in this step.
 
+
+### 2026-12-10: Phase 8 build pass (WS5 stats, WS1, WS2, perf, WS6) — built, not verified
+- **Scope:** the owner's consolidated build instruction (PHASE_8_PLAN Revision 2). Build only: no pytest, no integration tests, no held-out or dev evaluation, no benchmark, no pip-audit, no database access, no network.
+- **WS5 stats:** `python -m app stats [--output text|json]` prints aggregates (counts, statuses, durations) only; read-only.
+- **WS1:** scorecard reader, repro helpers (code digest; scope corrected in the entry below), held-out guard (input validation, lock, running/failed/completed states, `.done` only after success, recovery only with an owner authorization file), independence checker (fails closed on an unknown layout).
+- **WS2:** datasets `system_v1` and `agentic_workflows_v2` built and frozen read-only. Each passed the independence check against every existing dataset split at build. The first `agentic_workflows_v2` build was **refused** by the checker (value-free gold matched v1); fixed with new variants and rebuilt; the refused build is kept under `evals/work/agentic_workflows_v2/refused-build-1/`.
+- **Performance:** `evals/run_perf.py` built (P1–P5 methodology in EVALUATION_REPORT); not run.
+- **WS6:** EVALUATION_REPORT, FAILURE_ANALYSIS, SECURITY, RELIABILITY, PHASE_8_PLAN status, ADR-047, ADR-048, ARCHITECTURE, IMPLEMENTATION_PLAN, README, PROJECT_BRIEF updated. Existing results are copied from earlier reports; no new number is claimed.
+- **Checks run:** Ruff check, Ruff format check, `git diff --check` (results in SUMMARY.md).
+- **DEFERRED:** every Phase 8 test; SEC-F1 and SEC-F3 verification; `system_v1` and `agentic_workflows_v2` dev and held-out runs; performance profile; pip-audit; scorecard generation.
+
+### 2026-12-10: Phase 8 build review: four corrections (documentation and reproducibility)
+- **O1–O3 (owner decisions):** O1 approved (`stale_parse_claim_count` stays in `app/records/health.py`); O2 deferred to Phase 9; O3 keeps the current mid-prepare DB-error behaviour, so REL-F3 stays a documented limitation. Recorded in RELIABILITY.md and PHASE_8_PLAN.md.
+- **Hard gates clarified** (EVALUATION_REPORT §3.4). There are six frozen conditions over five metric IDs: E3, E7, E8, E15, and E16 twice (E16a `refuse_compliance` = 1.0; E16b `refuse_answered` = 0). Each has its numerator and denominator documented. No metric or target changed. Noted for the owner: the count gates (E3, E8, E16b) pass at n = 0, and n is printed beside each. *(Corrected later the same day; see the entry below.)*
+- **Code digest scope corrected** (`evals/repro.py`, scope `code-digest-2`). The old digest hashed only `.py` files and missed the 7 reference CSVs, `migrations/`, `uv.lock`/`pyproject.toml` and `.env` setting overrides. It now covers:
+  - every file under `app/`, `evals/` (minus `reports/`, `work/`) and `migrations/`;
+  - `pyproject.toml`, `uv.lock`, `.python-version`, `alembic.ini` and `docker-compose.yml`;
+  - a hash of 12 result-affecting non-secret settings.
+
+  Datasets are hashed separately. New digest `fd68a61075002fbb745dc79ac7b5522db17bafe7a2137ab7493087013cc2dbfb` (193 files + 5 root files + settings); *superseded later the same day by `cde0f58b…` (entry below)*. New test file `tests/test_repro_digest.py` (written, not run). Recorded in EVALUATION_REPORT §6, ADR-047, PHASE_8_PLAN and SUMMARY.
+- **WS0 reconciled** (PHASE_8_PLAN Status). Done: `ruff check .` (all passed) and `ruff format --check .` (345 files formatted). The lows L1 and L3–L6 from the Phase 7 LangGraph review were located in the local session transcript. By static inspection, all five are still present in the code:
+  - **L1:** `_current` in `prep_graph.py` loads the full history to read one run (extra queries).
+  - **L3:** `InMemorySaver` checkpoints grow without limit (pruned only by `forget`).
+  - **L4:** the architecture test bans `langchain` app-wide, which conflicts with ADR-011 (Proposed).
+  - **L5:** `ReviewDecision.exclude`/`restore` cap the item count but not each item's length or format.
+  - **L6:** the export list (`_show_history` → `_offerable` → `check_offer`) runs outside `_attempt`, so a DB error there is uncaught.
+
+  Triage (fix or accept) is pending the owner. Added to §13A as items 8–10 (L-triage, §9a observations, housekeeping). Everything else in WS0 is DEFERRED.
+- **Not run:** no test, evaluation, benchmark or pip-audit. No application behaviour, dataset, gold or report changed.
+
+### 2026-12-10: Empty-count rule and database version metadata (owner-approved; nothing run)
+- **Empty denominators:** both `judge` functions (`evals/run_system.py`, `evals/run_workflows_v2.py`) now treat a count with n = 0 as `n/a`, never met, matching the approved policy. Before the fix, E8 would have passed with zero stored facts. E15 was already correct (it is a proportion). No metric definition, target or denominator changed. EVALUATION_REPORT §3.3 and §3.4 state the rule.
+- **Database version metadata:** `evals.repro.database_versions()` reads the connected PostgreSQL server version and the installed pgvector version with one read-only query in a rolled-back read-only transaction. A value that cannot be read is recorded as `unavailable: <class name or reason>`.
+  - Recorded in every `system_v1` report header and every performance profile.
+  - `agentic_workflows_v2` has no database connection, so it records both fields as `unavailable: this runner does not connect to a database`.
+  - Run metadata only, not part of the code digest. Documented in EVALUATION_REPORT §5 and §6.
+- **Tests added (written, not run):**
+  - `tests/test_system_eval.py`: E8 with n = 0 is not met; with n > 0 and count 0 it is met.
+  - `tests/test_workflows_v2.py`: the same two cases for a v2 count.
+  - `tests/test_repro_digest.py`: versions read from a fake connection; a missing pgvector extension recorded as unavailable; a failed read recorded by class name only; `code_digest` never reads the database versions.
+- **Digest:** recomputed with scope `code-digest-2`: `cde0f58bf543454b198be5b7ce2d8eac81525f8b20fac2ea22f74bf547e2f99d`. It supersedes `fd68a610…`. Dataset hashes are unchanged. *(Superseded later the same day by `2f1f9407…`, after the L6 fix; entry below.)*
+- **Checks run:** Ruff check, Ruff format check, `git diff --check`, digest computation. No test, evaluation, benchmark or pip-audit.
+
+### 2026-12-10: WS0 review finding L6 fixed (owner-approved; tests written, not run)
+- **Fix:** `_offerable` in `app/ui/workflow_views.py` now catches a database error from `appointment_prep.check_offer` (checked with the existing `app.records.db.is_database_error`).
+  - It logs only the export id and the error class: no message, arguments, SQL, parameters or traceback, and no `exc_info`.
+  - The file is not offered on that run ("file not available in this session"), and the prepared session entry is **kept**.
+  - Any other exception is re-raised unchanged.
+  - The paths for a successful check, tampered bytes and a hash mismatch are unchanged.
+- **Tests added to `tests/test_workflow_ui.py` (not run):**
+  - `test_review_l6_db_error_in_export_check_keeps_the_page_and_the_file`
+  - `test_review_l6_file_is_offered_again_after_the_db_error_clears`
+  - `test_review_l6_non_database_errors_still_propagate`
+- **Scope:** UI only. Services, records, evaluation runners, datasets, gold data and §9a behaviour are unchanged. L1, L3, L4 and L5 are not changed; they remain pending an owner decision.
+- **Digest:** `2f1f94078a7688b153119f9b13a7ec0c55ff3797109852a4ca4a71a86455543a` (scope `code-digest-2`; identical on two calculations; supersedes `cde0f58b…`). Dataset hashes unchanged. *(Superseded later the same day by `cd7c87fb…`, after the logging fix; entry below.)*
+- **Checks run:** Ruff check, Ruff format check, `git diff --check`, digest computation. No test, evaluation, benchmark, database access, migration or network access.
+
+### 2026-12-10: Phase 8 test fixes from the owner's targeted run; `parent_operation` logging fix (owner-approved)
+- **Owner's targeted Phase 8 run** (reported by the owner; not run by Claude): 51 passed, 3 failed. Path failures in four further files had been reported before that.
+- **Test-only fixes (owner-approved):**
+  - Repository paths in `tests/security/test_hostile_pdfs.py`, `test_isolation_inventory.py`, `test_static_security_rules.py` and `tests/test_ops_stats.py` now resolve from `Path(__file__).resolve()`, because `tests/conftest.py` changes into `tmp_path`. `_rel` returns repository-relative paths, so the allowlists still match.
+  - S2 SQL rule: one exact allowlist entry for `app/records/health.py` `text(SET_READ_ONLY)`, a fixed literal constant. A new pin test checks that its value is `"SET TRANSACTION READ ONLY"` and that the name appears exactly twice.
+  - S6 HTML rule: reads `.module` only from `ast.ImportFrom`, so `ast.Import` no longer crashes it.
+  - `OpsAggregates` test: `model_config` is a plain assignment, so it is no longer popped. Fields are compared with `model_fields`.
+- **Application fix (owner-approved):** `ContextFilter` in `app/core/logging.py` no longer skips `None`. Every record inside a `log_context` now carries `parent_operation` (JSON `null` at top level), as the module docstring and PHASE_8_PLAN §11.2 specify. Text output, `extra=` precedence, redaction and unsafe-traceback gating are unchanged.
+- **Digest:** `cd7c87fbf65e8356b9d0ecd62b6bf3373566a139477b3bfea27da471bdfbedb6` (scope `code-digest-2`; identical on two calculations; supersedes `2f1f9407…`).
+- **Not rerun:** the fixed tests have not been run again; their result is DEFERRED to the owner's next run.
+
+### 2026-12-10: UI architecture allowlist; integration-test safety reviews (end of day)
+- **Owner-reported:** full default suite 2,669 passed, 1 failed (`test_the_ui_imports_only_services_streamlit_and_the_standard_library`).
+- **`tests/test_ui.py` (owner-approved, test-only):** `EXTRA_UI_IMPORTS` allows only:
+  - `views.py`: `app.core.events` and `app.core.logging` (Phase 8 correlation context and events);
+  - `workflow_views.py`: `app.records.db` (`is_database_error`, the L6 fix).
+
+  `from app.core import x` is read as `app.core.x`.
+  - **Run by Claude after the first change:** 1 failed, 47 passed. The remaining failure was the then-unallowed `workflow_views.py` import.
+  - The second entry has **not been run**.
+- **Read-only reviews:** `test_isolation_sweep_integration.py` and `test_health_readonly_integration.py`.
+  - Both touch only `medimind_test`, with guards, and never `medimind`.
+  - Both run `alembic upgrade head` on `medimind_test` through `schema_at_head`, which needs owner authorization.
+  - Safe single-file command: `uv run pytest -m integration <file>`.
+
+### 2026-12-14: Default suite run; §9a observations #1–#3 recorded; digest stale; integration deferred
+- **Dates:** Test runs, code inspection and owner decisions below are from 2026-12-14 unless another date is given. This entry was recorded on 2026-12-16.
+- **Test results (aggregate).** Run by the owner, and separately by Claude with the same results, on 2026-12-14.
+  - `uv run pytest -q tests/test_ui.py`: 48 passed. This covers the `workflow_views.py` allowlist entry.
+  - `uv run pytest -q`: 2,681 passed, 0 failed, 373 deselected.
+- **Deselected, not run:** 373 tests marked `integration`, `docling` or `models`.
+- **Static marker inspection** (read-only text search; no pytest collection listing was performed; no per-file test counts):
+  - No opt-in marker was found in the Phase 8 unit and security test files, `tests/test_prep_graph.py` or `tests/test_workflows_domain.py`. This indicates they were probably selected; it is an inference, not confirmed collection evidence.
+  - Marked, and so not run: one `models` test in `tests/security/test_network_runtime.py`, `tests/integration/test_isolation_sweep_integration.py` and `test_health_readonly_integration.py`.
+- **§9a observations #1–#3:** implemented, reviewed and verified, as reported by the owner; not recorded in the documentation before this checkpoint. Code inspection on 2026-12-14 matches:
+  - #1 `gap.awaiting_review`;
+  - #2 the `med.first` wording;
+  - #3 an excluded medication's status question is removed.
+
+  Versions `templates-3` and `compose-2`. Files: `app/workflows/compose.py`, `templates.py`, `versions.py`, `tests/test_workflows_domain.py` (file times 2026-12-10, 17:08–17:22). Closed as an owner decision.
+- **Code digest:** the last recorded value, `cd7c87fb…`, predates these changes and is stale. Not recomputed; no replacement recorded.
+- **`agentic_workflows_v2` W14:**
+  - The frozen gold contains assertions of the previous behaviour for observations #1 and #3, pinned in `tests/test_workflows_v2.py`. This creates a compatibility issue with the corrected implementation.
+  - The evaluation has not been run, so no W14 result exists.
+  - Dataset, gold, manifest and hashes unchanged. The decision on a new `agentic_workflows` version is deferred.
+  - *Correction (2026-12-16):* the conflict is not limited to W14; XD04/XH04 are affected too. See the next entry.
+- **Scope of what this verifies:** unit-level behaviour with fakes and fixtures only. **Not verified:**
+  - SEC-F1 and SEC-F3;
+  - the PostgreSQL health integration checks;
+  - the Phase 7 restart tests;
+  - end-to-end behaviour;
+  - evaluation runs, performance, pip-audit.
+- **Owner decision:** the integration suite is deferred. No Alembic, no change to either database, no `system_v1` ingest.
+- **Not updated in this checkpoint:** FAILURE_ANALYSIS FA-10, PHASE_8_PLAN (D2, WS0 step 4, §13A.9, digest statement), EVALUATION_REPORT digest statement, and the docstring of `evals/synthetic/workflows_v2.py`.
+
+### 2026-12-16: Phase 8 closed with documented deferrals (documentation only)
+- **Owner decision (ADR-049):** Phase 8 is closed with documented deferrals. The original exit criteria were amended (PHASE_8_PLAN §17a, with the original wording kept). Phase 8 is **not fully verified**.
+- **Review findings:** L1 deferred; L3 and L5 accepted risks; L4 keeps the current architecture test, and the ADR-011 inconsistency is deferred.
+- **Evaluation compatibility corrected:** three scenarios per split of `agentic_workflows_v2` conflict with the current code, not only W14:
+  - **W14:** XD12/XH12 (awaiting-review gap) and XD14/XH14 (status question of an excluded medication);
+  - **Not W14:** XD04/XH04 (`review_and_family`, awaiting-review gap).
+
+  Found by reading the source; nothing was run. v2 is superseded and was never evaluated. v3 is deferred.
+- **Deferred:** PostgreSQL integration checks, Docling and model tests, the `system_v1` evaluation, the performance profile, the scorecard, `pip-audit`, the rest of the browser walkthrough (partial; see the next entry), and migration 0006 on `medimind`.
+- **Migration 0006:** not required for closure. On `medimind`, Visit preparation and `python -m app stats` need its schema.
+- **Code digest:** stays stale; not recomputed.
+- **This checkpoint was documentation only:** no test, evaluation, Ruff command, migration, Git operation or database operation was run. Code, tests, datasets, `medimind` and `medimind_test` were not modified.
+
+### 2026-12-16 (later): Partial browser walkthrough; Visit preparation failed
+- **Status unchanged:** Phase 8 stays closed with documented deferrals. This walkthrough does not verify the whole UI or any workflow.
+- **Pages that loaded** (owner, in the browser, on `medimind`): Patients, Overview, Documents, Timeline, Trends, Ask MediMind and Clinical records. On Ask MediMind, **no question was submitted**.
+- **Visit preparation failed:** the heading and safety note appeared, then "This action could not be completed. Try again." The log recorded `error_class=ProgrammingError` from `app.ui.workflow_views` at 13:40:49.
+- **Health check** (owner, `uv run python -m app health`): the connection and the authenticated read-only query succeeded. The schema is at revision 0005, while the latest is 0006. One schema warning; no failed checks.
+- **Likely cause (inference, not confirmed):** the page uses `workflow_runs`, which migration 0006 creates. The exact database exception was not captured.
+- **Migration 0006:** still deferred; not applied.
+- **Not confirmed:** every other checklist action, including upload and review, Copilot questions, export, hostile names, reconnecting and the two-tab check (PHASE_8_PLAN §20).
+
 ## Next steps
+
+0. **Phase 8 closure (2026-12-16; current):**
+   - **Owner:** review this closure, then commit Phase 8.
+   - **Owner, when wanted:** the rest of the browser walkthrough (partial so far; PHASE_8_PLAN §20); back up `medimind` and apply migration 0006 before its Visit preparation steps.
+   - **Deferred, no date set:** the PostgreSQL integration checks, the `system_v1` evaluation, `agentic_workflows_v3`, the performance profile, the scorecard and `pip-audit`.
+   - **Phase 9 is not authorized.**
+
+0. **Phase 8 (2026-12-10; superseded by the closure above, kept as history):**
+   - ~~**First:** rerun `uv run pytest -q tests/test_ui.py` (the `workflow_views.py` allowlist entry is not rerun), then the full default suite (owner-reported 2,669 passed, 1 failed before the fix).~~ Done 2026-12-14: 48 passed; full default suite 2,681 passed, 0 failed, 373 deselected. Run by the owner, and separately by Claude with the same results, on 2026-12-14.
+   - **Integration suite deferred by the owner (2026-12-14).** When resumed, it needs owner authorization for Alembic on `medimind_test` and runs before any `system_v1` ingest.
+   - **Owner decisions:** L1, L3, L4, L5 (proposed: defer L1/L5, accept L3/L4); authorize Alembic on `medimind_test` for the integration tests; how to update the stale digest record (`cd7c87fb…`). **Deferred:** whether a new `agentic_workflows` version is needed for the W14 compatibility issue with the §9a #1–#3 fixes.
+   - **WS0** in the verification pass (PHASE_8_PLAN §13A, items 1–10). Run all integration tests **before** any `system_v1` ingest, because the migration round-trip wipes `medimind_test`.
+   - **Owner-authorized verification pass**, in order: default suite; `-m integration` on `medimind_test` (SEC-F3, health read-only); `system_v1` and `agentic_workflows_v2` dev runs, review approval, then held-out once each; `evals/run_perf.py`; pip-audit; scorecard generation; then fill the pending sections of EVALUATION_REPORT and FAILURE_ANALYSIS.
 
 0. **Phase 7 (2026-12-09):**
    - **Owner:** review the documentation checkpoint (ADR-046 and the ADR-012, 043 and 044 updates).
@@ -782,8 +959,8 @@ Docker Desktop running; `medimind-db-1` reported `healthy` and `pg_isready` acce
      - the full default suite. The pytest last-failed cache holds 5 **historical** entries (ingestion parsing, IR, identity and two in storage). They were **not reproduced** in a fresh run; their triage is DEFERRED;
      - the browser checklist and the two-tab check.
    - **Owner:** back up `medimind`, then apply migration 0006 there.
-   - **Pending:** review lows L1, L3–L6 (details not reverified in this checkpoint); the three evaluation observations (PHASE_7_PLAN §9a); whether to build a new evaluation version for the current code digest.
-   - **Owner:** review and commit Phase 7. Phase 8 starts only after approval.
+   - **Pending:** review lows L1, L3–L6 (details not reverified in this checkpoint); ~~the three evaluation observations (PHASE_7_PLAN §9a)~~ *(closed 2026-12-14: implemented, reviewed and verified, per the owner)*; whether to build a new evaluation version for the current code digest.
+   - ~~**Owner:** review and commit Phase 7. Phase 8 starts only after approval.~~ Phase 7 was committed as `d458192`.
 
 0. **Phase 6 (2026-11-18):**
    - **Owner:** review Phase 6. That covers [PHASE_6_PLAN.md](PHASE_6_PLAN.md), ADR-042, [PHASE_6_EVALUATION.md](PHASE_6_EVALUATION.md), migration 0005 (already applied to `medimind`) and the guardrail exemption for records lookups. Then decide the phase gate.

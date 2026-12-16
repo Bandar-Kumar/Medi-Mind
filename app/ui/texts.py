@@ -73,6 +73,10 @@ REASONS: Final = {
     "encrypted": "Encrypted or password-protected PDFs are not supported.",
     "no_pages": "The PDF has no pages.",
     "too_many_pages": "The PDF has more pages than the configured limit.",
+    "invalid_page_size": "A page of the PDF has an invalid size.",
+    "page_size_out_of_range": (
+        "A page of the PDF is too large or too narrow (at most twice the size of A4)."
+    ),
     "write_failed": "The file could not be stored.",
     "outside_data_dir": "The file could not be stored safely.",
     "invalid_key": "The file could not be stored safely.",

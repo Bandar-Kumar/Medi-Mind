@@ -175,8 +175,11 @@ The change is additive: no table is added and no existing value changes.
 - `list_patients` and `create_patient` are the only repository functions without `patient_id` (ADR-034).
 - **Tests:** For two patients, A and B, every repository and retrieval function returns only rows for the requested patient.
 
-## 5a. Phase 7 workflow tables (migration 0006; ADR-044; created, not applied)
+## 5a. Phase 7 workflow tables (migration 0006; ADR-044)
 
+- **Migration status:**
+  - `medimind_test`: **applied** on 2026-12-09.
+  - `medimind`: **not applied**; deferred by owner decision (2026-12-16, ADR-049). Visit preparation and `python -m app stats` need these tables, so they do not work on `medimind` until the owner backs it up and applies the migration.
 - **Tables:**
   - `patient_record_versions`: one counter per patient; cascades on patient deletion; incremented ONLY by triggers;
   - `workflow_runs`: patient RESTRICT, so workflow history makes a patient non-empty (`patient_not_empty`); at most one active run per patient;

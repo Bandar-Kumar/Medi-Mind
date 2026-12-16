@@ -51,6 +51,7 @@ from app.clinical.compare import (
     compare_documents,
     detect_conflicts,
 )
+from app.core.logging import operation
 from app.records.clinical import (
     ClinicalDocumentView,
     ClinicalFactView,
@@ -175,6 +176,7 @@ def checked_answer(patient_id: uuid.UUID, result: ClinicalAnswer) -> ClinicalAns
     return withheld_answer(result)
 
 
+@operation("records.ask")
 def ask_records(
     patient_id: uuid.UUID,
     question: str,

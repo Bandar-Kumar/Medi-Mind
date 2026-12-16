@@ -18,8 +18,20 @@ All demo data is **fictional and synthetic**.
 ## Status
 
 **Phase 2: Medical document intelligence, plus Milestone R1 (evidence retrieval, pulled forward; ADR-035).** The foundation is in place: configuration, logging, error handling, a health check and tests, plus a local PostgreSQL + pgvector database, an authenticated connection and migrations. Phase 2 adds PDF validation, read-only storage of original files, Docling parsing (layout, tables, OCR) into a versioned intermediate representation, persisted pages, an upload service and patient-scoped patient and document repositories. Milestone R1 adds chunking, local embeddings, hybrid search and page-cited evidence from the command line; its retrieval metrics were measured in the R1.8 evaluation, completed on 2026-11-18 (`lexical` mode, held-out run once: MRR 0.891, Recall@5 0.971; `evals/reports/lab_v0/`). Rule-based classification and patient identity checks gate indexing (ADR-036), and a minimal local Streamlit UI drives the whole flow (see [Local UI](#local-ui-streamlit)). **Phase 3 (structured clinical extraction) is implemented:** rule-based extraction of lab results with exact source spans, normalization, human review and conflict detection ([Lab result extraction](#lab-result-extraction-phase-3)); its PostgreSQL acceptance passed on 2026-11-18. **Phase 4 (longitudinal intelligence) is implemented:** a clinical timeline, lab trends, date comparisons, cross-document duplicate detection and conflict presentation, all deterministic ([Timeline and lab trends](#timeline-and-lab-trends-phase-4)). **Phase 5 (evidence-grounded copilot) is implemented, awaiting review:** a deterministic router, allowlisted SQL tools, cited answers (extractive by default; no LLM provider has been evaluated yet) checked by a deterministic citation validator, and a Copilot page ([Copilot](#copilot-phase-5)). The R1.8 retrieval evaluation is complete. **Phase 6 (multi-document clinical intelligence) is implemented, awaiting review:** prescriptions, discharge summaries, consultation notes, history records, allergy records and imaging reports; medications, allergies and events with exact provenance; document comparison, derived conflicts and cited records questions ([Clinical records](#clinical-records-phase-6)). **Phase 7 (appointment preparation workflow) is implemented, awaiting review:** a human-reviewed visit-preparation summary with version-locked approval and Markdown export. The workflow is orchestrated by LangGraph (ADR-046): the review pauses with `interrupt()` and resumes with the reviewer's decision. The summary content is deterministic, and no LLM is used. Its evaluation `agentic_workflows_v1` met every target (synthetic, same author). The evaluation was measured at an earlier code digest (reports: `evals/reports/agentic_workflows_v1/`).
-- **Migration 0006** is applied to the **test database (`medimind_test`) only**.
+- **Migration 0006** is applied to the **test database (`medimind_test`) only**. Visit preparation and `python -m app stats` need it, so they do not work on an existing `medimind` database until you back it up and apply the migration.
 - **PostgreSQL tests:** the record-version tests ran (48 passed, 1 skipped). The restart suite's rerun and the remaining integration verification are **deferred**.
+
+- **Phase 8 (evaluation, security and reliability) is closed with documented deferrals; it is not fully verified.** What was built: a security suite and threat model ([docs/SECURITY.md](docs/SECURITY.md)), a failure-mode matrix and read-only health checks ([docs/RELIABILITY.md](docs/RELIABILITY.md)), correlation IDs and safe exception logging, an aggregate-only `python -m app stats` command, a held-out guard and independence checker, two new frozen evaluation datasets (`system_v1`, `agentic_workflows_v2`) with runners, and a performance profiler.
+  - **Tests run (2026-12-14):** the default suite gave 2,681 passed, 0 failed and 373 deselected. These are unit-level tests with fakes and fixtures.
+  - **Not run on the current code (deferred):** the PostgreSQL integration, Docling and model tests. Cross-patient isolation for 12 functions and recovery after a restart are therefore unverified on PostgreSQL.
+  - **Not evaluated:** `system_v1` is deferred, and `agentic_workflows_v2` is superseded. No benchmark or dependency audit has been run.
+  - **Decision record:** ADR-049 in [docs/DECISIONS.md](docs/DECISIONS.md). The original exit criteria were amended by the owner.
+
+### Results, limitations and trade-offs
+
+- **Results:** measured results from Phases 2–7 are collected in [docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md). All evaluation data is synthetic and written by the same author as the rules, so held-out splits are not blind validations. There is **no end-to-end accuracy result** (`system_v1` is deferred), no evaluation of the current workflow code (`agentic_workflows_v1` measured earlier code; `agentic_workflows_v2` was never run) and no performance figure.
+- **Known limitations:** see [docs/FAILURE_ANALYSIS.md](docs/FAILURE_ANALYSIS.md), and the open security and reliability findings (SEC-F1 tested at unit level only, SEC-F3 unverified; REL-F1–F3) in SECURITY.md and RELIABILITY.md.
+- **Trade-offs:** deterministic rules and extractive answers instead of an LLM (no provider evaluated, zero spend); no automatic retries or automatic stale-claim recovery (an operator decides); health checks are read-only; held-out splits run once under a guard rather than being tuned against.
 
 See [docs/PROGRESS.md](docs/PROGRESS.md).
 
@@ -101,15 +113,19 @@ The `psql` command connects through the container's local socket, so you don't n
 
 A rejected login means a wrong user, wrong password or missing database. The driver doesn't say which, so check `MEDIMIND_DB_USER`, `MEDIMIND_DB_PASSWORD` and `MEDIMIND_DB_NAME`. Error messages and logs never include passwords or the driver's raw error text.
 
-### Integration tests (optional, read-only)
-`uv run pytest` never needs Docker. To test against the real database, start it first, then run the opt-in integration tests:
+### Integration tests (optional; they modify the test database)
+`uv run pytest` never needs Docker. The opt-in integration tests need the running database and a separate `medimind_test` database.
+
+> **Warning:** the integration suite is **not read-only**. Some tests write to `medimind_test` and run migrations on it, and the migration round-trip test **wipes it**. Keep nothing you need in `medimind_test`.
+
 ```bash
 docker compose start
 uv run pytest -m integration
 docker compose stop
 ```
 - They read your `.env` in memory and never print it.
-- Every connection is read-only, and they run only `SELECT`/`SHOW`. Each test checks that no tables, extensions, roles or schemas changed.
+- Tests that write are guarded: they stop unless they are connected to `medimind_test`.
+- Some tests also read your application database (`medimind`) over a read-only connection, to check that its schema and row counts did not change.
 - The wrong-password check uses a fake password, not yours.
 - They skip themselves if the password isn't set or the database isn't running.
 
@@ -459,7 +475,10 @@ Nothing is loaded or created automatically, in either mode. Seeding a demo datab
 
 **Known limitations:**
 
-- The UI has not yet been verified against a running PostgreSQL. Its tests use stand-in services; see [PostgreSQL verification](#integration-tests-optional-read-only).
+- **UI verification is partial:**
+  - **Automated UI tests** (`tests/test_ui.py`) use stand-in services, not a database.
+  - **Scripted runs against PostgreSQL** were done on 2026-11-18 with Streamlit's `AppTest`, which runs the app script without a browser. They covered upload, processing, fact review and conflicts, and the Phase 4 pages. They were not repeated on the current code, and no such run is recorded for Visit preparation.
+  - **The manual browser walkthrough is partial** (owner, 2026-12-16, on `medimind`). Seven pages opened, but most actions on them were not exercised. **Visit preparation failed** with a generic error. Results and the checklist are in [docs/PHASE_8_PLAN.md](docs/PHASE_8_PLAN.md) §20.
 - Processing is synchronous: parsing takes about 10–20 s per page on CPU, and the first parse downloads Docling's models.
 - If the two model revision settings are left empty in `.env`, the index stage fails with "No approved embedding model revision is configured", and search offers `lexical` only. See [Evidence search](#evidence-search-milestone-r1-no-llm) for the approved values.
 - Single user, local only. There is no authentication.

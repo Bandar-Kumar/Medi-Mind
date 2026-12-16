@@ -298,14 +298,14 @@ Tasks 2.1–2.5 cover the outline's "Docling spike", "upload validation", "stora
     - **Retry exhaustion:** there is **no LLM retry loop**, so no LLM retry exhaustion exists to test. The service's compute-then-lock retries (`records_busy` after 3 attempts) are covered by the service and record-version tests.
     - **Across a real process restart on PostgreSQL:** **DEFERRED** (restart suite rerun).
   - Exported summaries pass citation validation.
-    - Covered for the deterministic builders by the domain and service tests and by `agentic_workflows_v1`. That evaluation was measured at the earlier code digest `41f0cf55…`; the current digest is `adfbc07c…`.
+    - Covered for the deterministic builders by the domain and service tests and by `agentic_workflows_v1`. That evaluation was measured at the earlier code digest `41f0cf55…`; the digest on 2026-12-09 was `adfbc07c…`, and the code has changed again since. The result does not cover the current code.
   - Not in the original criteria, all **DEFERRED** or pending:
     - the remaining integration verification;
-    - the full default suite;
+    - ~~the full default suite~~ (passed 2026-12-14: 2,681 passed, 0 failed, 373 deselected);
     - the manual browser checklist and the two-tab check;
     - applying 0006 to `medimind`.
 
-## Phase 8: Evaluation, security and reliability (outline)
+## Phase 8: Evaluation, security and reliability
 
 - **Objective:**
   - final held-out evaluation;
@@ -314,6 +314,21 @@ Tasks 2.1–2.5 cover the outline's "Docling spike", "upload validation", "stora
   - performance and cost profiling;
   - optional row-level security and local-only provider.
 - **Acceptance criteria:** One evaluation report, with dataset versions and measured results only.
+- **Detailed plan:** [PHASE_8_PLAN.md](PHASE_8_PLAN.md) (Revision 2, owner-approved). Its acceptance criteria are §17.
+- **Status (2026-12-16): closed with documented deferrals** ([ADR-049](DECISIONS.md)). The owner amended the original exit criteria (PHASE_8_PLAN §17a), and Phase 8 is **not fully verified**.
+  - **Run:** the default suite on 2026-12-14 (2,681 passed, 0 failed, 373 deselected).
+  - **Deferred:** PostgreSQL integration checks, Docling and model tests, `system_v1` evaluation, `agentic_workflows_v3`, performance profile, scorecard, `pip-audit`, browser walkthrough, migration 0006 on `medimind`.
+  - **Phase 9 is not authorized.**
+
+| Workstream | Built | Verification |
+|---|---|---|
+| WS3 Security | [SECURITY.md](SECURITY.md) S1–S16; `tests/security/`; isolation sweep; SEC-F1 page-size fix; SEC-F2 render fix; SEC-F4 safe logging | Unit tests probably in the default run; SEC-F1 at unit level only; SEC-F3 **not run, deferred** |
+| WS4 Reliability | [RELIABILITY.md](RELIABILITY.md) matrix R1–R16; fault-injection tests; read-only `health` (stale claims, model cache) | Unit tests probably in the default run; PostgreSQL checks **deferred**; REL-F1, REL-F2 and REL-F3 documented |
+| WS5 Observability | Safe exceptions, event allowlist, correlation IDs (ADR-048); `python -m app stats` (aggregate-only, `operational_aggregates`); `evals/run_perf.py` | Unit tests probably in the default run; `stats` not run on a database; perf run **deferred** |
+| WS1 Scorecard and reproducibility | `evals/scorecard.py` (11 suites, coverage audit, guard inventory), `evals/repro.py` (code digest, git, packages, versions, models, hardware, dataset hashes, cost) | Scorecard and manifest **deferred**; recorded digest stale |
+| WS2 New evaluation versions | `evals/heldout_guard.py`, `evals/independence.py`; `system_v1` and `agentic_workflows_v2`: generators, runners, frozen datasets (independence passed) | `agentic_workflows_v2` **superseded, never evaluated**; `system_v1` evaluation **deferred** |
+| WS6 Documentation | [EVALUATION_REPORT.md](EVALUATION_REPORT.md), [FAILURE_ANALYSIS.md](FAILURE_ANALYSIS.md), ADR-047, ADR-048, ADR-016 amendment | Written; no new results to report |
+| WS0 Phase 7 closure | Not in the consolidated build scope | Default suite run; restart rerun and remaining integration **deferred**. Observations #1–#3 fixed. L1 deferred; L3 and L5 accepted; L4 test kept |
 
 ## Phase 9: Frontend integration, deployment and portfolio documentation (outline)
 

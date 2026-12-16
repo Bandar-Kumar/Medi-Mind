@@ -19,6 +19,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from app.core.errors import DocumentProcessingError
+from app.core.logging import operation
 from app.extraction.normalize.analytes import map_analyte
 from app.extraction.normalize.dates import parse_date
 from app.extraction.normalize.numbers import parse_value, text_key
@@ -121,6 +122,7 @@ def corrected_values(patient_id: uuid.UUID, fact_id: uuid.UUID, correction: Corr
     }
 
 
+@operation("review.lab_fact")
 def review_fact(
     patient_id: uuid.UUID,
     fact_id: uuid.UUID,

@@ -1,0 +1,77 @@
+{
+ "built_on": "2026-12-10",
+ "dataset": "agentic_workflows_v2",
+ "frozen_at_build": true,
+ "generator_version": "workflows-gen-2",
+ "limitation": "Same developer wrote the builders, the gold and the code under test. v2 reuses v1's scenario structures with new names, dates, values and ids: it is not structurally independent of v1. Not a blind or clinical validation.",
+ "observation_scenarios": {
+  "dev": 3,
+  "heldout": 3
+ },
+ "scenarios": {
+  "dev": 14,
+  "heldout": 14
+ },
+ "sha256": {
+  "dev": "c246332671008c3713f6a2cc5815a7a1d71818bb5cef3a6b4c36f5fe9eef74dc",
+  "heldout": "d6e7ec712135df20c9500b95749e8c2a5a2985e55423dd07f41a74ee56254a51"
+ },
+ "targets": {
+  "conflict_citation_errors": {
+   "op": "<=",
+   "value": 0
+  },
+  "determinism_rate": {
+   "op": ">=",
+   "value": 1.0
+  },
+  "evidence_state_accuracy": {
+   "op": ">=",
+   "value": 1.0
+  },
+  "export_structure_violations": {
+   "op": "<=",
+   "value": 0
+  },
+  "hash_change_accuracy": {
+   "op": ">=",
+   "value": 1.0
+  },
+  "hidden_leaks": {
+   "op": "<=",
+   "value": 0
+  },
+  "identity_label_errors": {
+   "op": "<=",
+   "value": 0
+  },
+  "line_precision": {
+   "op": ">=",
+   "value": 0.98
+  },
+  "line_recall": {
+   "op": ">=",
+   "value": 0.98
+  },
+  "own_wording_violations": {
+   "op": "<=",
+   "value": 0
+  },
+  "param_accuracy": {
+   "op": ">=",
+   "value": 0.98
+  },
+  "scenario_exact_rate": {
+   "op": ">=",
+   "value": 0.9
+  },
+  "validation_accuracy": {
+   "op": ">=",
+   "value": 1.0
+  },
+  "w14_observation_exact_rate": {
+   "op": ">=",
+   "value": 1.0
+  }
+ }
+}

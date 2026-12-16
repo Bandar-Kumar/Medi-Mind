@@ -45,6 +45,7 @@ from app.answering.model import (
 from app.answering.router import route_question
 from app.answering.vocabulary import question_vocabulary
 from app.core.errors import DocumentProcessingError
+from app.core.logging import operation
 from app.extraction.reference import load_reference
 from app.records.chunks import stored_chunks
 from app.records.longitudinal import list_facts_by_ids
@@ -289,6 +290,7 @@ def _external_allowed(patient_id: uuid.UUID, generator: AnswerGenerator) -> bool
     return get_patient(patient_id).is_synthetic is True
 
 
+@operation("copilot.ask")
 def ask_copilot(
     patient_id: uuid.UUID,
     question: str,

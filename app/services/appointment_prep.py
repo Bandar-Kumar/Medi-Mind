@@ -22,13 +22,17 @@ Logs carry identifiers, statuses, codes and counts only.
 """
 
 import datetime as dt
+import functools
 import logging
 import time
 import uuid
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
 from typing import Any, Final, Protocol
 
+from app.core import events
+from app.core.events import log_event
+from app.core.logging import operation
 from app.extraction.reference import load_reference
 from app.records.workflows import (
     OK,
@@ -96,6 +100,36 @@ from app.workflows.validate import validate_draft
 from app.workflows.versions import EXPORT_FORMAT_VERSION, code_versions
 
 logger = logging.getLogger(__name__)
+
+
+def _action[**P, R](name: str) -> Callable[[Callable[P, R]], Callable[P, R]]:
+    """A public workflow action: a ``prep.<name>`` log context (PHASE_8_PLAN §11.2) and one
+    ``workflow.refused`` event with the fixed kind when the action raises ``WorkflowError``.
+
+    Nothing else changes: the error is re-raised unchanged; the event carries the action name,
+    the kind and the identifiers of the context, never the message.
+    """
+    contextualize = operation(f"prep.{name}")
+
+    def decorate(function: Callable[P, R]) -> Callable[P, R]:
+        @functools.wraps(function)
+        def refused_logged(*args: P.args, **kwargs: P.kwargs) -> R:
+            try:
+                return function(*args, **kwargs)
+            except WorkflowError as exc:
+                log_event(
+                    logger,
+                    events.EXPORT_REFUSED if name == "authorize" else events.WORKFLOW_REFUSED,
+                    level=logging.WARNING,
+                    action=name,
+                    error_code=exc.kind,
+                )
+                raise
+
+        return contextualize(refused_logged)
+
+    return decorate
+
 
 MAX_ATTEMPTS: Final = 3
 STALE_RUNNING_SECONDS: Final = 300  # D16; revisit after measurement
@@ -383,6 +417,7 @@ def _prepare(
     store.fail_run(patient_id, run.id, reason=ClosedReason.RECORDS_BUSY.value)
 
 
+@_action("start")
 def start_preparation(
     patient_id: uuid.UUID,
     request: PrepRequest,
@@ -589,6 +624,7 @@ def _require(run: RunRecord, status: RunStatus, review_round: int, draft_hash_: 
         raise WorkflowError("The preparation changed; reload it", kind="run_changed")
 
 
+@_action("approve")
 def approve(
     patient_id: uuid.UUID,
     run_id: uuid.UUID,
@@ -662,6 +698,7 @@ def approve(
         raise _as_workflow_error(exc) from None
 
 
+@_action("reject")
 def reject(
     patient_id: uuid.UUID,
     run_id: uuid.UUID,
@@ -685,6 +722,7 @@ def reject(
         raise _as_workflow_error(exc) from None
 
 
+@_action("cancel")
 def cancel(
     patient_id: uuid.UUID,
     run_id: uuid.UUID,
@@ -722,6 +760,7 @@ def cancel(
         raise _as_workflow_error(exc) from None
 
 
+@_action("revise_exclusions")
 def revise_exclusions(
     patient_id: uuid.UUID,
     run_id: uuid.UUID,
@@ -783,6 +822,7 @@ class ExportRefused(WorkflowError):
         self.state = state
 
 
+@_action("authorize")
 def authorize(
     patient_id: uuid.UUID,
     run_id: uuid.UUID,
@@ -856,6 +896,7 @@ def authorize(
         raise _as_workflow_error(exc) from None
 
 
+@_action("check_offer")
 def check_offer(
     patient_id: uuid.UUID,
     run_id: uuid.UUID,
@@ -912,6 +953,7 @@ def history(patient_id: uuid.UUID, run_id: uuid.UUID, *, store: Store | None = N
         raise _as_workflow_error(exc) from None
 
 
+@_action("delete_history")
 def delete_history(patient_id: uuid.UUID, *, store: Store | None = None) -> int:
     s = _store(store)
     try:

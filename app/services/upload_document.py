@@ -34,6 +34,7 @@ from dataclasses import dataclass
 
 from app.core.config import Settings
 from app.core.errors import PatientError
+from app.core.logging import operation
 from app.ingestion.storage import safe_display_filename, store_original
 from app.ingestion.validation import validate_pdf_bytes
 from app.records.repositories import (
@@ -53,6 +54,7 @@ class UploadResult:
     original_stored: bool  # this call created the original file
 
 
+@operation("upload.document")
 def upload_document(
     settings: Settings, patient_id: uuid.UUID, data: bytes, *, original_filename: str
 ) -> UploadResult:

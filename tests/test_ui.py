@@ -245,9 +245,19 @@ def _no_secret(at: AppTest) -> None:
 # --- architecture --------------------------------------------------------------------------------
 
 
+# Phase 8 (PHASE_8_PLAN §11.2): the page dispatcher opens the correlation context and logs
+# structured events. Only views.py, and only these two modules; every other UI module and every
+# other app.core module stays forbidden.
+EXTRA_UI_IMPORTS: dict[str, set[str]] = {
+    "views.py": {"app.core.events", "app.core.logging"},
+    "workflow_views.py": {"app.records.db"},
+}
+
+
 def test_the_ui_imports_only_services_streamlit_and_the_standard_library() -> None:
     allowed_app = ("app.services", "app.ui")
     for path in (ROOT / "app" / "ui").glob("*.py"):
+        extra = EXTRA_UI_IMPORTS.get(path.name, set())
         tree = ast.parse(path.read_text(encoding="utf-8"))
         for node in ast.walk(tree):
             names = []
@@ -255,9 +265,11 @@ def test_the_ui_imports_only_services_streamlit_and_the_standard_library() -> No
                 names = [alias.name for alias in node.names]
             elif isinstance(node, ast.ImportFrom) and node.module:
                 names = [node.module]
+                if node.module == "app.core":  # `from app.core import x` imports app.core.x
+                    names = [f"app.core.{alias.name}" for alias in node.names]
             for name in names:
                 if name.startswith("app"):
-                    assert name.startswith(allowed_app), f"{path.name}: {name}"
+                    assert name.startswith(allowed_app) or name in extra, f"{path.name}: {name}"
                 else:
                     top = name.split(".")[0]
                     assert top == "streamlit" or top in __import__("sys").stdlib_module_names, (

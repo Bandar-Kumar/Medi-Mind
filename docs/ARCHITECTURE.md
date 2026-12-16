@@ -330,6 +330,13 @@ This compares dense only, +lexical, +RRF and +rerank on the dev set, then report
 
 The prototype is **single-user and local** (ADR-013). Multi-user authentication and encryption at rest are documented as out of scope.
 
+**Phase 8 (closed with documented deferrals on 2026-12-16, [ADR-049](DECISIONS.md); not fully verified):** the full threat model (S1–S16), with controls, tests, findings and claim limits, is in [SECURITY.md](SECURITY.md).
+- **Tests:** the default suite gave 2,681 passed, 0 failed and 373 deselected on 2026-12-14. The deselected integration, Docling and model tests were not run, so the PostgreSQL checks, including the SEC-F3 cross-patient sweep, are deferred.
+- **Network:** split into a static import rule and a runtime socket guard. No claim of complete network isolation is made.
+- **Exceptions:** formatting is safe by default (ADR-048).
+- **Page sizes:** validation now bounds page dimensions (SEC-F1).
+- **Statistics:** one aggregate-only unscoped statistics function (ADR-016 amendment, ADR-048).
+
 ## 13. Evaluation strategy
 
 - **Ground truth by construction:** Generate the structured patient histories first, then render them into synthetic documents, including degraded "scanned" variants. The labels are exact and free (ADR-010).
@@ -351,12 +358,32 @@ The prototype is **single-user and local** (ADR-013). Multi-user authentication 
 
 - **Tooling:** A custom harness in `evals/` is the primary tool. RAGAS is optional and secondary (ADR-017).
 - **Rule:** Report only measured results, with the dataset version and configuration. Never estimate a metric.
+- **Coverage as built (Phase 8 audit, `evals/scorecard.py` `COVERAGE`):**
+  - **Measured in earlier suites:** every component above.
+  - **Faithfulness:** not applicable. The default generator is extractive (ADR-024 Deferred), so the citation validator and the unsupported-claim rate stand in for it.
+  - **Tokens and cost:** not applicable, since no LLM runs; external spend is $0.00.
+  - **Latency:** measured per question in the copilot suites. A per-stage profile is built (`evals/run_perf.py`, not yet run).
+- **Phase 8 integrity (ADR-047):**
+  - New dataset versions (`system_v1` end to end, E1–E18; `agentic_workflows_v2`, W1–W14).
+    - *Status (2026-12-16, ADR-049):* neither has been evaluated. `agentic_workflows_v2` is **superseded and was never evaluated**, because part of its gold describes behaviour that was later corrected (FAILURE_ANALYSIS FA-11). The `system_v1` evaluation and a replacement, `agentic_workflows_v3`, are deferred.
+  - An independence check against every earlier dataset (fails closed).
+  - Gold frozen by hash and locked by an owner `review.json`.
+  - An atomic held-out guard with owner-only recovery.
+  - Every metric reported as value (numerator / denominator).
+  - Results and definitions: [EVALUATION_REPORT.md](EVALUATION_REPORT.md).
 
 ## 14. Observability
 
 - Structured JSON logs carry a run ID, but never document text.
 - A `pipeline_runs` table records each stage's duration, status, versions, tokens and cost.
 - No extra observability infrastructure.
+- **Phase 8 (ADR-048):**
+  - **Exception formatting:** safe by default (types, error codes, frame locations; no messages, chained messages or locals).
+  - **Event fields:** allowlisted, with content-like values redacted.
+  - **Correlation IDs:** one per execution, inherited by nested operations and pipeline stages.
+  - **`python -m app health`:** read-only, including stale claims and the model cache ([RELIABILITY.md](RELIABILITY.md)).
+  - **`python -m app stats`:** aggregate-only counts and p50/p95 durations from `pipeline_runs` and the workflow tables. Fixed queries, read-only, no identifiers.
+  - **Profiling:** `evals/run_perf.py` reports latency percentiles from the recorded stage durations, plus `tracemalloc` peaks. It uses the standard library only, and no metrics server or hosted tracing is added.
 
 ## 15. Deployment
 

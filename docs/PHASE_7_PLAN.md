@@ -12,6 +12,14 @@
 > - **Evaluation digest:** the v1 evaluation reports apply to the earlier code digest, not to the current code (§9a).
 > - **Strategy:** build first, test later. Unrun verification is recorded as DEFERRED, never as passed.
 
+> **Update (2026-12-16, Phase 8 closure; [ADR-049](DECISIONS.md)).** The notes above are kept as history.
+> - **Committed:** Phase 7 was committed as `d458192`.
+> - **Default suite:** passed on 2026-12-14 (2,681 passed, 0 failed, 373 deselected).
+> - **Observations #1–#3 (§9a):** fixed, with unit tests.
+> - **Review findings:** L1 deferred; L3 and L5 accepted; L4 keeps the current test; L6 fixed.
+> - **Still deferred:** the restart suite rerun, the remaining integration checks, the browser walkthrough, and migration 0006 on `medimind`.
+> - **Evaluation:** the v1 results do not cover the current workflow code. `agentic_workflows_v2` is superseded and was never evaluated.
+
 ## 1. Scope
 
 - **In scope:**
@@ -225,14 +233,20 @@ Before running the integration tests, note that the existing integration fixture
   2. With a date window, `med.first` ("First documented …") means first *within the window*; an earlier record outside the window is not mentioned.
   3. Excluding a medication fact does not exclude its "confirm its status" question line; the reviewer must exclude both (the dataset's exclusion scenario does so).
 
+  *Update 2026-12-16:* all three were fixed after this evaluation (`compose-2`, `templates-3`). The v1 results describe the code before the fixes.
+
 ## 10. Not done (remaining work)
 
 1. ~~**Evaluation dataset `agentic_workflows_v1` and its runner (plan tasks 7.3 and 7.15): not built.**~~ **Done 2026-12-09** on the owner's instruction to build the rest of Phase 7, as a fresh dataset frozen before its first run, with the limitation stated (§9a). The owner's scenario-card review did not happen.
 2. ~~**The PostgreSQL integration tests** have not been run (no database authorisation in this pass).~~ *Updated 2026-12-09:*
    - record-versions: 48 passed, 1 skipped;
    - restart: 11 passed, 1 failed, then the L3 test was corrected. **The rerun is DEFERRED**, as is the remaining integration verification (§9).
-3. **Manual browser checklist** (D18): hostile file and patient names; download behaviour; refresh, new tab and reconnect behaviour of the export store. Also the **two-tab browser check**. **Pending.**
-4. **Applying migration 0006 to `medimind`:** your step. *(2026-12-09: applied to `medimind_test` only.)*
+3. **Manual browser checklist** (D18): hostile file and patient names; download behaviour; refresh, new tab and reconnect behaviour of the export store. Also the **two-tab browser check**. Partial browser walkthrough performed on 2026-12-16; see docs/PHASE_8_PLAN.md §20. Remaining checks are incomplete.
+4. **Applying migration 0006 to `medimind`:** your step. *(2026-12-09: applied to `medimind_test` only.)* *2026-12-16: deferred. Visit preparation and `python -m app stats` need it on `medimind`.*
 5. ~~**The ADR-012 amendment** (LangGraph replaced by the hand-written state machine) needs your approval. It is recorded as Proposed in ADR-043.~~ **Resolved 2026-12-09 by ADR-046:** LangGraph is used, ADR-012 stands, and the amendment is withdrawn.
 6. **Outstanding review findings L1 and L3–L6** (lows from the independent review of the LangGraph implementation): **pending**. Their detailed contents were **not reverified** during the 2026-12-09 documentation checkpoint. M1, M2 and L2 from that review are fixed.
-7. **Three evaluation observations** (§9a): owner decision pending.
+   - *2026-12-10 (Phase 8 WS0):* the review text was located and each finding re-checked against the code.
+   - **L6 fixed, not yet verified.** `_offerable` in `app/ui/workflow_views.py` now catches a database error from `check_offer`. It logs the export id and the error class only, does not offer the file on that run and keeps the prepared entry. Every other exception still propagates. Three regression tests were added to `tests/test_workflow_ui.py` (`test_review_l6_…`); they have **not been run**. *2026-12-16: probably included in the passing default run of 2026-12-14 (inferred from markers).*
+   - ~~L1, L3, L4 and L5 remain pending an owner decision.~~ *Decided 2026-12-16 (ADR-049):* L1 deferred; L3 and L5 accepted; L4 keeps the current test.
+   - This L6 is the review finding, not the export-lifecycle test id L6.
+7. ~~**Three evaluation observations** (§9a): owner decision pending.~~ **Done:** fixed, with unit tests.

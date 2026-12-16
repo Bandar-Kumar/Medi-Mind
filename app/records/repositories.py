@@ -6,10 +6,13 @@ The records layer is the only database access path (ADR-016). Every function her
 - runs in exactly one transaction (``session_scope``: commit on success, roll back on any error);
 - returns plain frozen dataclasses, never ORM objects or sessions.
 
-There are two exceptions to the first rule, both about the patient scope itself (ADR-016):
+There are three exceptions to the first rule (ADR-016). Two are about the patient scope itself:
 ``create_patient`` (Task 2.6a) creates it, so there is no ``patient_id`` to take yet, and
-``list_patients`` (Task 1.8a) lists the scopes a user chooses from. Every other patient function
-(``patient_exists``, ``update_patient``) is scoped by its ``patient_id`` argument.
+``list_patients`` (Task 1.8a) lists the scopes a user chooses from. The third,
+``operational_aggregates`` (Phase 8 WS5, ADR-048), returns system-wide counts and durations only:
+no row, identifier, name, text or timestamp, and no per-patient or per-document grouping. Every
+other patient function (``patient_exists``, ``update_patient``) is scoped by its ``patient_id``
+argument.
 
 Parse protocol (agreed in the Task 2.5 design review, decisions D1-D8; not yet in the docs):
 1. ``claim_document_for_parsing`` (Tx A) locks the document row, checks it may be parsed, sets it to
@@ -51,7 +54,8 @@ from decimal import Decimal
 from enum import Enum, StrEnum
 from typing import Any, Final
 
-from sqlalchemy import Integer, cast, delete, exists, extract, func, select, update
+from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt
+from sqlalchemy import Integer, cast, delete, exists, extract, func, select, text, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -67,6 +71,11 @@ from app.records.models import (
     PipelineRun,
     ProcessingStatus,
     RunStatus,
+    WorkflowClosedReason,
+    WorkflowRun,
+    WorkflowStatus,
+    WorkflowStep,
+    WorkflowStepStatus,
 )
 
 logger = logging.getLogger(__name__)
@@ -1475,3 +1484,169 @@ def record_identity_failure(
         error_kind,
     )
     return run_id
+
+
+# --- Operational aggregates (Phase 8 WS5 part 4; PHASE_8_PLAN §11.4, ADR-048) -------------------
+
+# The documented third exception to "every function takes patient_id" (ADR-016, ADR-048). Why it
+# is unscoped: operational counts are system-level and hold no patient data, and a per-patient
+# version would have to iterate the patients, which exposes more, not less. What keeps it safe:
+# - a FIXED set of predefined aggregate statements; no filter argument, no caller-supplied SQL;
+# - GROUP BY only on stage, status, step, error kind and closed reason: never on a patient,
+#   document, run or time column;
+# - every group key passes an allowlist (an enum value, or a known stage) or the strict key
+#   pattern below; anything else is counted under "other", so a stored value can never become
+#   free text in the output;
+# - the result model holds integers, floats and those keys only (asserted by tests);
+# - the transaction is read-only (SET TRANSACTION READ ONLY) and rolled back.
+
+STATS_STAGES: Final = frozenset(
+    {"parse", "classify", "identity", "index", "extract", "clinical_extract"}
+)
+STATS_OTHER: Final = "other"
+_STATS_KEY = re.compile(r"[a-z][a-z0-9_]{0,39}")
+_RUN_STATUSES = frozenset(status.value for status in RunStatus)
+_WORKFLOW_STATUSES = frozenset(status.value for status in WorkflowStatus)
+_CLOSED_REASONS = frozenset(reason.value for reason in WorkflowClosedReason)
+_STEP_STATUSES = frozenset(status.value for status in WorkflowStepStatus)
+
+
+class OpsAggregates(BaseModel):
+    """System-wide operational aggregates: counts and durations, nothing else.
+
+    Keys are ``"<stage>.<status>"``, ``"<stage>.<error_kind>"``, ``"<stage>.p50"`` and the like.
+    There is deliberately no UUID, name, filename, text or timestamp field.
+    """
+
+    model_config = ConfigDict(frozen=True, extra="forbid", strict=True)
+
+    pipeline_runs: dict[str, StrictInt]  # "stage.status" -> runs
+    pipeline_failures: dict[str, StrictInt]  # "stage.error_kind" -> failed runs
+    pipeline_duration_ms: dict[str, StrictFloat]  # "stage.p50" / "stage.p95" (succeeded runs)
+    stale_parse_claims: StrictInt  # running parse claims older than STALE_CLAIM_SECONDS
+    workflow_runs: dict[str, StrictInt]  # status -> runs
+    workflow_closed: dict[str, StrictInt]  # closed_reason -> runs
+    workflow_steps: dict[str, StrictInt]  # "step.status" -> steps
+    workflow_step_duration_ms: dict[str, StrictFloat]  # "step.p50" / "step.p95"
+
+
+def _stats_key(value: object, allowed: frozenset[str] | None = None) -> str:
+    """``value`` if allowlisted (or, with no allowlist, a strict short identifier), else "other"."""
+    if not isinstance(value, str):
+        return STATS_OTHER
+    if allowed is not None:
+        return value if value in allowed else STATS_OTHER
+    return value if _STATS_KEY.fullmatch(value) else STATS_OTHER
+
+
+def _add(target: dict[str, int], key: str, count: object) -> None:
+    target[key] = target.get(key, 0) + int(count)  # type: ignore[call-overload]
+
+
+def _percentiles(rows: Sequence[Any], allowed: frozenset[str] | None) -> dict[str, float]:
+    """``key.p50``/``key.p95`` per group. A group bucketed to "other" is dropped (no merging)."""
+    result: dict[str, float] = {}
+    for row in rows:
+        key = _stats_key(row[0], allowed)
+        if key == STATS_OTHER or row[1] is None or row[2] is None:
+            continue
+        result[f"{key}.p50"] = round(float(row[1]), 1)
+        result[f"{key}.p95"] = round(float(row[2]), 1)
+    return result
+
+
+def operational_aggregates(*, factory: sessionmaker[Session] | None = None) -> OpsAggregates:
+    """The fixed operational aggregates for ``python -m app stats``. Read-only.
+
+    Takes no filter argument (``factory`` is the test override every repository function has).
+    Never returns rows, identifiers or per-patient data. A database error propagates unchanged;
+    the entry point sanitizes it.
+    """
+    p50 = 0.5
+    p95 = 0.95
+    with session_scope(factory) as session:
+        session.execute(text("SET TRANSACTION READ ONLY"))  # first statement of the transaction
+        runs = session.execute(
+            select(PipelineRun.stage, PipelineRun.status, func.count()).group_by(
+                PipelineRun.stage, PipelineRun.status
+            )
+        ).all()
+        failures = session.execute(
+            select(PipelineRun.stage, PipelineRun.error_kind, func.count())
+            .where(PipelineRun.status == RunStatus.FAILED.value)
+            .group_by(PipelineRun.stage, PipelineRun.error_kind)
+        ).all()
+        run_durations = session.execute(
+            select(
+                PipelineRun.stage,
+                func.percentile_cont(p50).within_group(PipelineRun.duration_ms),
+                func.percentile_cont(p95).within_group(PipelineRun.duration_ms),
+            )
+            .where(
+                PipelineRun.status == RunStatus.SUCCEEDED.value,
+                PipelineRun.duration_ms.is_not(None),
+            )
+            .group_by(PipelineRun.stage)
+        ).all()
+        stale = session.execute(
+            select(func.count())
+            .select_from(PipelineRun)
+            .where(
+                PipelineRun.stage == PARSE_STAGE,
+                PipelineRun.status == RunStatus.RUNNING.value,
+                PipelineRun.started_at < func.now() - dt.timedelta(seconds=STALE_CLAIM_SECONDS),
+            )
+        ).scalar_one()
+        workflow = session.execute(
+            select(WorkflowRun.status, func.count()).group_by(WorkflowRun.status)
+        ).all()
+        closed = session.execute(
+            select(WorkflowRun.closed_reason, func.count())
+            .where(WorkflowRun.closed_reason.is_not(None))
+            .group_by(WorkflowRun.closed_reason)
+        ).all()
+        steps = session.execute(
+            select(WorkflowStep.step, WorkflowStep.status, func.count()).group_by(
+                WorkflowStep.step, WorkflowStep.status
+            )
+        ).all()
+        step_durations = session.execute(
+            select(
+                WorkflowStep.step,
+                func.percentile_cont(p50).within_group(WorkflowStep.duration_ms),
+                func.percentile_cont(p95).within_group(WorkflowStep.duration_ms),
+            )
+            .where(WorkflowStep.status == WorkflowStepStatus.SUCCEEDED.value)
+            .group_by(WorkflowStep.step)
+        ).all()
+        session.rollback()  # nothing to keep: the transaction only read
+
+    pipeline_runs: dict[str, int] = {}
+    for stage, status, count in runs:
+        key = f"{_stats_key(stage, STATS_STAGES)}.{_stats_key(status, _RUN_STATUSES)}"
+        _add(pipeline_runs, key, count)
+    pipeline_failures: dict[str, int] = {}
+    for stage, kind, count in failures:
+        _add(pipeline_failures, f"{_stats_key(stage, STATS_STAGES)}.{_stats_key(kind)}", count)
+    workflow_runs: dict[str, int] = {}
+    for status, count in workflow:
+        _add(workflow_runs, _stats_key(status, _WORKFLOW_STATUSES), count)
+    workflow_closed: dict[str, int] = {}
+    for reason, count in closed:
+        _add(workflow_closed, _stats_key(reason, _CLOSED_REASONS), count)
+    workflow_steps: dict[str, int] = {}
+    for step, status, count in steps:
+        _add(workflow_steps, f"{_stats_key(step)}.{_stats_key(status, _STEP_STATUSES)}", count)
+
+    result = OpsAggregates(
+        pipeline_runs=pipeline_runs,
+        pipeline_failures=pipeline_failures,
+        pipeline_duration_ms=_percentiles(run_durations, STATS_STAGES),
+        stale_parse_claims=int(stale),
+        workflow_runs=workflow_runs,
+        workflow_closed=workflow_closed,
+        workflow_steps=workflow_steps,
+        workflow_step_duration_ms=_percentiles(step_durations, None),
+    )
+    logger.info("Operational aggregates read: groups=%d", len(pipeline_runs) + len(workflow_steps))
+    return result

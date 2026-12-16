@@ -8,6 +8,7 @@ or reconnect does, nor whether a browser saved a file. Those need the owner's ma
 
 import dataclasses
 import functools
+import logging
 import re
 import uuid
 from pathlib import Path
@@ -15,6 +16,7 @@ from pathlib import Path
 import pytest
 from langgraph.checkpoint.memory import InMemorySaver
 from markdown_it import MarkdownIt
+from sqlalchemy.exc import OperationalError
 from streamlit.testing.v1 import AppTest
 
 from app.services import appointment_prep as svc
@@ -529,6 +531,102 @@ def test_L6_tampered_session_bytes_are_deleted_not_offered(wf) -> None:
     store[key] = store[key].model_copy(update={"data": store[key].data + b"tampered"})
     at.run()
     assert _prepared(at) == {} and _downloads(at) == []
+
+
+# --- review finding L6 (Phase 7 LangGraph review): a database error in the export check ----------
+# Not the export-lifecycle "L6" above: that series is PHASE_7_PLAN's test ids.
+
+SENTINEL_SECRET = "host=db.invalid password=REVIEW-L6-SENTINEL"
+
+
+class _Captured(logging.Handler):
+    """Records of the workflow-views logger, kept as LogRecords (nothing is printed)."""
+
+    def __init__(self) -> None:
+        super().__init__(level=logging.DEBUG)
+        self.records: list[logging.LogRecord] = []
+
+    def emit(self, record: logging.LogRecord) -> None:
+        self.records.append(record)
+
+
+@pytest.fixture
+def captured_log():
+    handler = _Captured()
+    logger = workflow_views.logger
+    previous = logger.level
+    logger.addHandler(handler)
+    logger.setLevel(logging.DEBUG)
+    try:
+        yield handler
+    finally:
+        logger.removeHandler(handler)
+        logger.setLevel(previous)
+
+
+def _failing_get_export(monkeypatch, store, error: Exception) -> dict:
+    """Make the fake store's ``get_export`` (reached only through ``check_offer``) raise."""
+    real = store.get_export
+    switch = {"fail": True}
+
+    def get_export(patient_id, export_id):  # noqa: ANN001, ANN202
+        if switch["fail"]:
+            raise error
+        return real(patient_id, export_id)
+
+    monkeypatch.setattr(store, "get_export", get_export)
+    return switch
+
+
+def _db_error() -> OperationalError:
+    return OperationalError("SELECT export", {"id": "x"}, Exception(SENTINEL_SECRET))
+
+
+def test_review_l6_db_error_in_export_check_keeps_the_page_and_the_file(
+    wf, monkeypatch, captured_log
+) -> None:
+    _, _, store = wf
+    at = _approved_run(_page("Visit preparation"))
+    _click(at, "Prepare a new export")
+    (key,) = _prepared(at)
+    _failing_get_export(monkeypatch, store, _db_error())
+    at.run()
+    assert not at.exception
+    assert workflow_views.NOT_AVAILABLE in _texts(at)
+    assert _downloads(at) == []
+    assert list(_prepared(at)) == [key]  # kept: a transient error says nothing about the file
+    assert [b for b in at.button if b.label == "Delete workflow history"]  # rendered after it
+    failures = [r for r in captured_log.records if "Prepared export check failed" in r.msg]
+    assert failures, "the database error was not logged"
+    for record in captured_log.records:
+        message = record.getMessage()
+        assert "REVIEW-L6-SENTINEL" not in message and "SELECT export" not in message
+        assert record.exc_info is None
+        assert not any(isinstance(arg, BaseException) for arg in record.args or ())
+    assert "error_class=OperationalError" in failures[0].getMessage()
+    assert "REVIEW-L6-SENTINEL" not in _texts(at)
+
+
+def test_review_l6_file_is_offered_again_after_the_db_error_clears(wf, monkeypatch) -> None:
+    _, _, store = wf
+    at = _approved_run(_page("Visit preparation"))
+    _click(at, "Prepare a new export")
+    switch = _failing_get_export(monkeypatch, store, _db_error())
+    at.run()
+    assert _downloads(at) == []
+    switch["fail"] = False
+    at.run()
+    assert not at.exception
+    assert len(_downloads(at)) == 1
+
+
+def test_review_l6_non_database_errors_still_propagate(wf, monkeypatch) -> None:
+    _, _, store = wf
+    at = _approved_run(_page("Visit preparation"))
+    _click(at, "Prepare a new export")
+    _failing_get_export(monkeypatch, store, RuntimeError("not a database error"))
+    at.run()
+    assert at.exception  # not swallowed by the database-error handling
 
 
 def test_L7_and_L8_wording_and_a_new_session(wf) -> None:

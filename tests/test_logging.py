@@ -32,7 +32,8 @@ def test_json_format_produces_parseable_lines_with_extras() -> None:
     assert "timestamp" in record
 
 
-def test_json_format_includes_exception_traceback() -> None:
+def test_json_format_includes_safe_exception_traceback() -> None:
+    # Phase 8 (ADR-048): the type and frame locations are kept; the message is not.
     stream = io.StringIO()
     configure_logging("INFO", "json", stream=stream)
     try:
@@ -40,7 +41,10 @@ def test_json_format_includes_exception_traceback() -> None:
     except ValueError:
         logging.getLogger("app.test").exception("failed")
     record = json.loads(stream.getvalue().strip())
-    assert "ValueError: boom" in record["exception"]
+    assert record["exc_type"] == "ValueError"
+    assert "ValueError" in record["exception"]
+    assert "test_logging.py" in record["exception"]
+    assert "boom" not in record["exception"]
 
 
 def test_configuring_twice_keeps_a_single_medimind_handler() -> None:

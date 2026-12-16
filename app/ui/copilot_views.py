@@ -20,7 +20,7 @@ import streamlit as st
 
 from app.services import clinical_records, copilot, ui_runtime
 from app.ui import texts
-from app.ui.safe_text import escape_label
+from app.ui.safe_text import clean, escape_label
 from app.ui.views import (
     DOCUMENT_KEY,
     _embedder,
@@ -167,7 +167,9 @@ def show_answer(patient: Any, answer: Any) -> None:
             prefix = "Calculation: " if claim.kind == "calculation" else ""
             st.text(f"• {prefix}{claim.text} {cites}".rstrip())
     for missing in answer.missing:
-        st.caption(f"Not found: {missing}")
+        # Can quote words of the user's question (unrecognised test names): plain text, never
+        # Markdown (ADR-045; Phase 8 finding SEC-F2).
+        st.text(f"Not found: {clean(missing)}")
     for note in answer.notes:
         st.caption(ui_runtime.COPILOT_NOTES.get(note, note))
     if answer.issues:

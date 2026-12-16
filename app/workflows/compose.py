@@ -1,4 +1,4 @@
-"""Deterministic section builders and the draft model ``sections-1`` / ``compose-1``.
+"""Deterministic section builders and the draft model ``sections-1`` / ``compose-2``.
 
 Pure functions of (snapshot, request, exclusions, versions): the same inputs always give the same
 draft, so the same evidence gives the same ``draft_hash`` (D29). Only stored values are used;
@@ -372,8 +372,10 @@ def question_lines(
                 identity_confirmed=all(m.identity_confirmed for m in members),
             )
         )
+    # Only when no allergy record exists at all: records awaiting review are counted by q.review,
+    # and saying "no allergy status is documented" would be untrue.
     if SectionKey.ALLERGIES in request.sections and not any(
-        f.fact_type == "allergy" and f.usable for f in facts
+        f.fact_type == "allergy" and (f.usable or f.uncertain) for f in facts
     ):
         lines.append(
             Line(
@@ -551,9 +553,16 @@ def build_draft(
         review.append(_notice("undated", "notice.undated", Label.UNCERTAIN, count=undated))
 
     gaps = built[SectionKey.GAPS]
+    # A section that is empty only because its items await review must not read as "none found"
+    # (or, for allergies, as "not documented"). Same counts as the review notices above.
+    awaiting = {FACT_SECTION.get(t, SectionKey.EVENTS) for t, n in review_by_type.items() if n}
     for key in (SectionKey.MEDICATIONS, SectionKey.ALLERGIES, SectionKey.EVENTS, SectionKey.LABS):
         if key in request.sections and not built[key]:
-            if key == SectionKey.ALLERGIES:
+            if key in awaiting:
+                gaps.append(
+                    _notice(f"gap:{key}", "gap.awaiting_review", Label.UNAVAILABLE, what=WHAT[key])
+                )
+            elif key == SectionKey.ALLERGIES:
                 gaps.append(_notice("gap:allergies", "gap.allergy_unknown", Label.UNAVAILABLE))
             else:
                 gaps.append(_notice(f"gap:{key}", "gap.none", Label.UNAVAILABLE, what=WHAT[key]))
@@ -562,11 +571,18 @@ def build_draft(
     )
 
     selected = set(request.sections) | set(ALWAYS_SECTIONS)
+    # Excluding a medication fact also removes the status question that names it (that question
+    # cites only this fact). The stored exclusions stay exactly what the reviewer chose.
+    effective = exclusions | {
+        f"question:med_status:{key.removeprefix('fact:')}"
+        for key in exclusions
+        if key.startswith("fact:")
+    }
     sections = []
     for key in SECTION_ORDER:
         if key not in selected:
             continue
-        kept = [line for line in built[key] if not (line.excludable and line.key in exclusions)]
+        kept = [line for line in built[key] if not (line.excludable and line.key in effective)]
         excluded = len(built[key]) - len(kept)
         if excluded:
             kept.append(

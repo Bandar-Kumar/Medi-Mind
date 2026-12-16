@@ -32,6 +32,10 @@ ALLOWED_RECORDS_NAMES: dict[str, set[str]] = {
         "SchemaState",
         "run_upgrade",  # `python -m app migrate` (upgrade only)
     },
+    "app.records.health": {  # Phase 8 WS4: read-only stale_claims health check (R2-10)
+        "STALE_CLAIM_SECONDS",
+        "stale_parse_claim_count",
+    },
     "app.records.repositories": {
         "PageRecord",  # app/services/parsed_pages.py (Task 2.5c)
         "ProcessingErrorKind",
@@ -66,6 +70,9 @@ ALLOWED_RECORDS_NAMES: dict[str, set[str]] = {
         "list_patients",
         "rename_document",
         "update_patient",
+        "OpsAggregates",  # app/services/ops_stats.py (Phase 8 WS5; ADR-048): aggregates only
+        "STALE_CLAIM_SECONDS",
+        "operational_aggregates",
     },
     "app.records.facts": {  # Phase 3 services (docs/PHASE_3_PLAN.md); the pure gate rule too
         "ALREADY_EXTRACTED",
@@ -321,7 +328,16 @@ def test_importing_the_app_does_not_load_docling_or_torch() -> None:
 
 # The only public repository functions that do not take ``patient_id`` first: they create or list
 # the patient scopes themselves (ADR-016, ADR-033). Every other one must be patient-scoped.
-UNSCOPED_REPOSITORY_FUNCTIONS = frozenset({"create_patient", "list_patients"})
+#
+# ``operational_aggregates`` (Phase 8 WS5 part 4; PHASE_8_PLAN §11.4, ADR-048) is the single
+# documented system-level exception. Rationale: operational counts are system-level and contain no
+# patient data, and per-patient scoping would require iterating patients, which is a larger
+# exposure. It runs a fixed set of aggregate statements, takes no filter argument and returns only
+# counts and durations keyed by allowlisted stage, status and error codes
+# (``tests/test_ops_stats.py`` asserts the return type and the statements).
+UNSCOPED_REPOSITORY_FUNCTIONS = frozenset(
+    {"create_patient", "list_patients", "operational_aggregates"}
+)
 # The complete public repository API (Task 1.8f). Adding a function must update this list
 # deliberately, so its patient scoping is reviewed.
 PUBLIC_REPOSITORY_API = frozenset(
@@ -346,6 +362,7 @@ PUBLIC_REPOSITORY_API = frozenset(
         "get_patient",  # Task 2.8 (ADR-036)
         "record_identity_check",
         "record_identity_failure",
+        "operational_aggregates",  # Phase 8 WS5 (ADR-048): unscoped, aggregates only
     }
 )
 

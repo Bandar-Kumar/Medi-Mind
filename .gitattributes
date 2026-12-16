@@ -1,0 +1,13 @@
+# Frozen synthetic datasets: their SHA-256 hashes are pinned, so Git must never
+# convert line endings here. "-text" keeps the exact bytes and still allows diffs.
+data/synthetic/** -text
+
+# These four manifests were committed with LF but have CRLF working copies.
+# "!text" keeps Git's default handling, so they do not appear as modified.
+# No hash of these four files is pinned.
+data/synthetic/copilot_v0/manifest.json !text
+data/synthetic/copilot_v1/manifest.json !text
+data/synthetic/longitudinal_v0/manifest.json !text
+data/synthetic/longitudinal_v1/manifest.json !text
+# Treat frozen PDFs as binary for Git diff/check purposes.
+data/synthetic/**/*.pdf -diff

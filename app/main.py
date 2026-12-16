@@ -14,7 +14,14 @@ from app import __version__
 from app.core.config import Settings, get_settings
 from app.core.errors import ConfigurationError, MediMindError
 from app.core.health import format_report, overall_status, run_health_checks
-from app.core.logging import configure_logging
+from app.core.logging import (
+    UNSAFE_TRACEBACKS_DATABASE,
+    UNSAFE_TRACEBACKS_ENV,
+    configure_logging,
+    error_code,
+    log_context,
+    unsafe_tracebacks_allowed,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -263,7 +270,22 @@ def run_seed_reference(settings: Settings) -> int:
     return EXIT_OK
 
 
+def run_stats(settings: Settings, args: argparse.Namespace) -> int:
+    """Print the fixed operational aggregates (Phase 8 WS5; ADR-048). Read-only.
+
+    Counts and duration percentiles by stage, status and error kind only: no patient, document,
+    file name, text or timestamp is read into the output. Nothing is recovered or written.
+    """
+    from app.services.ops_stats import format_stats, read_stats
+
+    stats = read_stats()
+    print(format_stats(stats, args.output), flush=True)
+    logger.info("Stats printed: format=%s", args.output)
+    return EXIT_OK
+
+
 ARG_COMMANDS: dict[str, Callable[[Settings, argparse.Namespace], int]] = {
+    "stats": run_stats,
     "index": run_index,
     "ask": run_ask,
     "classify": run_classify,
@@ -277,12 +299,24 @@ COMMANDS["seed-reference"] = run_seed_reference
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="python -m app", description="MediMind command line.")
     parser.add_argument("--version", action="version", version=f"MediMind {__version__}")
+    parser.add_argument(
+        "--debug-local",
+        action="store_true",
+        help=(
+            f"log full exception messages; also needs {UNSAFE_TRACEBACKS_ENV}=1, text logs and "
+            f"the {UNSAFE_TRACEBACKS_DATABASE} database (local debugging on synthetic data only)"
+        ),
+    )
     subcommands = parser.add_subparsers(dest="command")
     subcommands.add_parser("health", help="check that the environment is set up correctly")
     subcommands.add_parser(
         "migrate",
         help="upgrade the database schema to the latest migration (downgrades: alembic CLI only)",
     )
+    stats = subcommands.add_parser(
+        "stats", help="print operational aggregates (counts and durations only; read-only)"
+    )
+    stats.add_argument("--output", choices=("text", "json"), default="text", help="output format")
     index = subcommands.add_parser(
         "index", help="chunk and embed parsed documents for evidence search (R1)"
     )
@@ -345,14 +379,29 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Configuration error. {exc}", file=sys.stderr)
         return EXIT_CONFIG_ERROR
 
-    configure_logging(settings.log_level, settings.log_format)
+    unsafe = unsafe_tracebacks_allowed(
+        settings.log_format,
+        database_name=settings.db_name,
+        debug_local=args.debug_local,
+        streamlit=False,
+    )
+    configure_logging(settings.log_level, settings.log_format, unsafe_tracebacks=unsafe)
 
+    # One correlation id per CLI command (PHASE_8_PLAN §11.2); nested services inherit it.
+    with log_context(f"cli.{args.command}"):
+        return _run_command(args, settings)
+
+
+def _run_command(args: argparse.Namespace, settings: Settings) -> int:
     try:
         if args.command in ARG_COMMANDS:
             return ARG_COMMANDS[args.command](settings, args)
         return COMMANDS[args.command](settings)
     except MediMindError as exc:  # expected failure: clear message, no traceback
-        logger.error("%s", exc)
+        # MediMind error messages are fixed text by contract (app/core/errors.py): they name
+        # limits and identifiers, never content. str() is passed so the message is kept; the
+        # safe formatter would reduce an exception argument to its type name.
+        logger.error("%s", str(exc), extra={"error_code": error_code(exc)})
         return EXIT_FAILURE
     except Exception as exc:
         # Database errors: log only the sanitized category, class name and SQLSTATE. Their raw
@@ -364,6 +413,7 @@ def main(argv: list[str] | None = None) -> int:
                 "Database error while running %r: %s", args.command, describe_db_error(exc)
             )
             return EXIT_FAILURE
-        # Anything else is a bug: log the full traceback so it can be fixed.
+        # Anything else is a bug: log the safe traceback (types, error codes, frame locations;
+        # never messages) so it can be located and fixed. See app/core/logging.py.
         logger.exception("Unexpected error while running %r", args.command)
         return EXIT_FAILURE

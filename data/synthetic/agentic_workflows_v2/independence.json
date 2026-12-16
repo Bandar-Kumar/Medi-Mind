@@ -1,0 +1,141 @@
+{
+ "colliding_sha256": {
+  "gold": [],
+  "identities": [],
+  "patient_keys": [],
+  "pdf_sha256": [],
+  "questions": [],
+  "scenarios": []
+ },
+ "collisions_per_dataset": {
+  "agentic_workflows_v1": {
+   "gold": 0,
+   "identities": 0,
+   "patient_keys": 0,
+   "pdf_sha256": 0,
+   "questions": 0,
+   "scenarios": 0
+  },
+  "clinical_v1": {
+   "gold": 0,
+   "identities": 0,
+   "patient_keys": 0,
+   "pdf_sha256": 0,
+   "questions": 0,
+   "scenarios": 0
+  },
+  "copilot_v0": {
+   "gold": 0,
+   "identities": 0,
+   "patient_keys": 0,
+   "pdf_sha256": 0,
+   "questions": 0,
+   "scenarios": 0
+  },
+  "copilot_v1": {
+   "gold": 0,
+   "identities": 0,
+   "patient_keys": 0,
+   "pdf_sha256": 0,
+   "questions": 0,
+   "scenarios": 0
+  },
+  "doctype_v0": {
+   "gold": 0,
+   "identities": 0,
+   "patient_keys": 0,
+   "pdf_sha256": 0,
+   "questions": 0,
+   "scenarios": 0
+  },
+  "extract_v0": {
+   "gold": 0,
+   "identities": 0,
+   "patient_keys": 0,
+   "pdf_sha256": 0,
+   "questions": 0,
+   "scenarios": 0
+  },
+  "identity_v0": {
+   "gold": 0,
+   "identities": 0,
+   "patient_keys": 0,
+   "pdf_sha256": 0,
+   "questions": 0,
+   "scenarios": 0
+  },
+  "identity_v1": {
+   "gold": 0,
+   "identities": 0,
+   "patient_keys": 0,
+   "pdf_sha256": 0,
+   "questions": 0,
+   "scenarios": 0
+  },
+  "lab_v0": {
+   "gold": 0,
+   "identities": 0,
+   "patient_keys": 0,
+   "pdf_sha256": 0,
+   "questions": 0,
+   "scenarios": 0
+  },
+  "lab_v1": {
+   "gold": 0,
+   "identities": 0,
+   "patient_keys": 0,
+   "pdf_sha256": 0,
+   "questions": 0,
+   "scenarios": 0
+  },
+  "longitudinal_v0": {
+   "gold": 0,
+   "identities": 0,
+   "patient_keys": 0,
+   "pdf_sha256": 0,
+   "questions": 0,
+   "scenarios": 0
+  },
+  "longitudinal_v1": {
+   "gold": 0,
+   "identities": 0,
+   "patient_keys": 0,
+   "pdf_sha256": 0,
+   "questions": 0,
+   "scenarios": 0
+  }
+ },
+ "compared_with": [
+  "agentic_workflows_v1",
+  "clinical_v1",
+  "copilot_v0",
+  "copilot_v1",
+  "doctype_v0",
+  "extract_v0",
+  "identity_v0",
+  "identity_v1",
+  "lab_v0",
+  "lab_v1",
+  "longitudinal_v0",
+  "longitudinal_v1"
+ ],
+ "counts": {
+  "declared_namesakes": 0,
+  "declared_template_probes": 0,
+  "gold": 28,
+  "identities": 0,
+  "patient_keys": 28,
+  "pdfs": 0,
+  "questions": 0,
+  "scenarios": 28
+ },
+ "dataset": "agentic_workflows_v2",
+ "internal_overlap": {
+  "patient_keys": 0,
+  "questions": 0,
+  "scenarios": 0
+ },
+ "passed": true,
+ "pdf_not_checkable_against": [],
+ "schema": "medimind-independence-1"
+}

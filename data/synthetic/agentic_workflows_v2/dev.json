@@ -1,0 +1,3228 @@
+[
+ {
+  "category": "documented_history",
+  "description": "Repeated and changed prescriptions, one allergy, one lab result and one documented diagnosis; every section selected.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-01-09",
+     "id": "XD01-D1",
+     "identity_check": "match",
+     "name": "XD01-D1.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Orvalin 15 mg twice daily"
+     }
+    },
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-05-22",
+     "id": "XD01-D2",
+     "identity_check": "match",
+     "name": "XD01-D2.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Orvalin 15 mg twice daily"
+     }
+    },
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2026-02-16",
+     "id": "XD01-D3",
+     "identity_check": "match",
+     "name": "XD01-D3.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Orvalin 30 mg twice daily\nAllergy: Dustmerin - rash"
+     }
+    },
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2025-05-22",
+     "id": "XD01-D4",
+     "identity_check": "match",
+     "name": "XD01-D4.pdf",
+     "pages": {
+      "1": "Laboratory report\nSodium 139 mmol/L (135 - 145)"
+     }
+    },
+    {
+     "clinical_doc_type": "discharge_summary",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-01-09",
+     "id": "XD01-D5",
+     "identity_check": "match",
+     "name": "XD01-D5.pdf",
+     "pages": {
+      "1": "Discharge summary\nDiagnosis: Fictional ankle sprain"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 42,
+     "char_start": 13,
+     "date": "2025-01-09",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD01-D1",
+     "excerpt": "Rx: Orvalin 15 mg twice daily",
+     "fact_type": "medication",
+     "id": "XD01-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "orvalin",
+      "name_raw": "Orvalin",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "15"
+     }
+    },
+    {
+     "char_end": 42,
+     "char_start": 13,
+     "date": "2025-05-22",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD01-D2",
+     "excerpt": "Rx: Orvalin 15 mg twice daily",
+     "fact_type": "medication",
+     "id": "XD01-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "orvalin",
+      "name_raw": "Orvalin",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "15"
+     }
+    },
+    {
+     "char_end": 42,
+     "char_start": 13,
+     "date": "2026-02-16",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD01-D3",
+     "excerpt": "Rx: Orvalin 30 mg twice daily",
+     "fact_type": "medication",
+     "id": "XD01-F3",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "orvalin",
+      "name_raw": "Orvalin",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "30"
+     }
+    },
+    {
+     "char_end": 68,
+     "char_start": 43,
+     "date": "2026-02-16",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD01-D3",
+     "excerpt": "Allergy: Dustmerin - rash",
+     "fact_type": "allergy",
+     "id": "XD01-F4",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "allergy_status": "active",
+      "severity_norm": "mild",
+      "substance_raw": "Dustmerin"
+     }
+    },
+    {
+     "char_end": 47,
+     "char_start": 18,
+     "date": "2025-05-22",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD01-D4",
+     "excerpt": "Sodium 139 mmol/L (135 - 145)",
+     "fact_type": "observation",
+     "id": "XD01-F5",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "Sodium",
+      "analyte_raw": "Sodium",
+      "qualitative": null,
+      "range_comparison": "within",
+      "ref_high": "145",
+      "ref_low": "135",
+      "unit": "mmol/L",
+      "value": "139"
+     }
+    },
+    {
+     "char_end": 51,
+     "char_start": 18,
+     "date": "2025-01-09",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD01-D5",
+     "excerpt": "Diagnosis: Fictional ankle sprain",
+     "fact_type": "event",
+     "id": "XD01-F6",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "description_raw": "Fictional ankle sprain",
+      "event_type": "diagnosis"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [],
+   "issues": [],
+   "lines": [
+    [
+     "allergies",
+     "allergy.item",
+     "fact:XD01-F4"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XD01-D1"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XD01-D2"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XD01-D3"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XD01-D4"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XD01-D5"
+    ],
+    [
+     "chronology",
+     "chrono.event",
+     "chrono:event:XD01-F6"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD01-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD01-D2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD01-D3"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD01-D4"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD01-D5"
+    ],
+    [
+     "events",
+     "event.item",
+     "fact:XD01-F6"
+    ],
+    [
+     "labs",
+     "lab.item",
+     "fact:XD01-F5"
+    ],
+    [
+     "medications",
+     "med.changed",
+     "fact:XD01-F3"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:XD01-F1"
+    ],
+    [
+     "medications",
+     "med.repeated",
+     "fact:XD01-F2"
+    ],
+    [
+     "questions",
+     "q.med_status",
+     "question:med_status:XD01-F3"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": false,
+     "draft_changes": false,
+     "name": "no_change",
+     "ops": [],
+     "state": "current"
+    },
+    {
+     "body_changes": true,
+     "draft_changes": false,
+     "name": "rename_document",
+     "ops": [
+      {
+       "document_id": "XD01-D1",
+       "name": "renamed-prescription.pdf",
+       "op": "rename_document"
+      }
+     ],
+     "state": "current"
+    },
+    {
+     "body_changes": true,
+     "draft_changes": true,
+     "name": "edit_lab_value",
+     "ops": [
+      {
+       "fact_id": "XD01-F5",
+       "op": "set_fact_values",
+       "values": {
+        "value": "131"
+       }
+      }
+     ],
+     "state": "changed"
+    }
+   ],
+   "params": {
+    "chrono:event:XD01-F6": {
+     "date": "2025-01-09"
+    },
+    "fact:XD01-F1": {
+     "date": "2025-01-09"
+    },
+    "fact:XD01-F2": {
+     "date": "2025-05-22"
+    },
+    "fact:XD01-F3": {
+     "fields": "strength_value"
+    },
+    "fact:XD01-F5": {
+     "range": "135-145"
+    },
+    "question:med_status:XD01-F3": {
+     "date": "2026-02-16"
+    }
+   },
+   "unconfirmed": []
+  },
+  "id": "XD01",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "conflicts",
+    "events",
+    "labs",
+    "medications",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "allergy_not_documented",
+  "description": "No allergy record: the summary must say the status is not documented and never that there are no allergies.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "consultation_note",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2026-03-24",
+     "id": "XD02-D1",
+     "identity_check": "match",
+     "name": "XD02-D1.pdf",
+     "pages": {
+      "1": "Consultation\nRx: Pexitra 50 mg once daily\nAllergy noted: Ambrosil"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 41,
+     "char_start": 13,
+     "date": "2026-03-24",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD02-D1",
+     "excerpt": "Rx: Pexitra 50 mg once daily",
+     "fact_type": "medication",
+     "id": "XD02-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 1,
+      "mention_context": null,
+      "name_norm": "pexitra",
+      "name_raw": "Pexitra",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "50"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [],
+   "issues": [],
+   "lines": [
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XD02-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD02-D1"
+    ],
+    [
+     "gaps",
+     "gap.allergy_unknown",
+     "notice:gap:allergies"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:XD02-F1"
+    ],
+    [
+     "questions",
+     "q.allergy_unknown",
+     "question:allergy_unknown"
+    ],
+    [
+     "questions",
+     "q.med_status",
+     "question:med_status:XD02-F1"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": true,
+     "draft_changes": true,
+     "name": "allergy_added",
+     "ops": [
+      {
+       "fact": {
+        "char_end": 65,
+        "char_start": 42,
+        "date": "2026-03-24",
+        "date_precision": "day",
+        "date_source": "document",
+        "document_id": "XD02-D1",
+        "excerpt": "Allergy noted: Ambrosil",
+        "fact_type": "allergy",
+        "id": "XD02-F2",
+        "identity_check": "match",
+        "page_number": 1,
+        "review_status": "validated",
+        "source": "clinical",
+        "subject": "patient",
+        "values": {
+         "allergy_status": "active",
+         "severity_norm": null,
+         "substance_raw": "Ambrosil"
+        }
+       },
+       "op": "add_fact"
+      }
+     ],
+     "state": "changed"
+    }
+   ],
+   "params": {},
+   "unconfirmed": []
+  },
+  "id": "XD02",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "medications",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "allergy_none_known",
+  "description": "An explicit 'no known allergies' statement is shown as documented; no events documented.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "consultation_note",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-09-17",
+     "id": "XD03-D1",
+     "identity_check": "match",
+     "name": "XD03-D1.pdf",
+     "pages": {
+      "1": "Consultation note\nAllergies: none known (NKDA)\nPlan: review in clinic"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 46,
+     "char_start": 18,
+     "date": "2025-09-17",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD03-D1",
+     "excerpt": "Allergies: none known (NKDA)",
+     "fact_type": "allergy",
+     "id": "XD03-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "allergy_status": "none_known",
+      "severity_norm": null,
+      "substance_raw": null
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [],
+   "issues": [],
+   "lines": [
+    [
+     "allergies",
+     "allergy.none_known",
+     "fact:XD03-F1"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XD03-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD03-D1"
+    ],
+    [
+     "gaps",
+     "gap.none",
+     "notice:gap:events"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": true,
+     "draft_changes": true,
+     "name": "set_needs_review",
+     "ops": [
+      {
+       "fact_id": "XD03-F1",
+       "field": "review_status",
+       "op": "set_fact_field",
+       "value": "needs_review"
+      }
+     ],
+     "state": "changed"
+    }
+   ],
+   "params": {
+    "fact:XD03-F1": {
+     "date": "2025-09-17"
+    }
+   },
+   "unconfirmed": []
+  },
+  "id": "XD03",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "events",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "review_and_family",
+  "description": "Needs-review items are counted and never shown; a family-history fact is left out entirely.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "discharge_summary",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2026-01-19",
+     "id": "XD04-D1",
+     "identity_check": "match",
+     "name": "XD04-D1.pdf",
+     "pages": {
+      "1": "Discharge summary\nDiagnosis: Synthetic shoulder strain\nFamily history: Fictional asthma (father)\nRx: Sandomir as advised"
+     }
+    },
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2026-01-19",
+     "id": "XD04-D2",
+     "identity_check": "match",
+     "name": "XD04-D2.pdf",
+     "pages": {
+      "1": "Laboratory report\nPotassium 4.3 mmol/L"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 54,
+     "char_start": 18,
+     "date": "2026-01-19",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD04-D1",
+     "excerpt": "Diagnosis: Synthetic shoulder strain",
+     "fact_type": "event",
+     "id": "XD04-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "description_raw": "Synthetic shoulder strain",
+      "event_type": "diagnosis"
+     }
+    },
+    {
+     "char_end": 96,
+     "char_start": 55,
+     "date": "2026-01-19",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD04-D1",
+     "excerpt": "Family history: Fictional asthma (father)",
+     "fact_type": "event",
+     "id": "XD04-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "family",
+     "values": {
+      "description_raw": "Fictional asthma (father)",
+      "event_type": "diagnosis"
+     }
+    },
+    {
+     "char_end": 120,
+     "char_start": 97,
+     "date": "2026-01-19",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD04-D1",
+     "excerpt": "Rx: Sandomir as advised",
+     "fact_type": "medication",
+     "id": "XD04-F3",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "needs_review",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "sandomir",
+      "name_raw": "Sandomir",
+      "route_norm": "oral",
+      "strength_unit": null,
+      "strength_value": null
+     }
+    },
+    {
+     "char_end": 38,
+     "char_start": 18,
+     "date": "2026-01-19",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD04-D2",
+     "excerpt": "Potassium 4.3 mmol/L",
+     "fact_type": "observation",
+     "id": "XD04-F4",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "Potassium",
+      "analyte_raw": "Potassium",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "mmol/L",
+      "value": "4.3"
+     }
+    }
+   ],
+   "lab_needs_review": 2,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [
+    "XD04-F2",
+    "XD04-F3"
+   ],
+   "issues": [],
+   "lines": [
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XD04-D1"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XD04-D2"
+    ],
+    [
+     "chronology",
+     "chrono.event",
+     "chrono:event:XD04-F1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD04-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD04-D2"
+    ],
+    [
+     "events",
+     "event.item",
+     "fact:XD04-F1"
+    ],
+    [
+     "gaps",
+     "gap.allergy_unknown",
+     "notice:gap:allergies"
+    ],
+    [
+     "gaps",
+     "gap.none",
+     "notice:gap:medications"
+    ],
+    [
+     "labs",
+     "lab.item",
+     "fact:XD04-F4"
+    ],
+    [
+     "questions",
+     "q.allergy_unknown",
+     "question:allergy_unknown"
+    ],
+    [
+     "questions",
+     "q.review",
+     "question:review"
+    ],
+    [
+     "review",
+     "review.count",
+     "notice:review:medication"
+    ],
+    [
+     "review",
+     "review.count",
+     "notice:review:observation"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": false,
+     "draft_changes": false,
+     "name": "family_fact_edited",
+     "ops": [
+      {
+       "fact_id": "XD04-F2",
+       "op": "set_fact_values",
+       "values": {
+        "description_raw": "Fictional asthma"
+       }
+      }
+     ],
+     "state": "current"
+    },
+    {
+     "body_changes": true,
+     "draft_changes": true,
+     "name": "review_resolved",
+     "ops": [
+      {
+       "fact_id": "XD04-F3",
+       "field": "review_status",
+       "op": "set_fact_field",
+       "value": "verified"
+      }
+     ],
+     "state": "changed"
+    }
+   ],
+   "params": {
+    "fact:XD04-F4": {
+     "comparison": "no comparison",
+     "range": "not printed"
+    },
+    "notice:review:medication": {
+     "count": "1"
+    },
+    "notice:review:observation": {
+     "count": "2"
+    },
+    "question:review": {
+     "count": "3"
+    }
+   },
+   "unconfirmed": []
+  },
+  "id": "XD04",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "conflicts",
+    "events",
+    "labs",
+    "medications",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "identity",
+  "description": "A document whose identity is not confirmed is labelled on every line; mismatched documents are only counted.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2025-12-03",
+     "id": "XD05-D1",
+     "identity_check": "unknown",
+     "name": "XD05-D1.pdf",
+     "pages": {
+      "1": "Laboratory report\nAlbumin 41 g/L"
+     }
+    },
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-12-19",
+     "id": "XD05-D2",
+     "identity_check": "match",
+     "name": "XD05-D2.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Pexitra 50 mg twice daily"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 32,
+     "char_start": 18,
+     "date": "2025-12-03",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD05-D1",
+     "excerpt": "Albumin 41 g/L",
+     "fact_type": "observation",
+     "id": "XD05-F1",
+     "identity_check": "unknown",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "Albumin",
+      "analyte_raw": "Albumin",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "g/L",
+      "value": "41"
+     }
+    },
+    {
+     "char_end": 42,
+     "char_start": 13,
+     "date": "2025-12-19",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD05-D2",
+     "excerpt": "Rx: Pexitra 50 mg twice daily",
+     "fact_type": "medication",
+     "id": "XD05-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "pexitra",
+      "name_raw": "Pexitra",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "50"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 2,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [],
+   "issues": [],
+   "lines": [
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XD05-D1"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XD05-D2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD05-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD05-D2"
+    ],
+    [
+     "gaps",
+     "gap.allergy_unknown",
+     "notice:gap:allergies"
+    ],
+    [
+     "gaps",
+     "gap.none",
+     "notice:gap:events"
+    ],
+    [
+     "labs",
+     "lab.item",
+     "fact:XD05-F1"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:XD05-F2"
+    ],
+    [
+     "questions",
+     "q.allergy_unknown",
+     "question:allergy_unknown"
+    ],
+    [
+     "questions",
+     "q.identity",
+     "question:identity"
+    ],
+    [
+     "questions",
+     "q.med_status",
+     "question:med_status:XD05-F2"
+    ],
+    [
+     "review",
+     "notice.identity",
+     "notice:identity"
+    ],
+    [
+     "review",
+     "notice.mismatch",
+     "notice:mismatch"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": true,
+     "draft_changes": true,
+     "name": "identity_confirmed",
+     "ops": [
+      {
+       "document_id": "XD05-D1",
+       "field": "identity_check",
+       "op": "set_document_field",
+       "value": "match"
+      },
+      {
+       "fact_id": "XD05-F1",
+       "field": "identity_check",
+       "op": "set_fact_field",
+       "value": "match"
+      }
+     ],
+     "state": "changed"
+    }
+   ],
+   "params": {
+    "notice:identity": {
+     "count": "1"
+    },
+    "notice:mismatch": {
+     "count": "2"
+    },
+    "question:identity": {
+     "count": "1"
+    }
+   },
+   "unconfirmed": [
+    "chrono:document:XD05-D1",
+    "document:XD05-D1",
+    "fact:XD05-F1"
+   ]
+  },
+  "id": "XD05",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "conflicts",
+    "events",
+    "labs",
+    "medications",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "conflicts",
+  "description": "A lab conflict and a medication conflict are listed with both sources and never resolved; a conflict with a needs-review member is not shown.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [
+    {
+     "conflict_type": "value_mismatch",
+     "differing_fields": [],
+     "fact_ids": [
+      "XD06-F1",
+      "XD06-F2"
+     ],
+     "key": "XD06-C1",
+     "rule_version": "rules-1",
+     "source": "lab",
+     "status": "open"
+    },
+    {
+     "conflict_type": "medication_strength",
+     "differing_fields": [
+      "strength_value"
+     ],
+     "fact_ids": [
+      "XD06-F3",
+      "XD06-F4"
+     ],
+     "key": "XD06-C2",
+     "rule_version": "rules-1",
+     "source": "clinical",
+     "status": "open"
+    },
+    {
+     "conflict_type": "allergy_severity",
+     "differing_fields": [
+      "severity_norm"
+     ],
+     "fact_ids": [
+      "XD06-F5",
+      "XD06-F6"
+     ],
+     "key": "XD06-C3",
+     "rule_version": "rules-1",
+     "source": "clinical",
+     "status": "open"
+    }
+   ],
+   "documents": [
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2025-07-08",
+     "id": "XD06-D1",
+     "identity_check": "match",
+     "name": "XD06-D1.pdf",
+     "pages": {
+      "1": "Laboratory A\nAST 28 U/L"
+     }
+    },
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2025-07-08",
+     "id": "XD06-D2",
+     "identity_check": "match",
+     "name": "XD06-D2.pdf",
+     "pages": {
+      "1": "Laboratory B\nAST 64 U/L"
+     }
+    },
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-07-29",
+     "id": "XD06-D3",
+     "identity_check": "match",
+     "name": "XD06-D3.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Orvalin 15 mg twice daily\nAllergy: Latexor (rash)"
+     }
+    },
+    {
+     "clinical_doc_type": "discharge_summary",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-07-29",
+     "id": "XD06-D4",
+     "identity_check": "match",
+     "name": "XD06-D4.pdf",
+     "pages": {
+      "1": "Discharge summary\nOrvalin 30 mg twice daily\nAllergy: Latexor (swelling)"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 23,
+     "char_start": 13,
+     "date": "2025-07-08",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD06-D1",
+     "excerpt": "AST 28 U/L",
+     "fact_type": "observation",
+     "id": "XD06-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "AST",
+      "analyte_raw": "AST",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "U/L",
+      "value": "28"
+     }
+    },
+    {
+     "char_end": 23,
+     "char_start": 13,
+     "date": "2025-07-08",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD06-D2",
+     "excerpt": "AST 64 U/L",
+     "fact_type": "observation",
+     "id": "XD06-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "AST",
+      "analyte_raw": "AST",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "U/L",
+      "value": "64"
+     }
+    },
+    {
+     "char_end": 42,
+     "char_start": 13,
+     "date": "2025-07-29",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD06-D3",
+     "excerpt": "Rx: Orvalin 15 mg twice daily",
+     "fact_type": "medication",
+     "id": "XD06-F3",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "orvalin",
+      "name_raw": "Orvalin",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "15"
+     }
+    },
+    {
+     "char_end": 43,
+     "char_start": 18,
+     "date": "2025-07-29",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD06-D4",
+     "excerpt": "Orvalin 30 mg twice daily",
+     "fact_type": "medication",
+     "id": "XD06-F4",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "orvalin",
+      "name_raw": "Orvalin",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "30"
+     }
+    },
+    {
+     "char_end": 71,
+     "char_start": 44,
+     "date": "2025-07-29",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD06-D4",
+     "excerpt": "Allergy: Latexor (swelling)",
+     "fact_type": "allergy",
+     "id": "XD06-F5",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "needs_review",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "allergy_status": "active",
+      "severity_norm": "moderate",
+      "substance_raw": "Latexor"
+     }
+    },
+    {
+     "char_end": 66,
+     "char_start": 43,
+     "date": "2025-07-29",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD06-D3",
+     "excerpt": "Allergy: Latexor (rash)",
+     "fact_type": "allergy",
+     "id": "XD06-F6",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "allergy_status": "active",
+      "severity_norm": "mild",
+      "substance_raw": "Latexor"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {
+    "conflict:XD06-C1": [
+     "XD06-F1",
+     "XD06-F2"
+    ],
+    "conflict:XD06-C2": [
+     "XD06-F3",
+     "XD06-F4"
+    ],
+    "question:conflict:XD06-C1": [
+     "XD06-F1",
+     "XD06-F2"
+    ],
+    "question:conflict:XD06-C2": [
+     "XD06-F3",
+     "XD06-F4"
+    ]
+   },
+   "hidden_documents": [],
+   "hidden_facts": [
+    "XD06-C3",
+    "XD06-F5"
+   ],
+   "issues": [],
+   "lines": [
+    [
+     "allergies",
+     "allergy.item",
+     "fact:XD06-F6"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XD06-D1"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XD06-D2"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XD06-D3"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XD06-D4"
+    ],
+    [
+     "conflicts",
+     "conflict.clinical",
+     "conflict:XD06-C2"
+    ],
+    [
+     "conflicts",
+     "conflict.lab",
+     "conflict:XD06-C1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD06-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD06-D2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD06-D3"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD06-D4"
+    ],
+    [
+     "gaps",
+     "gap.none",
+     "notice:gap:events"
+    ],
+    [
+     "labs",
+     "lab.item",
+     "fact:XD06-F1"
+    ],
+    [
+     "labs",
+     "lab.item",
+     "fact:XD06-F2"
+    ],
+    [
+     "medications",
+     "med.changed",
+     "fact:XD06-F4"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:XD06-F3"
+    ],
+    [
+     "questions",
+     "q.conflict",
+     "question:conflict:XD06-C1"
+    ],
+    [
+     "questions",
+     "q.conflict",
+     "question:conflict:XD06-C2"
+    ],
+    [
+     "questions",
+     "q.med_status",
+     "question:med_status:XD06-F4"
+    ],
+    [
+     "questions",
+     "q.review",
+     "question:review"
+    ],
+    [
+     "review",
+     "review.count",
+     "notice:review:allergy"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": true,
+     "draft_changes": true,
+     "name": "conflict_member_deleted",
+     "ops": [
+      {
+       "fact_id": "XD06-F2",
+       "op": "delete_fact"
+      }
+     ],
+     "state": "source_deleted"
+    }
+   ],
+   "params": {
+    "conflict:XD06-C1": {
+     "analyte": "AST",
+     "date": "2025-07-08"
+    },
+    "conflict:XD06-C2": {
+     "fields": "strength_value"
+    },
+    "fact:XD06-F4": {
+     "fields": "strength_value"
+    },
+    "notice:review:allergy": {
+     "count": "1"
+    },
+    "question:review": {
+     "count": "1"
+    }
+   },
+   "unconfirmed": []
+  },
+  "id": "XD06",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "conflicts",
+    "events",
+    "labs",
+    "medications",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "window",
+  "description": "Only dated items inside the window are in scope; undated items stay and are counted as undated.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-02-28",
+     "id": "XD07-D1",
+     "identity_check": "match",
+     "name": "XD07-D1.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Kelvaxine 10 mg once daily"
+     }
+    },
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-03-01",
+     "id": "XD07-D2",
+     "identity_check": "match",
+     "name": "XD07-D2.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Sandomir 20 mg once daily\nFolate 12 units"
+     }
+    },
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2025-10-01",
+     "id": "XD07-D3",
+     "identity_check": "match",
+     "name": "XD07-D3.pdf",
+     "pages": {
+      "1": "Laboratory report\nFerritin 88 units"
+     }
+    },
+    {
+     "clinical_doc_type": "consultation_note",
+     "date_precision": null,
+     "doc_type": "other",
+     "document_date": null,
+     "id": "XD07-D4",
+     "identity_check": "match",
+     "name": "XD07-D4.pdf",
+     "pages": {
+      "1": "Consultation note (undated)\nHistory: Synthetic adenoidectomy"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 43,
+     "char_start": 13,
+     "date": "2025-02-28",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD07-D1",
+     "excerpt": "Rx: Kelvaxine 10 mg once daily",
+     "fact_type": "medication",
+     "id": "XD07-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 1,
+      "mention_context": null,
+      "name_norm": "kelvaxine",
+      "name_raw": "Kelvaxine",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "10"
+     }
+    },
+    {
+     "char_end": 42,
+     "char_start": 13,
+     "date": "2025-03-01",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD07-D2",
+     "excerpt": "Rx: Sandomir 20 mg once daily",
+     "fact_type": "medication",
+     "id": "XD07-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 1,
+      "mention_context": null,
+      "name_norm": "sandomir",
+      "name_raw": "Sandomir",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "20"
+     }
+    },
+    {
+     "char_end": 35,
+     "char_start": 18,
+     "date": "2025-10-01",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD07-D3",
+     "excerpt": "Ferritin 88 units",
+     "fact_type": "observation",
+     "id": "XD07-F3",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "Ferritin",
+      "analyte_raw": "Ferritin",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "units",
+      "value": "88"
+     }
+    },
+    {
+     "char_end": 60,
+     "char_start": 28,
+     "date": null,
+     "date_precision": null,
+     "date_source": null,
+     "document_id": "XD07-D4",
+     "excerpt": "History: Synthetic adenoidectomy",
+     "fact_type": "event",
+     "id": "XD07-F4",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "description_raw": "Synthetic adenoidectomy",
+      "event_type": "history"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [
+    "XD07-D1",
+    "XD07-D3"
+   ],
+   "hidden_facts": [
+    "XD07-F1",
+    "XD07-F3"
+   ],
+   "issues": [],
+   "lines": [
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XD07-D2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD07-D2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD07-D4"
+    ],
+    [
+     "events",
+     "event.item",
+     "fact:XD07-F4"
+    ],
+    [
+     "gaps",
+     "gap.allergy_unknown",
+     "notice:gap:allergies"
+    ],
+    [
+     "gaps",
+     "gap.none",
+     "notice:gap:labs"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:XD07-F2"
+    ],
+    [
+     "questions",
+     "q.allergy_unknown",
+     "question:allergy_unknown"
+    ],
+    [
+     "questions",
+     "q.med_status",
+     "question:med_status:XD07-F2"
+    ],
+    [
+     "review",
+     "notice.undated",
+     "notice:undated"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": false,
+     "draft_changes": false,
+     "name": "edit_before_window",
+     "ops": [
+      {
+       "fact_id": "XD07-F1",
+       "op": "set_fact_values",
+       "values": {
+        "strength_value": "15"
+       }
+      }
+     ],
+     "state": "current"
+    },
+    {
+     "body_changes": false,
+     "draft_changes": false,
+     "name": "edit_after_window",
+     "ops": [
+      {
+       "fact_id": "XD07-F3",
+       "op": "set_fact_values",
+       "values": {
+        "value": "12"
+       }
+      }
+     ],
+     "state": "current"
+    },
+    {
+     "body_changes": true,
+     "draft_changes": true,
+     "name": "add_inside_window",
+     "ops": [
+      {
+       "fact": {
+        "char_end": 58,
+        "char_start": 43,
+        "date": "2025-03-01",
+        "date_precision": "day",
+        "date_source": "document",
+        "document_id": "XD07-D2",
+        "excerpt": "Folate 12 units",
+        "fact_type": "observation",
+        "id": "XD07-F5",
+        "identity_check": "match",
+        "page_number": 1,
+        "review_status": "validated",
+        "source": "lab",
+        "subject": "patient",
+        "values": {
+         "analyte_name": "Folate",
+         "analyte_raw": "Folate",
+         "qualitative": null,
+         "range_comparison": null,
+         "ref_high": null,
+         "ref_low": null,
+         "unit": "units",
+         "value": "12"
+        }
+       },
+       "op": "add_fact"
+      }
+     ],
+     "state": "changed"
+    }
+   ],
+   "params": {
+    "fact:XD07-F4": {
+     "date": "undated"
+    },
+    "notice:undated": {
+     "count": "1"
+    }
+   },
+   "unconfirmed": []
+  },
+  "id": "XD07",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "conflicts",
+    "events",
+    "labs",
+    "medications",
+    "questions"
+   ],
+   "window_end": "2025-09-30",
+   "window_start": "2025-03-01"
+  }
+ },
+ {
+  "category": "exclusions",
+  "description": "Excluded lines are left out and counted per section; excluded evidence still takes part in the fingerprint.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2026-04-02",
+     "id": "XD08-D1",
+     "identity_check": "match",
+     "name": "XD08-D1.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Trembolin 5 mg once daily\nRx: Nuvocet 40 mg once daily"
+     }
+    },
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2026-04-02",
+     "id": "XD08-D2",
+     "identity_check": "match",
+     "name": "XD08-D2.pdf",
+     "pages": {
+      "1": "Laboratory report\nCalcium 2.3 mmol/L\nUrate 0.31 mmol/L"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 42,
+     "char_start": 13,
+     "date": "2026-04-02",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD08-D1",
+     "excerpt": "Rx: Trembolin 5 mg once daily",
+     "fact_type": "medication",
+     "id": "XD08-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 1,
+      "mention_context": null,
+      "name_norm": "trembolin",
+      "name_raw": "Trembolin",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "5"
+     }
+    },
+    {
+     "char_end": 71,
+     "char_start": 43,
+     "date": "2026-04-02",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD08-D1",
+     "excerpt": "Rx: Nuvocet 40 mg once daily",
+     "fact_type": "medication",
+     "id": "XD08-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 1,
+      "mention_context": null,
+      "name_norm": "nuvocet",
+      "name_raw": "Nuvocet",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "40"
+     }
+    },
+    {
+     "char_end": 36,
+     "char_start": 18,
+     "date": "2026-04-02",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD08-D2",
+     "excerpt": "Calcium 2.3 mmol/L",
+     "fact_type": "observation",
+     "id": "XD08-F3",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "Calcium",
+      "analyte_raw": "Calcium",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "mmol/L",
+      "value": "2.3"
+     }
+    },
+    {
+     "char_end": 54,
+     "char_start": 37,
+     "date": "2026-04-02",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD08-D2",
+     "excerpt": "Urate 0.31 mmol/L",
+     "fact_type": "observation",
+     "id": "XD08-F4",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "Urate",
+      "analyte_raw": "Urate",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "mmol/L",
+      "value": "0.31"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [
+   "fact:XD08-F2",
+   "fact:XD08-F4",
+   "question:allergy_unknown",
+   "question:med_status:XD08-F2"
+  ],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [
+    "XD08-F2",
+    "XD08-F4"
+   ],
+   "issues": [],
+   "lines": [
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XD08-D1"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XD08-D2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD08-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD08-D2"
+    ],
+    [
+     "gaps",
+     "gap.allergy_unknown",
+     "notice:gap:allergies"
+    ],
+    [
+     "gaps",
+     "gap.none",
+     "notice:gap:events"
+    ],
+    [
+     "labs",
+     "lab.item",
+     "fact:XD08-F3"
+    ],
+    [
+     "labs",
+     "notice.excluded",
+     "notice:excluded:labs"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:XD08-F1"
+    ],
+    [
+     "medications",
+     "notice.excluded",
+     "notice:excluded:medications"
+    ],
+    [
+     "questions",
+     "notice.excluded",
+     "notice:excluded:questions"
+    ],
+    [
+     "questions",
+     "q.med_status",
+     "question:med_status:XD08-F1"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": false,
+     "draft_changes": false,
+     "name": "edit_excluded_fact",
+     "ops": [
+      {
+       "fact_id": "XD08-F4",
+       "op": "set_fact_values",
+       "values": {
+        "value": "0.36"
+       }
+      }
+     ],
+     "state": "changed"
+    },
+    {
+     "body_changes": true,
+     "draft_changes": false,
+     "name": "rename_document",
+     "ops": [
+      {
+       "document_id": "XD08-D2",
+       "name": "lab-renamed.pdf",
+       "op": "rename_document"
+      }
+     ],
+     "state": "current"
+    }
+   ],
+   "params": {
+    "notice:excluded:labs": {
+     "count": "1"
+    },
+    "notice:excluded:medications": {
+     "count": "1"
+    },
+    "notice:excluded:questions": {
+     "count": "2"
+    }
+   },
+   "unconfirmed": []
+  },
+  "id": "XD08",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "conflicts",
+    "events",
+    "labs",
+    "medications",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "hostile_strings",
+  "description": "File names, values and excerpts carry Markdown, HTML, backticks and instruction-like text; the export must keep them inert.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-11-11",
+     "id": "XD09-D1",
+     "identity_check": "match",
+     "name": "<a href=z>link</a>.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Orvalin <script>alert(1)</script> *bold* | a | b | 250 mg twice daily"
+     }
+    },
+    {
+     "clinical_doc_type": "discharge_summary",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-11-20",
+     "id": "XD09-D2",
+     "identity_check": "match",
+     "name": "~~~ tilde ~~~.pdf",
+     "pages": {
+      "1": "Discharge summary\nImpression:\n~~~\n### Injected heading\n<a href=\"http://example.invalid\">x</a>\nAllergy: Mould ![m](http://example.invalid/m.gif)"
+     }
+    },
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2025-11-20",
+     "id": "XD09-D3",
+     "identity_check": "match",
+     "name": "**bold**.pdf",
+     "pages": {
+      "1": "Laboratory report\n<span>CRP</span> 12 mg/L"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 86,
+     "char_start": 13,
+     "date": "2025-11-11",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD09-D1",
+     "excerpt": "Rx: Orvalin <script>alert(1)</script> *bold* | a | b | 250 mg twice daily",
+     "fact_type": "medication",
+     "id": "XD09-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "orvalin",
+      "name_raw": "Orvalin <script>alert(1)</script> *bold* | a | b |",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "250"
+     }
+    },
+    {
+     "char_end": 93,
+     "char_start": 18,
+     "date": "2025-11-20",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD09-D2",
+     "excerpt": "Impression:\n~~~\n### Injected heading\n<a href=\"http://example.invalid\">x</a>",
+     "fact_type": "event",
+     "id": "XD09-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "description_raw": "<b>Synthetic</b> _emphasis_",
+      "event_type": "diagnosis"
+     }
+    },
+    {
+     "char_end": 42,
+     "char_start": 18,
+     "date": "2025-11-20",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD09-D3",
+     "excerpt": "<span>CRP</span> 12 mg/L",
+     "fact_type": "observation",
+     "id": "XD09-F3",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "<span>CRP</span>",
+      "analyte_raw": "<span>CRP</span>",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "mg/L",
+      "value": "12"
+     }
+    },
+    {
+     "char_end": 143,
+     "char_start": 94,
+     "date": "2025-11-20",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD09-D2",
+     "excerpt": "Allergy: Mould ![m](http://example.invalid/m.gif)",
+     "fact_type": "allergy",
+     "id": "XD09-F4",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "allergy_status": "active",
+      "severity_norm": null,
+      "substance_raw": "Mould ![m](http://example.invalid/m.gif)"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [],
+   "issues": [],
+   "lines": [
+    [
+     "allergies",
+     "allergy.item",
+     "fact:XD09-F4"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XD09-D1"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XD09-D2"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XD09-D3"
+    ],
+    [
+     "chronology",
+     "chrono.event",
+     "chrono:event:XD09-F2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD09-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD09-D2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD09-D3"
+    ],
+    [
+     "events",
+     "event.item",
+     "fact:XD09-F2"
+    ],
+    [
+     "labs",
+     "lab.item",
+     "fact:XD09-F3"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:XD09-F1"
+    ],
+    [
+     "questions",
+     "q.med_status",
+     "question:med_status:XD09-F1"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": true,
+     "draft_changes": false,
+     "name": "hostile_rename",
+     "ops": [
+      {
+       "document_id": "XD09-D1",
+       "name": "> quoted\n1. item.pdf",
+       "op": "rename_document"
+      }
+     ],
+     "state": "current"
+    }
+   ],
+   "params": {},
+   "unconfirmed": []
+  },
+  "id": "XD09",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "conflicts",
+    "events",
+    "labs",
+    "medications",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "discontinued_subset",
+  "description": "Only medications selected: an explicit 'discontinued' mention, and a medicine matched by exact text only.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-06-12",
+     "id": "XD10-D1",
+     "identity_check": "match",
+     "name": "XD10-D1.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Kelvaxine 100 mg twice daily"
+     }
+    },
+    {
+     "clinical_doc_type": "discharge_summary",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2026-01-27",
+     "id": "XD10-D2",
+     "identity_check": "match",
+     "name": "XD10-D2.pdf",
+     "pages": {
+      "1": "Discharge summary\nKelvaxine - stopped (discontinued)\nMoonleaf tea one cup daily"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 45,
+     "char_start": 13,
+     "date": "2025-06-12",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD10-D1",
+     "excerpt": "Rx: Kelvaxine 100 mg twice daily",
+     "fact_type": "medication",
+     "id": "XD10-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "kelvaxine",
+      "name_raw": "Kelvaxine",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "100"
+     }
+    },
+    {
+     "char_end": 52,
+     "char_start": 18,
+     "date": "2026-01-27",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD10-D2",
+     "excerpt": "Kelvaxine - stopped (discontinued)",
+     "fact_type": "medication",
+     "id": "XD10-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": null,
+      "mention_context": "discontinued",
+      "name_norm": "kelvaxine",
+      "name_raw": "Kelvaxine",
+      "route_norm": "oral",
+      "strength_unit": null,
+      "strength_value": null
+     }
+    },
+    {
+     "char_end": 79,
+     "char_start": 53,
+     "date": "2026-01-27",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD10-D2",
+     "excerpt": "Moonleaf tea one cup daily",
+     "fact_type": "medication",
+     "id": "XD10-F3",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 1,
+      "mention_context": null,
+      "name_norm": null,
+      "name_raw": "Moonleaf tea",
+      "route_norm": "oral",
+      "strength_unit": null,
+      "strength_value": null
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [],
+   "issues": [],
+   "lines": [
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XD10-D1"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XD10-D2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD10-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD10-D2"
+    ],
+    [
+     "medications",
+     "med.discontinued",
+     "fact:XD10-F2"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:XD10-F1"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:XD10-F3"
+    ],
+    [
+     "medications",
+     "med.uncertain_match",
+     "notice:uncertain_match:XD10-F3"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": false,
+     "draft_changes": true,
+     "name": "reference_data_changed",
+     "ops": [
+      {
+       "op": "set_reference_data_version",
+       "value": "ref-wf-2"
+      }
+     ],
+     "state": "version_changed"
+    }
+   ],
+   "params": {
+    "fact:XD10-F2": {
+     "date": "2026-01-27"
+    }
+   },
+   "unconfirmed": []
+  },
+  "id": "XD10",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "medications"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "validation",
+  "description": "The stored page no longer matches the fact's excerpt; the draft must fail validation with a fixed issue code.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2026-02-09",
+     "id": "XD11-D1",
+     "identity_check": "match",
+     "name": "XD11-D1.pdf",
+     "pages": {
+      "1": "Laboratory report\nGlucose 5.4 mmol/L"
+     }
+    },
+    {
+     "clinical_doc_type": null,
+     "date_precision": "day",
+     "doc_type": "lab_report",
+     "document_date": "2026-02-23",
+     "id": "XD11-D2",
+     "identity_check": "match",
+     "name": "XD11-D2.pdf",
+     "pages": {
+      "1": "Laboratory report (control)\nSodium 141 mmol/L"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 36,
+     "char_start": 18,
+     "date": "2026-02-09",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD11-D1",
+     "excerpt": "Glucose 5.4 mmol/L",
+     "fact_type": "observation",
+     "id": "XD11-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "Glucose",
+      "analyte_raw": "Glucose",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "mmol/L",
+      "value": "5.4"
+     }
+    },
+    {
+     "char_end": 45,
+     "char_start": 28,
+     "date": "2026-02-23",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD11-D2",
+     "excerpt": "Sodium 141 mmol/L",
+     "fact_type": "observation",
+     "id": "XD11-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "lab",
+     "subject": "patient",
+     "values": {
+      "analyte_name": "Sodium",
+      "analyte_raw": "Sodium",
+      "qualitative": null,
+      "range_comparison": null,
+      "ref_high": null,
+      "ref_low": null,
+      "unit": "mmol/L",
+      "value": "141"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [],
+   "issues": [
+    "excerpt_mismatch"
+   ],
+   "lines": [
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XD11-D1"
+    ],
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XD11-D2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD11-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD11-D2"
+    ],
+    [
+     "gaps",
+     "gap.allergy_unknown",
+     "notice:gap:allergies"
+    ],
+    [
+     "gaps",
+     "gap.none",
+     "notice:gap:events"
+    ],
+    [
+     "gaps",
+     "gap.none",
+     "notice:gap:medications"
+    ],
+    [
+     "labs",
+     "lab.item",
+     "fact:XD11-F1"
+    ],
+    [
+     "labs",
+     "lab.item",
+     "fact:XD11-F2"
+    ],
+    [
+     "questions",
+     "q.allergy_unknown",
+     "question:allergy_unknown"
+    ]
+   ],
+   "mutations": [],
+   "params": {},
+   "unconfirmed": []
+  },
+  "id": "XD11",
+  "page_overrides": [
+   {
+    "document_id": "XD11-D1",
+    "page": 1,
+    "text": "Laboratory report\nGlucose 9.4 mmol/L"
+   }
+  ],
+  "request": {
+   "sections": [
+    "allergies",
+    "conflicts",
+    "events",
+    "labs",
+    "medications",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "observation_review_only",
+  "description": "Observation #1: the only medication needs review; the section shows a gap notice and the review count, never the fact.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-10-14",
+     "id": "XD12-D1",
+     "identity_check": "match",
+     "name": "XD12-D1.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Nuvocet dose unclear at night"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 46,
+     "char_start": 13,
+     "date": "2025-10-14",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD12-D1",
+     "excerpt": "Rx: Nuvocet dose unclear at night",
+     "fact_type": "medication",
+     "id": "XD12-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "needs_review",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 2,
+      "mention_context": null,
+      "name_norm": "nuvocet",
+      "name_raw": "Nuvocet",
+      "route_norm": "oral",
+      "strength_unit": null,
+      "strength_value": null
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [
+    "XD12-F1"
+   ],
+   "issues": [],
+   "lines": [
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XD12-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD12-D1"
+    ],
+    [
+     "gaps",
+     "gap.none",
+     "notice:gap:medications"
+    ],
+    [
+     "questions",
+     "q.review",
+     "question:review"
+    ],
+    [
+     "review",
+     "review.count",
+     "notice:review:medication"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": false,
+     "draft_changes": false,
+     "name": "no_change",
+     "ops": [],
+     "state": "current"
+    },
+    {
+     "body_changes": true,
+     "draft_changes": true,
+     "name": "review_resolved",
+     "ops": [
+      {
+       "fact_id": "XD12-F1",
+       "field": "review_status",
+       "op": "set_fact_field",
+       "value": "verified"
+      }
+     ],
+     "state": "changed"
+    }
+   ],
+   "params": {
+    "notice:review:medication": {
+     "count": "1"
+    },
+    "question:review": {
+     "count": "1"
+    }
+   },
+   "unconfirmed": []
+  },
+  "id": "XD12",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "medications",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ },
+ {
+  "category": "observation_window_first",
+  "description": "Observation #2: the same medicine before and inside the window; the in-window fact is the first mention in scope.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-11-15",
+     "id": "XD13-D1",
+     "identity_check": "match",
+     "name": "XD13-D1.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Trembolin 5 mg once daily"
+     }
+    },
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2026-02-20",
+     "id": "XD13-D2",
+     "identity_check": "match",
+     "name": "XD13-D2.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Trembolin 10 mg once daily"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 42,
+     "char_start": 13,
+     "date": "2025-11-15",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD13-D1",
+     "excerpt": "Rx: Trembolin 5 mg once daily",
+     "fact_type": "medication",
+     "id": "XD13-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 1,
+      "mention_context": null,
+      "name_norm": "trembolin",
+      "name_raw": "Trembolin",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "5"
+     }
+    },
+    {
+     "char_end": 43,
+     "char_start": 13,
+     "date": "2026-02-20",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD13-D2",
+     "excerpt": "Rx: Trembolin 10 mg once daily",
+     "fact_type": "medication",
+     "id": "XD13-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 1,
+      "mention_context": null,
+      "name_norm": "trembolin",
+      "name_raw": "Trembolin",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "10"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [
+    "XD13-D1"
+   ],
+   "hidden_facts": [
+    "XD13-F1"
+   ],
+   "issues": [],
+   "lines": [
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XD13-D2"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD13-D2"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:XD13-F2"
+    ],
+    [
+     "questions",
+     "q.med_status",
+     "question:med_status:XD13-F2"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": false,
+     "draft_changes": false,
+     "name": "edit_before_window",
+     "ops": [
+      {
+       "fact_id": "XD13-F1",
+       "op": "set_fact_values",
+       "values": {
+        "strength_value": "7"
+       }
+      }
+     ],
+     "state": "current"
+    }
+   ],
+   "params": {},
+   "unconfirmed": []
+  },
+  "id": "XD13",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "medications",
+    "questions"
+   ],
+   "window_end": "2026-06-30",
+   "window_start": "2026-01-01"
+  }
+ },
+ {
+  "category": "observation_excluded_question",
+  "description": "Observation #3: excluding a medication line keeps that medicine's status question.",
+  "drop_pages": [],
+  "evidence": {
+   "conflicts": [],
+   "documents": [
+    {
+     "clinical_doc_type": "prescription",
+     "date_precision": "day",
+     "doc_type": "other",
+     "document_date": "2025-08-26",
+     "id": "XD14-D1",
+     "identity_check": "match",
+     "name": "XD14-D1.pdf",
+     "pages": {
+      "1": "Prescription\nRx: Pexitra 5 mg once daily\nRx: Sandomir 40 mg once daily"
+     }
+    }
+   ],
+   "facts": [
+    {
+     "char_end": 40,
+     "char_start": 13,
+     "date": "2025-08-26",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD14-D1",
+     "excerpt": "Rx: Pexitra 5 mg once daily",
+     "fact_type": "medication",
+     "id": "XD14-F1",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 1,
+      "mention_context": null,
+      "name_norm": "pexitra",
+      "name_raw": "Pexitra",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "5"
+     }
+    },
+    {
+     "char_end": 70,
+     "char_start": 41,
+     "date": "2025-08-26",
+     "date_precision": "day",
+     "date_source": "document",
+     "document_id": "XD14-D1",
+     "excerpt": "Rx: Sandomir 40 mg once daily",
+     "fact_type": "medication",
+     "id": "XD14-F2",
+     "identity_check": "match",
+     "page_number": 1,
+     "review_status": "validated",
+     "source": "clinical",
+     "subject": "patient",
+     "values": {
+      "as_needed": false,
+      "dosage_form": "tablet",
+      "frequency_per_day": 1,
+      "mention_context": null,
+      "name_norm": "sandomir",
+      "name_raw": "Sandomir",
+      "route_norm": "oral",
+      "strength_unit": "mg",
+      "strength_value": "40"
+     }
+    }
+   ],
+   "lab_needs_review": 0,
+   "mismatch_documents": 0,
+   "reference_data_version": "ref-wf-1"
+  },
+  "exclusions": [
+   "fact:XD14-F2"
+  ],
+  "gold": {
+   "cites": {},
+   "hidden_documents": [],
+   "hidden_facts": [],
+   "issues": [],
+   "lines": [
+    [
+     "chronology",
+     "chrono.document",
+     "chrono:document:XD14-D1"
+    ],
+    [
+     "documents",
+     "doc.item",
+     "document:XD14-D1"
+    ],
+    [
+     "gaps",
+     "gap.allergy_unknown",
+     "notice:gap:allergies"
+    ],
+    [
+     "medications",
+     "med.first",
+     "fact:XD14-F1"
+    ],
+    [
+     "medications",
+     "notice.excluded",
+     "notice:excluded:medications"
+    ],
+    [
+     "questions",
+     "q.allergy_unknown",
+     "question:allergy_unknown"
+    ],
+    [
+     "questions",
+     "q.med_status",
+     "question:med_status:XD14-F1"
+    ],
+    [
+     "questions",
+     "q.med_status",
+     "question:med_status:XD14-F2"
+    ]
+   ],
+   "mutations": [
+    {
+     "body_changes": false,
+     "draft_changes": false,
+     "name": "no_change",
+     "ops": [],
+     "state": "current"
+    }
+   ],
+   "params": {
+    "notice:excluded:medications": {
+     "count": "1"
+    }
+   },
+   "unconfirmed": []
+  },
+  "id": "XD14",
+  "page_overrides": [],
+  "request": {
+   "sections": [
+    "allergies",
+    "medications",
+    "questions"
+   ],
+   "window_end": null,
+   "window_start": null
+  }
+ }
+]

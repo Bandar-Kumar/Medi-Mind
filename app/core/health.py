@@ -2,12 +2,23 @@
 
 Each check is a plain function ``(Settings) -> CheckResult``. To add one, write the function and
 append it to ``CHECKS``.
+
+Read-only by construction (Phase 8 WS4, PHASE_8_PLAN R2-10). A health check:
+- runs only ``SELECT`` queries, on read-only connections (``default_transaction_read_only=on``);
+  the stale-claim probe also opens its transaction with ``SET TRANSACTION READ ONLY`` and rolls
+  it back;
+- never migrates (the schema check compares ``alembic_version`` with the head read from the
+  migration files), never recovers a stale claim, never retries;
+- never loads or downloads a model (the model check only looks for files in the local cache);
+- never writes a file.
+``tests/test_health.py`` enforces these rules.
 """
 
 import socket
 import sys
 from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Literal
 
 from app.core.config import ENV_FILE, Settings
@@ -180,6 +191,111 @@ def check_database_schema(settings: Settings) -> CheckResult:
     )
 
 
+RELIABILITY_HINT = "see docs/RELIABILITY.md"
+
+
+def check_stale_claims(settings: Settings) -> CheckResult:
+    """How many parse claims are stale (Phase 8 WS4). Counts only; NEVER recovers them.
+
+    - OK: none;
+    - WARN: some (recovery is an explicit owner action, ADR-032), no password or database
+      unreachable (skipped), or the schema is not migrated (skipped);
+    - FAIL: any other database error (sanitized message).
+    """
+    password = settings.db_password
+    if password is None or not password.get_secret_value():
+        return CheckResult("stale_claims", "warn", "skipped: MEDIMIND_DB_PASSWORD is not set")
+
+    # Imported here so that app.core does not depend on app.records at import time.
+    from app.records.db import DbErrorKind
+    from app.records.health import STALE_CLAIM_SECONDS, stale_parse_claim_count
+
+    try:
+        count = stale_parse_claim_count(settings)
+    except DatabaseError as exc:  # already sanitized
+        if exc.kind == DbErrorKind.UNREACHABLE:
+            return CheckResult("stale_claims", "warn", f"skipped: {exc}")
+        return CheckResult("stale_claims", "fail", str(exc))
+
+    if count is None:
+        return CheckResult("stale_claims", "warn", "skipped: schema not migrated")
+    if count == 0:
+        return CheckResult(
+            "stale_claims", "ok", f"no parse claim running longer than {STALE_CLAIM_SECONDS} s"
+        )
+    plural = "" if count == 1 else "s"
+    return CheckResult(
+        "stale_claims",
+        "warn",
+        f"{count} parse claim{plural} running longer than {STALE_CLAIM_SECONDS} s; nothing was "
+        f"recovered (recovery is explicit, ADR-032; {RELIABILITY_HINT})",
+    )
+
+
+# Files that must be in a cached snapshot for ``from_pretrained(local_files_only=True)`` to work
+# for these two models (both ship safetensors; pytorch_model.bin is the older weight format).
+MODEL_REQUIRED_FILES = ("config.json", "tokenizer_config.json")
+MODEL_WEIGHT_FILES = ("model.safetensors", "pytorch_model.bin")
+
+
+def _hub_cache_dir() -> Path:
+    """The Hugging Face hub cache that ``transformers`` reads (honours HF_HOME, HF_HUB_CACHE).
+
+    Importing ``huggingface_hub.constants`` only resolves paths: it creates no directory, loads no
+    model and makes no network call (verified offline, Phase 8 WS4).
+    """
+    from huggingface_hub import constants
+
+    return Path(constants.HF_HUB_CACHE)
+
+
+def _snapshot_state(cache: Path, model_id: str, revision: str) -> str:
+    """``cached`` or ``missing`` for one model at one pinned revision. Stat calls only."""
+    snapshot = cache / f"models--{model_id.replace('/', '--')}" / "snapshots" / revision
+    if not snapshot.is_dir():
+        return "missing"
+    required = all((snapshot / name).is_file() for name in MODEL_REQUIRED_FILES)
+    weights = any((snapshot / name).is_file() for name in MODEL_WEIGHT_FILES)
+    return "cached" if required and weights else "missing"
+
+
+def check_model_cache(settings: Settings) -> CheckResult:
+    """Are the pinned retrieval models in the local cache? (Phase 8 WS4; files only.)
+
+    Never loads, imports ``transformers`` or downloads anything. Severity:
+    - OK: every configured model is cached (an unset reranker is optional);
+    - WARN: no embedding revision (indexing and dense search refuse with
+      ``revision_not_configured``), or a configured model is not cached (it would fail with
+      ``model_not_available``; downloading is an owner step, ADR-035), or the cache cannot be
+      located.
+    """
+    from app.retrieval.models import EMBEDDING_MODEL_ID, RERANKER_MODEL_ID
+
+    models = (
+        ("embedding", EMBEDDING_MODEL_ID, settings.embedding_model_revision, True),
+        ("reranker", RERANKER_MODEL_ID, settings.reranker_model_revision, False),
+    )
+    try:
+        cache = _hub_cache_dir()
+    except ImportError:
+        return CheckResult("model_cache", "warn", "Hugging Face cache location unknown")
+
+    parts: list[str] = []
+    status: Status = "ok"
+    for label, model_id, revision, required in models:
+        if revision is None:
+            parts.append(f"{label}: not configured")
+            if required:
+                status = "warn"
+            continue
+        state = _snapshot_state(cache, model_id, revision)
+        parts.append(f"{label}: {state} ({model_id}@{revision[:12]})")
+        if state != "cached":
+            status = "warn"
+    note = "" if status == "ok" else f"; {RELIABILITY_HINT}"
+    return CheckResult("model_cache", status, "; ".join(parts) + note)
+
+
 CHECKS: list[Callable[[Settings], CheckResult]] = [
     check_python_version,
     check_configuration,
@@ -190,6 +306,8 @@ CHECKS: list[Callable[[Settings], CheckResult]] = [
     check_database_password,
     check_database_connection,
     check_database_schema,
+    check_stale_claims,
+    check_model_cache,
 ]
 
 

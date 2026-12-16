@@ -1,4 +1,4 @@
-"""Fixed line templates ``templates-1`` (docs/PHASE_7_PLAN.md §14, D10).
+"""Fixed line templates ``templates-3`` (docs/PHASE_7_PLAN.md §14, D10).
 
 Every sentence MediMind writes in a summary comes from this table. Parameters are stored values
 (names, strengths, dates, counts); they are wrapped by the caller (plain text for the UI, inline
@@ -21,7 +21,10 @@ TEMPLATES: Final[dict[str, str]] = {
     "chrono.document": "{date}: {kind} ({name})",
     "chrono.event": "{date}: {event_type} documented",
     # medications (documentary history; never "current")
-    "med.first": "{medicine}: {strength}, {frequency}. First documented {date}",
+    "med.first": (
+        "{medicine}: {strength}, {frequency}. First documented in the records considered for "
+        "this summary on {date}"
+    ),
     "med.repeated": "{medicine}: {strength}, {frequency}. Documented again {date}, unchanged",
     "med.changed": (
         "{medicine}: {strength}, {frequency}. Documented {date}; differs from the earlier "
@@ -46,6 +49,10 @@ TEMPLATES: Final[dict[str, str]] = {
     "notice.undated": "{count} item(s) have no date",
     "notice.excluded": "{count} item(s) in this section were excluded by you",
     "gap.none": "No {what} found in the uploaded records for this period",
+    "gap.awaiting_review": (
+        "No reviewed {what} are included for this period; some items await review "
+        "(see Awaiting review and other notices)"
+    ),
     "gap.allergy_unknown": (
         "Allergy status is not documented in the uploaded records. This does not mean there "
         "are no allergies"
@@ -60,8 +67,8 @@ TEMPLATES: Final[dict[str, str]] = {
         "your clinician"
     ),
     "q.med_status": (
-        "{medicine} was last documented on {date}. You may wish to confirm its status with "
-        "your clinician"
+        "{medicine} was last documented in the records considered for this summary on {date}. "
+        "You may wish to confirm its status with your clinician"
     ),
     "q.review": "{count} item(s) are awaiting your review and are not included in this summary",
     "q.identity": "{count} document(s) could not be confirmed as yours. You may wish to check them",

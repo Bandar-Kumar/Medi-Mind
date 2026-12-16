@@ -25,6 +25,7 @@ from typing import Any, Final
 
 import streamlit as st
 
+from app.records.db import is_database_error
 from app.services import appointment_prep, prep_graph
 from app.ui.safe_text import clean
 
@@ -136,12 +137,28 @@ def _next_seq() -> int:
 
 
 def _offerable(patient_id: uuid.UUID, run_id: uuid.UUID, export_id: uuid.UUID) -> Any | None:
-    """The session entry when ``check_offer`` passes; otherwise the entry is deleted."""
+    """The session entry when ``check_offer`` passes; otherwise the entry is deleted.
+
+    A database error while checking is transient: the file is not offered on this run, the entry
+    is KEPT (it may still be valid), and only the export id and the error class are logged. Any
+    other exception propagates unchanged.
+    """
     store = _store()
     entry = store.get(str(export_id))
     if entry is None:
         return None
-    check = appointment_prep.check_offer(patient_id, run_id, export_id, entry.data)
+    try:
+        check = appointment_prep.check_offer(patient_id, run_id, export_id, entry.data)
+    except Exception as exc:
+        if not is_database_error(exc):
+            raise
+        # Class name only: never the message, arguments, SQL, parameters or a traceback.
+        logger.warning(
+            "Prepared export check failed: export_id=%s error_class=%s",
+            export_id,
+            type(exc).__name__,
+        )
+        return None
     if not check.ok or entry.patient_id != patient_id or entry.run_id != run_id:
         logger.warning("Prepared export discarded: export_id=%s reason=%s", export_id, check.reason)
         del store[str(export_id)]

@@ -35,7 +35,7 @@ import logging
 import os
 import threading
 import uuid
-from collections.abc import Iterable, Iterator
+from collections.abc import Callable, Iterable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Any, Final, Literal, TypedDict
@@ -47,6 +47,9 @@ from langgraph.graph.state import CompiledStateGraph
 from langgraph.types import Command, interrupt
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from app.core import events
+from app.core.events import log_event
+from app.core.logging import log_context, operation
 from app.services import appointment_prep as prep
 from app.services.workflow_tools import EvidenceGateway
 from app.workflows.contracts import PrepRequest
@@ -154,6 +157,32 @@ _UNREAD: Final[PrepState] = {"status": None, "review_round": None, "draft_hash":
 _ACTION_OUTCOME: Final = {
     "approve": RunStatus.APPROVED, "reject": RunStatus.REJECTED, "cancel": RunStatus.CANCELLED,
 }  # fmt: skip
+
+
+def _traced_node(
+    name: str, node: Callable[[PrepState], PrepState]
+) -> Callable[[PrepState], PrepState]:
+    """Run a node inside a ``graph.<name>`` log context (PHASE_8_PLAN §11.2).
+
+    When LangGraph runs the node with the caller's ``contextvars`` (the expected case), the node
+    inherits the caller's correlation id. If it ever runs without them, the node gets its own
+    context, and the persistent ``workflow_run_id`` still joins its lines to the caller's. Only
+    identifiers and the node name are logged. ``interrupt`` (an exception) passes through.
+    """
+
+    @functools.wraps(node)
+    def run(state: PrepState) -> PrepState:
+        ids: dict[str, object] = {}
+        for key, field in (("patient_id", "patient_id"), ("run_id", "workflow_run_id")):
+            try:
+                ids[field] = uuid.UUID(str(state.get(key)))
+            except ValueError:
+                pass
+        with log_context(f"graph.{name}", **ids):
+            log_event(logger, events.GRAPH_STEP, level=logging.DEBUG, node=name)
+            return node(state)
+
+    return run
 
 
 def build_graph(
@@ -282,11 +311,11 @@ def build_graph(
         return "human_review" if state.get("status") == RunStatus.AWAITING_REVIEW else END
 
     graph = StateGraph(PrepState)
-    graph.add_node("enter", enter)
-    graph.add_node("prepare", prepare)
-    graph.add_node("human_review", human_review)
-    graph.add_node("validate_resume", validate_resume)
-    graph.add_node("apply_decision", apply_decision)
+    graph.add_node("enter", _traced_node("enter", enter))
+    graph.add_node("prepare", _traced_node("prepare", prepare))
+    graph.add_node("human_review", _traced_node("human_review", human_review))
+    graph.add_node("validate_resume", _traced_node("validate_resume", validate_resume))
+    graph.add_node("apply_decision", _traced_node("apply_decision", apply_decision))
     graph.add_edge(START, "enter")
     graph.add_conditional_edges("enter", after_enter, ["prepare", "human_review", END])
     graph.add_conditional_edges("prepare", after_prepare, ["human_review", END])
@@ -334,6 +363,7 @@ def _outcome(result: dict[str, Any]) -> GraphOutcome:
     )
 
 
+@operation("prep_graph.start")
 def start(
     patient_id: uuid.UUID, request: PrepRequest, *, graph: CompiledStateGraph | None = None
 ) -> GraphOutcome:
@@ -347,6 +377,7 @@ def start(
         return _outcome(g.invoke(state, _config(patient_id)))
 
 
+@operation("prep_graph.decide")
 def decide(
     patient_id: uuid.UUID,
     run_id: uuid.UUID,

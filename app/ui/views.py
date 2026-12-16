@@ -20,6 +20,9 @@ from typing import Any
 
 import streamlit as st
 
+from app.core import events
+from app.core.events import log_event
+from app.core.logging import current_correlation_id, log_context
 from app.services import (
     document_pipeline,
     facts,
@@ -59,8 +62,17 @@ def attempt[T](action: Callable[[], T]) -> T | None:
         return action()
     except Exception as exc:
         kind = ui_runtime.error_kind(exc)
-        logger.warning("UI action failed: kind=%s error_class=%s", kind, type(exc).__name__)
+        log_event(
+            logger,
+            events.UI_ACTION_FAILED,
+            level=logging.WARNING,
+            error_code=kind,
+            error_class=type(exc).__name__,
+        )
         st.error(texts.reason_text(kind))
+        reference = current_correlation_id()
+        if reference:  # lets the owner find the matching log lines; an opaque id, no content
+            st.caption(f"Reference: {kind} · {reference[:12]}")
         return None
 
 
@@ -119,6 +131,13 @@ def _when(value: dt.datetime | None) -> str:
 
 
 def main() -> None:
+    # One correlation id per script run. Streamlit reruns the script once per user action, so this
+    # is one id per action (PHASE_8_PLAN §11.2). It is never stored in session state.
+    with log_context("ui.rerun"):
+        _main()
+
+
+def _main() -> None:
     st.set_page_config(page_title="MediMind (local prototype)", page_icon="🩺", layout="wide")
     settings = attempt(ui_runtime.load_settings)
     if settings is None:

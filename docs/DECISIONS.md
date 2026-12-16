@@ -59,6 +59,9 @@ A Proposed or Deferred ADR is not a final decision.
 | 044 | Migration 0006, per-patient record versions, triggers, compute-then-lock, evidence-state semantics, export snapshot lifecycle, hash semantics | **Implemented** 2026-11-19; migration applied to **`medimind_test` only** (2026-12-09); record-version tests 48 passed, 1 skipped; restart tests **DEFERRED** | Owner instruction, 2026-11-19 (D4–D7, D11, D16, D20–D29) |
 | 045 | Tool permission tiers, export rendering safety, untrusted-string rendering in the UI (7.14a) | **Implemented** 2026-11-19 | Owner instruction, 2026-11-19 (D8, D12, D14 not taken: see ADR-045) |
 | 046 | LangGraph orchestrates the Phase 7 appointment-preparation workflow | **Accepted and implemented** 2026-12-09 | Owner-directed decision, formalized in ADR-046 on 2026-12-09 |
+| 047 | Phase 8 evaluation policy: new versions, held-out guard, independence and review lock | **Accepted**, implemented 2026-12-10; evaluations **deferred** (ADR-049) | Owner-approved Phase 8 Revision 2 plan |
+| 048 | Logging and observability policy, including the operational-statistics exception | **Accepted**, implemented 2026-12-10; integration checks **deferred** (ADR-049) | Owner-approved Phase 8 Revision 2 plan |
+| 049 | Phase 8 closed with documented deferrals; exit criteria amended | **Accepted** | Owner, 2026-12-16 |
 
 ---
 
@@ -142,6 +145,7 @@ A Proposed or Deferred ADR is not a final decision.
 - **Decision:** Use LangChain only for the chat-model abstraction and structured output, behind our own `app/llm/provider.py`.
 - **Trade-off:** We write a little more glue code ourselves. In return, the provider stays swappable (important for ADR-024) and we are insulated from LangChain's API changes.
 - **Phase 5 note (2026-11-18, ADR-040):** LangChain was **not added**. The provider interface is `app/llm/provider.py` with a stdlib OpenAI-compatible adapter; no measured need for LangChain arose. ADR-011 stays Proposed.
+- **Phase 8 note (2026-12-16, ADR-049, finding L4):** the architecture test bans `langchain` everywhere under `app/`, which is stricter than this ADR. The owner keeps the test as it is and defers resolving the inconsistency. ADR-011 stays Proposed.
 
 ## ADR-012: LangGraph scope
 - **Status:**
@@ -189,6 +193,7 @@ A Proposed or Deferred ADR is not a final decision.
 - **Rationale:** caregivers manage several patients, so leaking data between profiles is the main privacy risk in a single-user app.
 - **Enforcement started (Task 1.6, 2026-11-13; owner decision D5):** `app/records/` is the only database access path. `session_scope()` exists for the records layer only. An architecture test (`tests/test_architecture.py`) fails if code outside `app/records/` imports SQLAlchemy or psycopg, or imports anything from `app.records.db` except the health probe and the error-sanitizing helpers.
 - **Clarification (2026-11-16, ADR-034):** `create_patient` and `list_patients` are the only public repository functions without `patient_id`; both concern the patient scope itself. `tests/test_architecture.py` lists the complete public repository API and checks that every other function takes `patient_id` first.
+- **Amendment (2026-12-10, ADR-048):** a third unscoped function, `operational_aggregates`, returns system-level aggregate counts and durations only (no rows, ids or content), read-only. It is listed in `UNSCOPED_REPOSITORY_FUNCTIONS` with its rationale; scoping is otherwise unchanged.
 
 ## ADR-017: Custom evaluation primary, RAGAS optional
 - **Status:** Proposed
@@ -1069,6 +1074,108 @@ A Proposed or Deferred ADR is not a final decision.
   - two kinds of state to reason about (the checkpoint and the database), handled by always deferring to the database;
   - in-process locking only;
   - the PostgreSQL restart tests that exercise this design across processes are **DEFERRED** (ADR-044 status update).
+
+## ADR-047: Phase 8 evaluation policy: new versions, held-out guard, independence and review lock
+- **Status:** **Accepted (owner-approved Phase 8 Revision 2 plan); implemented 2026-12-10; tests and evaluations NOT RUN** (verification pass pending).
+- **Update (2026-12-16, ADR-049):** the status line above is the 2026-12-10 position.
+  - **Tests:** the default suite passed on 2026-12-14. The unit tests for this ADR were probably included (inferred from markers, not from a collection listing).
+  - **`agentic_workflows_v2`:** superseded and never evaluated. A replacement (`agentic_workflows_v3`) is deferred.
+  - **`system_v1`:** evaluation deferred. It has no result.
+- **Context:**
+  - Earlier held-out runs used a check-then-write `.done` marker. It is not atomic, and the runners differ in when they write it (FAILURE_ANALYSIS FA-1).
+  - The Phase 7 workflow held-out predates the LangGraph change (FA-2).
+  - No runner checked that a new dataset was independent of earlier ones.
+- **Decision:**
+  1. **Frozen suites stay frozen.** Earlier datasets, reports, markers and runners are not changed or rerun. New measurements use **new dataset versions**: `system_v1` (end to end, E1–E18) and `agentic_workflows_v2` (W1–W14).
+     - v2 has its own module and runner (`evals/synthetic/workflows_v2.py`, `evals/run_workflows_v2.py`). This replaces the plan's "version parameter on `run_workflows.py`", so the v1 tooling and its code digest stay untouched.
+  2. **Held-out guard (`evals/heldout_guard.py`):**
+     - an `O_CREAT|O_EXCL` state file is the lock, holding the states `running`, `failed`, `interrupted` and `completed`;
+     - `failed` records the exception class and error code only;
+     - each scored item is appended to a partial file and fsynced; partials are never deleted or merged;
+     - reports are written with no-overwrite links and verified by hash **before** `completed` is written;
+     - `completed` is terminal;
+     - recovery starts attempt n+1 only with the owner's hand-written `recovery.authorization.json` for that exact attempt. It is single-use, recorded by SHA-256, and never available from `completed`;
+     - a `running` state found later is reported as "running or interrupted" and is **never relabelled automatically**;
+     - dev runs close once a held-out attempt exists.
+  3. **Independence (`evals/independence.py`):** runs at `build` and again before held-out. There is one adapter per earlier dataset layout, and an unknown layout **fails closed**. It checks:
+     - patient keys;
+     - normalized (name, date of birth) pairs;
+     - PDF SHA-256 values ("not checkable" where none are stored, never "passed");
+     - normalized questions;
+     - scenario and gold fingerprints, which must be disjoint from every earlier split (an earlier-dev overlap is allowed only for declared template probes);
+     - internal dev/held-out overlap.
+
+     Output holds counts and SHA-256 values only, never text.
+  4. **Freeze and review lock:**
+     - `build` writes into `evals/work/<version>/staging/`, runs the independence check, then moves the dataset into `data/synthetic/` and makes it read-only. A refused build is never moved.
+     - `approve-review --reviewer` writes `review.json`, holding the manifest, gold and independence hashes, the code digest, the dev-report hash, the reviewer and the date.
+     - Held-out refuses on any difference. A change after review needs a new dataset version.
+  5. **Rails for `system_v1`:**
+     - the database must be exactly `medimind_test` and `llm_provider` `none`;
+     - Hugging Face libraries are forced offline;
+     - ingest is resumable but never recovers a stale parse claim and never retries;
+     - reports and partials hold identifiers, fixed codes and counts only.
+  6. **Reporting:** every proportion is value (numerator / denominator); an empty denominator is `n/a` and never "met"; n < 30 is flagged. Every report carries the dataset hashes, the code digest, git state, version constants, model revisions, cost ($0.00 external; local compute not monetized) and the single-author limitation.
+- **Trade-offs:**
+  - Two code paths exist for the same workflow scorer (v1 frozen, v2 wrapping it).
+  - v2 is not structurally independent of v1: it has new values only, and is stated so.
+  - The code digest (scope `code-digest-2`, corrected 2026-12-10) covers every file under `app/`, `evals/` (except `reports/` and `work/`) and `migrations/`, the root files `pyproject.toml`, `uv.lock`, `.python-version`, `alembic.ini` and `docker-compose.yml`, and a hash of 12 result-affecting non-secret settings (EVALUATION_REPORT §6). Any change to these after review blocks held-out until a new review is recorded. Datasets are hashed separately.
+- **Consequences:** WS2 evaluations run only in the owner-authorized verification pass. Their results, and any missed target, are reported as measured.
+
+## ADR-048: Logging and observability policy, including the operational-statistics exception
+- **Status:** **Accepted (owner-approved Phase 8 Revision 2 plan); implemented 2026-12-10; tests NOT RUN.** Closes the "ADR-048, pending" references in SECURITY.md (SEC-F4).
+- **Update (2026-12-16, ADR-049):** the default suite passed on 2026-12-14, and the unit tests for this ADR were probably included (inferred from markers). The PostgreSQL checks for `stats` and `health` have not been run.
+- **Decision (logging; WS5 parts 1–3, already built):**
+  - **Safe formatting:** exceptions are formatted by default as types, error codes and frame locations. Never formatted: messages, arguments, chained messages, source lines or locals.
+  - **Events:** event fields are allowlisted (`app/core/events.py`), and content-like values are redacted.
+  - **Correlation IDs:** each operation and pipeline stage gets a correlation ID through `log_context`.
+  - **UI errors:** the UI shows a fixed text, the `error_code` and a correlation reference.
+- **Decision (operational statistics; WS5 part 4):**
+  - **The one unscoped function.** `app.records.repositories.operational_aggregates` is the single unscoped records function added in Phase 8. It is named in `UNSCOPED_REPOSITORY_FUNCTIONS`, beside `create_patient` and `list_patients`, with its rationale in `tests/test_architecture.py`. Operational counts are system-level and hold no patient data, while scoping them per patient would mean iterating patients: a larger exposure, not a smaller one.
+  - **Read-only, fixed queries:** it runs eight predefined aggregate queries in one `SET TRANSACTION READ ONLY` transaction and always rolls back:
+    1. pipeline runs by stage and status;
+    2. failures by stage and error kind;
+    3. p50/p95 duration of succeeded runs per stage;
+    4. stale parse claims;
+    5. workflow runs by status;
+    6. closed reasons;
+    7. workflow steps by step and status;
+    8. step durations.
+  - **No identifying data:** no ID, name, filename, excerpt or other content column is selected or grouped by. Every group key must be in an enum allowlist or match `[a-z][a-z0-9_]{0,39}`; anything else is counted as `other`, and `other` is dropped from the percentiles.
+  - **Result type:** a frozen, `extra="forbid"`, strict Pydantic model of counts and durations.
+  - **CLI:** `python -m app stats [--output text|json]` (`app/services/ops_stats.py`) prints the aggregates. It says "aggregates only", recovers nothing, and when stale claims exist it states that nothing was recovered.
+  - **Stale-claim count:** computed inside the same transaction with the same `STALE_CLAIM_SECONDS` threshold as the health probe, rather than by calling the probe. That avoids a second connection. RELIABILITY O1 records this.
+- **Not added:** no metrics server, no background collection, no new dependency, no per-patient or per-document statistics.
+- **Trade-offs:** one documented exception to patient scoping (ADR-016). The stale count exists in two places (health and stats) with one shared threshold constant.
+
+## ADR-049: Phase 8 closed with documented deferrals
+- **Status:** **Accepted** (owner, 2026-12-16).
+- **Context:**
+  - The Phase 8 build is complete, and the default suite passed on 2026-12-14: 2,681 passed, 0 failed, 373 deselected.
+  - Several original exit criteria (PHASE_8_PLAN §17) need evaluation and database runs that have not happened.
+  - `agentic_workflows_v2` was frozen before observations #1–#3 were fixed, so part of its gold describes the earlier behaviour (FAILURE_ANALYSIS FA-11).
+- **Decision:** Phase 8 is **closed with documented deferrals**. It is **not fully verified**, and it did not meet all of its original exit criteria. The owner amended them; PHASE_8_PLAN §17 keeps the original wording beside the amendment.
+
+| Item | Owner decision | What this leaves open |
+|---|---|---|
+| L1: `_current` in `prep_graph.py` loads the full history to read one run | **Deferred** | Extra queries; no known effect on results |
+| L3: `InMemorySaver` checkpoints grow until history is deleted or the process restarts | **Risk accepted** for a single-user prototype | Memory use in a long-running process |
+| L4: the architecture test bans `langchain`, while ADR-011 (Proposed) would allow narrow use | **Current test kept**; ADR-011 resolution deferred | The test and the ADR still disagree |
+| L5: `ReviewDecision.exclude`/`restore` limit the number of items, not each item's length or format | **Risk accepted.** Safeguard: `revise_exclusions` in `appointment_prep.py` refuses any added key that is not on the draft's excludable list, and any restored key that is not currently excluded | Over-long keys are refused by the service, not by the graph model |
+| `agentic_workflows_v2` | **Superseded; never evaluated** | No v2 result exists |
+| `agentic_workflows_v3` | **Deferred**; not created | No evaluation covers the current workflow code |
+| `system_v1` evaluation | **Deferred** | No end-to-end accuracy result |
+| Performance profile and scorecard | **Deferred** | No performance figure and no generated scorecard |
+| `pip-audit` | **Deferred** | Dependency vulnerabilities not checked |
+| Code digest `cd7c87fb…` | **Marked stale**; not recomputed | No recorded digest describes the current code |
+| PostgreSQL integration checks | **Deferred** | SEC-F3, the restart suite rerun, and the health and `stats` database checks are unverified |
+| Migration 0006 on `medimind` | **Deferred**; not applied | Visit preparation and `python -m app stats` need its schema, so they do not work on `medimind` until it is applied |
+
+- **Frozen artifacts:** v1 and v2 datasets, gold, manifests, hashes, generators, runners and reports are unchanged.
+- **Trade-off:** the phase closes without spending effort on a third workflow dataset by the same author. In return, the project cannot claim measured accuracy for the current workflow code, or any end-to-end accuracy.
+- **Consequences:**
+  - A later run of any deferred check is recorded with its own date. It does not change this record.
+  - Phase 9 is **not authorized** by this decision.
 
 ## Open questions linked to ADRs
 - **Q12** (from ADR-025): Should an ambiguous date be auto-accepted when the *same document* contains an unambiguous date confirming DD/MM order (for example `25/03/2024`)? This would reduce review work, but adds an inference rule. **Default: no. Always flag.** *Data (2026-11-17, `extract_v0` dev, lab-rules-2):* 129 of 394 extracted facts (0.33) carry `ambiguous_date`.
