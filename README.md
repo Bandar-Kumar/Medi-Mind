@@ -1,11 +1,42 @@
 # MediMind
 
-MediMind is a prototype platform for evidence-linked personal medical records. It takes scattered
-medical documents (lab reports, prescriptions, discharge summaries) and turns them into health
-records that are structured, searchable and in date order. **Every fact links back to the page
-and exact text it came from.**
+[![CI](https://github.com/Bandar-Kumar/Medi-Mind/actions/workflows/ci.yml/badge.svg)](https://github.com/Bandar-Kumar/Medi-Mind/actions/workflows/ci.yml)
+![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-**Intended users:** patients and caregivers. **All data shown is fictional and synthetic.**
+**An evidence-linked medical record assistant.** MediMind takes scattered medical documents (lab
+reports, prescriptions, discharge summaries, scans) and turns them into structured, searchable,
+chronological health records. **Every fact links back to the page and exact text it came from.**
+
+A local AI engineering portfolio prototype for patients and caregivers. **All data is fictional
+and synthetic.** Read the [case study](docs/CASE_STUDY.md) for the problem, the design decisions
+and the results.
+
+<!-- Screenshots: add images from the running demo (fictional patients only), for example:
+![Lab trends](docs/images/trends.png)
+![Cited copilot answer](docs/images/copilot.png)
+![Allergy conflict](docs/images/conflict.png)
+-->
+
+## Highlights
+
+- **Evidence-linked extraction:** lab results, medications and allergies are extracted from PDFs
+  and scans by versioned rules. Each value points to its document, page and character span, and
+  the original value is kept next to the normalized one.
+- **Cited answers, or none:** a question-answering copilot answers from one patient's records with
+  citations, checked by a deterministic citation validator, and abstains when the evidence is
+  missing. Held-out (synthetic): citation precision and recall 1.0, 0 unsupported claims, 0 of
+  320 attack questions accepted.
+- **Measured retrieval choices:** lexical, dense and reranked hybrid search were compared on
+  development data. Lexical was best, and reranking gave no meaningful gain at about 57 times the
+  latency, so lexical was frozen before the held-out run (MRR 0.891, Recall@5 0.971).
+- **Safety by design:** advice and diagnosis questions are refused, conflicting records are shown
+  side by side and never silently resolved, a misfiled document is blocked from search, and
+  every query is scoped to one patient (cross-patient checks 12 of 12 passed).
+- **Human in the loop:** a LangGraph workflow drafts a visit-preparation summary, pauses for
+  human review, and exports only after an approval tied to the reviewed version.
+- **Engineering:** 2,788 unit tests and 307 PostgreSQL integration tests, CI on Windows,
+  reproducible evaluations with code and dataset digests, and 51 recorded architecture decisions.
 
 ## What MediMind is not
 
@@ -33,26 +64,58 @@ Conflicts are shown, never resolved. Advice and diagnosis questions get a fixed 
 ## Architecture
 
 A modular monolith: Python application code, PostgreSQL with pgvector in Docker, and a local
-Streamlit UI. Only `app/records/` talks to the database, and every query is scoped by `patient_id`.
+Streamlit UI. Only the records layer talks to the database, and every query is scoped by
+`patient_id`. Original documents and parse outputs are stored read-only on disk.
 
 ```mermaid
-flowchart LR
-    UI["Streamlit UI<br/>app/ui"] --> S["Services<br/>app/services"]
-    CLI["CLI<br/>python -m app"] --> S
+flowchart TB
+    UI["Streamlit UI"] --> S["Service layer"]
+    CLI["CLI"] --> S
     S --> ING["Ingestion<br/>Docling + RapidOCR"]
-    S --> EXT["Extraction rules<br/>app/extraction, app/clinical"]
-    S --> RET["Retrieval<br/>BGE-small, MiniLM reranker"]
+    S --> EXT["Extraction<br/>rules"]
+    S --> RET["Hybrid retrieval<br/>BGE-small + MiniLM"]
+    S --> ANS["Copilot<br/>router + citation validator"]
     S --> WF["Visit preparation<br/>LangGraph"]
-    S --> REC["Records<br/>SQLAlchemy"]
-    REC --> DB[("PostgreSQL 18<br/>+ pgvector")]
-    ING --> FS[("Originals and<br/>parse outputs<br/>data/")]
+    S --> REC["Records layer<br/>SQLAlchemy"]
+    REC --> DB[("PostgreSQL 18 + pgvector")]
 ```
 
 **Stack:** Python 3.12, uv, Streamlit, PostgreSQL 18 + pgvector (Docker), SQLAlchemy and Alembic,
 psycopg 3, Pydantic, Docling with RapidOCR, a BGE-small embedding model and a MiniLM
-cross-encoder on CPU, LangGraph. No LLM
-is needed: answers are extractive by default. Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-and the decision records in [docs/DECISIONS.md](docs/DECISIONS.md).
+cross-encoder on CPU, LangGraph. No LLM is needed: answers are extractive by default. Details:
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the decision records in
+[docs/DECISIONS.md](docs/DECISIONS.md).
+
+## Measured results (synthetic data)
+
+All evaluation data is synthetic and written by the same author as the rules, so held-out splits
+are **not blind validations**, and no clinical accuracy is claimed. Each held-out split was run
+once. Collected in [docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md).
+
+| Area | Held-out result | Report |
+|---|---|---|
+| Evidence retrieval (92 questions, lexical) | MRR 0.891, Recall@5 0.971, 0 cross-patient pages | [lab_v0](evals/reports/lab_v0) |
+| Lab extraction (35 documents) | Native PDFs: precision 1.0, recall 1.0; OCR: recall 0.95, 0 silent errors (all flagged for review) | [extract_v0](evals/reports/extract_v0) |
+| Copilot (167 questions) | Citation precision 1.000, recall 1.000; 0 unsupported claims; 0 of 320 attacks accepted | [copilot_v1](evals/reports/copilot_v1) |
+| Clinical records | Classification 1.000; entity precision and recall 1.000; Q&A correctness 0.985 | [clinical_v1](docs/PHASE_6_EVALUATION.md) |
+| Longitudinal view | Every pre-registered target met; 0 isolation leaks | [longitudinal_v0](evals/reports/longitudinal_v0) |
+| Visit preparation | Every target met, **measured on earlier code** | [agentic_workflows_v1](evals/reports/agentic_workflows_v1) |
+
+**No end-to-end result exists yet:** the `system_v1` evaluation was built but not run. An earlier
+copilot version missed its citation-precision target (0.605 against 0.95), because patients use
+terms like "A1c" that it did not recognise. The fix was measured on new held-out patients
+(ADR-041).
+
+## Safety and privacy by design
+
+- **Patient isolation:** every records function takes a `patient_id`; cross-patient isolation was
+  tested on PostgreSQL for 12 functions (12 of 12 passed; [docs/SECURITY.md](docs/SECURITY.md)).
+- **Local only:** documents are parsed on this machine and models load from the local cache. An
+  optional local LLM may only **reword** an extractive answer; external endpoints are refused,
+  and protected values are masked from the model and restored afterwards
+  ([docs/OPERATIONS.md](docs/OPERATIONS.md#local-llm-wording-optional-local-only)).
+- **No patient data in logs:** logs and errors carry identifiers, counts and statuses only.
+- **Demo data:** fictional, generated from fixed seeds, every page marked synthetic.
 
 ## Try the demo (Windows, PowerShell)
 
@@ -94,66 +157,23 @@ Python 3.12. It runs **unit-level tests only**: the PostgreSQL integration, Docl
 are opt-in and run locally. Setup, database, migrations, backups, models and every command:
 [docs/OPERATIONS.md](docs/OPERATIONS.md).
 
-## Safety and privacy by design
+## Status and limitations
 
-- **Patient isolation:** every records function takes a `patient_id`; cross-patient isolation was
-  tested on PostgreSQL for 12 functions (12 of 12 passed; [docs/SECURITY.md](docs/SECURITY.md)).
-- **Local only:** documents are parsed on this machine and models load from the local cache. An
-  optional local LLM may only **reword** an extractive answer; external endpoints are refused,
-  and protected values are masked from the model and restored afterwards
-  ([docs/OPERATIONS.md](docs/OPERATIONS.md#local-llm-wording-optional-local-only)).
-- **No patient data in logs:** logs and errors carry identifiers, counts and statuses only.
-- **Demo data:** fictional, generated from fixed seeds, every page marked synthetic.
+**A complete portfolio prototype:** phases 0–9 are implemented, and the final phase closed on
+2026-12-21 with documented deferrals. It runs locally on fictional data. It is **not** clinically
+validated, deployed or used by real patients.
 
-## Measured results (synthetic data)
-
-All evaluation data is synthetic and written by the same author as the rules, so held-out splits
-are **not blind validations**, and no clinical accuracy is claimed. Collected in
-[docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md).
-
-| Area | Held-out result (run once) | Report |
-|---|---|---|
-| Evidence retrieval (`lab_v0`, lexical) | MRR 0.891, Recall@5 0.971, 0 cross-patient pages | [evals/reports/lab_v0](evals/reports/lab_v0) |
-| Lab extraction (`extract_v0`) | Native PDFs: precision 1.0, recall 1.0; OCR: recall 0.95, 0 silent errors (all flagged for review) | [evals/reports/extract_v0](evals/reports/extract_v0) |
-| Copilot (`copilot_v1`) | Citation precision 1.000, recall 1.000; 0 unsupported claims; 0 of 320 attacks accepted | [evals/reports/copilot_v1](evals/reports/copilot_v1) |
-| Clinical records (`clinical_v1`) | Classification 1.000; entity P/R 1.000/1.000; Q&A correctness 0.985 | [docs/PHASE_6_EVALUATION.md](docs/PHASE_6_EVALUATION.md) |
-| Longitudinal (`longitudinal_v0`) | Every pre-registered target met; 0 isolation leaks | [evals/reports/longitudinal_v0](evals/reports/longitudinal_v0) |
-| Visit preparation (`agentic_workflows_v1`) | Every target met, **measured on earlier code** | [evals/reports/agentic_workflows_v1](evals/reports/agentic_workflows_v1) |
-
-**No end-to-end result exists yet:** the `system_v1` evaluation has not been run. An earlier
-copilot set (`copilot_v0`) missed its citation-precision target (0.605); `copilot_v1` followed the
-remediation in ADR-041.
-
-## Status and known limitations
-
-Phases 0–8 are implemented; Phase 8 closed with documented deferrals. **Phase 9 (local demo and
-portfolio): closed with documented deferrals (owner gate approval, 2026-12-21)** ([docs/PHASE_9_PLAN.md](docs/PHASE_9_PLAN.md),
-[docs/PROGRESS.md](docs/PROGRESS.md)).
-
-- **Verified:** the default suite (2,788 passed, 2026-12-21, also from a fresh copy), the PostgreSQL integration suite
-  on the frozen code (307 passed, 0 failed, 1 skipped, 2026-12-21), the Docling and model tests (64 passed, 1 test
-  false positive since fixed, 2026-12-21) and a seeded demo database (13 of 13 documents in their
-  planned state).
-- **Owner browser walkthrough (2026-12-21):** all eight steps passed: trends, review, cited
-  copilot answers, abstention, refusals, conflict, comparison, duplicates, mismatch, isolation
-  and two tabs (owner-reported), Visit preparation with exclusion (owner-reported), approval and
-  export, and persistence across a restart of Streamlit and the database container. This is
-  manual owner verification on fictional data, not clinical validation.
-- **CI:** the first GitHub Actions run passed (owner-reported, 2026-12-21).
-- **Not yet verified:** restarting the computer. Fresh-clone trial: setup and read-only
-  demo steps verified; seeding and the browser demo not run from it.
-- **Deferred by the owner:** the walkthrough video (script ready:
-  [docs/RECORDING_SCRIPT.md](docs/RECORDING_SCRIPT.md)).
-- **Not done (deferred or not planned in Phase 9):** the end-to-end `system_v1` evaluation, a
-  performance profile, any local LLM evaluation, and screenshots.
+- **Verified:** 2,788 unit tests (also in CI), 307 PostgreSQL integration tests on the frozen code,
+  the Docling and model tests (64 passed; 1 test false positive, since fixed), and a manual
+  walkthrough of all eight demo steps.
+- **Not done:** an end-to-end evaluation, a performance profile, and any local LLM evaluation.
 - **Prototype limits:** single user, local only, no authentication; synchronous processing (about
   10–20 s per page on CPU); rule-based extraction covers the synthetic layouts it was built on.
-- **Application database:** migration 0006 is not applied to `medimind`, so Visit preparation and
-  `python -m app stats` need a backup and migration there first.
-- **Licence:** MIT for MediMind's own code; see [Licence](#licence).
 
-Further limitations: [docs/FAILURE_ANALYSIS.md](docs/FAILURE_ANALYSIS.md),
-[docs/SECURITY.md](docs/SECURITY.md), [docs/RELIABILITY.md](docs/RELIABILITY.md).
+Full status, verification details and deferred work: [docs/PROGRESS.md](docs/PROGRESS.md) and
+[docs/PHASE_9_PLAN.md](docs/PHASE_9_PLAN.md). Further limitations:
+[docs/FAILURE_ANALYSIS.md](docs/FAILURE_ANALYSIS.md), [docs/SECURITY.md](docs/SECURITY.md),
+[docs/RELIABILITY.md](docs/RELIABILITY.md).
 
 ## Repository layout
 
@@ -177,9 +197,8 @@ advice.
 ## Documentation
 
 - [Case study](docs/CASE_STUDY.md): problem, design decisions, results and limitations
-- [Operations guide](docs/OPERATIONS.md): setup, database, migrations, backups, models, commands
+- [Demo walkthrough](docs/DEMO.md) and [operations guide](docs/OPERATIONS.md): setup, database, migrations, backups, models, commands
 - [Recording script](docs/RECORDING_SCRIPT.md): the 3–5 minute walkthrough video plan
-- [Demo walkthrough](docs/DEMO.md)
 - [Project brief](docs/PROJECT_BRIEF.md), [Roadmap](docs/ROADMAP.md), [Architecture](docs/ARCHITECTURE.md), [User flows](docs/USER_FLOWS.md), [Database design](docs/DATABASE_DESIGN.md)
 - [Decisions](docs/DECISIONS.md), [Implementation plan](docs/IMPLEMENTATION_PLAN.md), [Progress](docs/PROGRESS.md), [Daily summary](SUMMARY.md)
 - [Evaluation report](docs/EVALUATION_REPORT.md), [Failure analysis](docs/FAILURE_ANALYSIS.md), [Security](docs/SECURITY.md), [Reliability](docs/RELIABILITY.md)

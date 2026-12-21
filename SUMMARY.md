@@ -22,7 +22,7 @@ Only work that actually happened and was verified is recorded.
 
 ---
 
-## 2026-12-21: Phase 9 A3 complete; Batches 1–4 done (LLM safety, demo, docs, licence, CI, freeze, integration, case study)
+## 2026-12-21: Phase 9 closed (gate approved): A3, Batches 1–4, owner walkthrough, commit `0647206`, CI green
 
 **Phase:** 9 (local demo, optional local LLM wording, final evaluation and portfolio). Task A3, then Batch 1 (A4, A5, C1), then Batch 2 (B1–B4).
 
@@ -137,6 +137,11 @@ Only work that actually happened and was verified is recorded.
   - the seeder reuses existing demo patients instead of stopping (to follow "safe to rerun");
   - it makes no review decisions, so the planned review states stay visible for the walkthrough;
   - demo uploads are kept in `data/demo/app` via `MEDIMIND_DATA_DIR`.
+- **Owner (wrap-up of the day's later decisions):**
+  - MIT licence, holder "Gourav" (ADR-051); video deferred;
+  - three Phase 3 review artifacts kept; `cd`, `tatus` and `tatus --short` removed;
+  - the walkthrough exclusion recorded on the owner's own report, since the demo database holds no saved exclusion;
+  - committed and pushed `0647206`; **Phase 9 gate approved**.
 
 ### Learned
 - A substring check for a number in logs can match timing values. Match numbers on their own boundaries.
@@ -151,6 +156,11 @@ Only work that actually happened and was verified is recorded.
 
 - A literal `git clone` contains only committed work, so it cannot test uncommitted documentation. A copy of `git ls-files -co --exclude-standard` is the publish-equivalent check.
 - `name:` in `docker-compose.yml` makes the Compose project name independent of the folder, so `docker compose up -d` from a second checkout targets the same container.
+- A "passed" report in a walkthrough is worth confirming against stored state. Twice the database showed something was missing (no run yet; no export yet), which a verbal "passed" would have hidden.
+- Visit preparation saves an export only when "Prepare a new export" is clicked; the downloaded file lives in the browser session's memory, so after a restart only the export record remains, by design.
+- In Git Bash, `grep -c $'\r$'` can report CRLF on LF files; checking the bytes in Python gave the true line endings. Edit scripts should detect the style per file and refuse mixed files.
+- With `core.autocrlf=true`, committing does not rewrite working files, so a digest that hashes bytes on disk still matches right after the commit; a later checkout can change it without any code change.
+
 ### Issues / blockers
 - **Unresolved observation:** one Windows "access violation" report during `test_real_documents_are_parsed_into_exact_page_rows[scanned]`. There was no process crash, and the test passed. Its cause is unknown.
 - The full A3 selection has not been rerun with the corrected test.
@@ -162,25 +172,27 @@ Only work that actually happened and was verified is recorded.
 - **A4:** two dependency advisories are accepted, not fixed.
 - ~~The A5 acceptances await the owner's confirmation.~~ Confirmed by the owner.
 - **Batch 2 limits:**
-  - none of the eight DEMO.md browser steps has an owner result yet;
-  - Visit preparation, export and restart were not checked;
+  - ~~none of the eight DEMO.md browser steps has an owner result yet~~ all eight passed (owner);
+  - ~~Visit preparation, export and restart were not checked~~ checked (prepare, approve, export and restart confirmed in the database; the exclusion on the owner's report only);
   - the PDFs were not checked visually.
 - **Batch 3 limits:**
-  - CI has never run on GitHub;
+  - ~~CI has never run on GitHub~~ first run passed (owner-reported; counts not recorded, `gh` not installed here);
   - actions are pinned by major tag, not SHA;
   - no screenshots;
   - the RapidOCR model licence and the Docker base layers are unreviewed;
-  - the stray files remain until the owner approves their removal.
+  - ~~the stray files remain until the owner approves their removal~~ removed with approval.
+- **Still open at closure:** computer restart and fresh-clone seeding not demonstrated; SEC-F1 not checked on a real Docling run; the ignored dump `medimind_test_before_0006.dump` still sits in the repository root (ignored, never opened).
 
 ### Next
-Phase 9 is **implementation complete; owner validation and publication remain** (PHASE_9_PLAN §10a). Owner actions, in order:
+Phase 9 is **closed with documented deferrals** (gate approved 2026-12-21). *Earlier wording:* implementation complete; owner validation and publication remain (PHASE_9_PLAN §10a). Owner actions, in order:
 1. ~~Approve or reject removing `cd`, `tatus` and `tatus --short`~~ Done: removed with owner approval (unstaged deletions, included in the commit).
 2. ~~Finish docs/DEMO.md §4.5–4.8~~ Done: all eight steps passed.
 3. ~~Commit; compare the digest~~ Done: `0647206`, digest identical.
 4. ~~Push; first GitHub Actions run~~ Done: passed (owner-reported).
 5. ~~Approve or reject the Phase 9 gate~~ **Approved by the owner (2026-12-21); Phase 9 closed with documented deferrals.**
 6. Optional, deferred by the owner: record the video from docs/RECORDING_SCRIPT.md and link it in README.
-7. Commit these closure documentation updates.
+7. ~~Commit the closure documentation~~ Done: committed by the owner as `0aacbb1` "closure" and pushed (`main` in sync with `origin/main`). Only this wrap-up of SUMMARY.md is uncommitted.
+8. Optional: set the GitHub description and topics; add the CI run's counts once seen; point the resume line at docs/CASE_STUDY.md; decide whether to move the ignored dump to backups.
 
 **Project status:** a portfolio prototype on fictional data. Not production-ready and not clinically validated. The deferred evaluation and security work stays deferred: C2–C5, D1–D2, E3–E6, SEC-F1 on a real Docling run, and migration 0006 on `medimind`.
 
