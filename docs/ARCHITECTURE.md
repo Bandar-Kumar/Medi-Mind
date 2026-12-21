@@ -307,6 +307,7 @@ This compares dense only, +lexical, +RRF and +rerank on the dev set, then report
 - **PostgreSQL tests:**
   - record-versions: 48 passed, 1 skipped;
   - restart: first run 11 passed, 1 failed (a wrong test assumption, since corrected). The rerun and the remaining integration verification are **DEFERRED**.
+  - *Update 2026-12-16 (Phase 9 Task A2; the lines above are kept as history):* both have since run at schema 0006 on `medimind_test`. Restart 12 of 12; record-versions 48 passed, 1 skipped; whole integration suite 307 passed, 0 failed, 1 skipped. Restarts of Streamlit, the PostgreSQL container or the computer were not tested.
 
 ## 11. LLM provider abstraction
 
@@ -319,7 +320,7 @@ This compares dense only, +lexical, +RRF and +rerank on the dev set, then report
 
 | Threat | Mitigation |
 |---|---|
-| Real patient data sent to a third-party LLM | Synthetic-only (ADR-005). A config guard refuses external providers for any patient not marked `is_synthetic`. This also makes free tiers that train on inputs acceptable. |
+| Real patient data sent to a third-party LLM | Synthetic-only (ADR-005). A config guard refuses external providers for any patient not marked `is_synthetic`. This also makes free tiers that train on inputs acceptable. *Superseded 2026-12-21 (Phase 9 C1; ADR-050 item 5):* external providers are **unavailable for every patient**. Only a literal loopback address is accepted, and a local model may only reword the extractive answer (SECURITY.md S17). |
 | Public demo receives real uploads | Demo mode: preloaded synthetic data, uploads disabled (ADR-014). |
 | Malicious or malformed files | Check type by magic bytes, enforce size and page limits, reject encrypted PDFs, set parse timeouts. |
 | Prompt injection in document text | Delimited context; the answer path has no tools with side effects; output schema validated; citation validator. |

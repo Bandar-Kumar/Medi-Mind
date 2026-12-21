@@ -112,15 +112,23 @@ class Settings(BaseSettings):
         "lexical"
     )
     # Answer generation. "none" (default): the deterministic extractive composer, no model.
-    # "openai_compatible": an OpenAI-compatible Chat Completions endpoint (e.g. a local Ollama).
-    # No provider is selected yet (ADR-024 is open); external endpoints are refused unless
-    # llm_allow_external is true, and then only for synthetic patients (ADR-005).
+    # "openai_compatible": a local OpenAI-compatible Chat Completions server (e.g. Ollama), used
+    # only to reword the extractive answer (Phase 9 C1, PHASE_9_PLAN §5.4). External providers are
+    # unavailable (§5.3): the base URL must be a literal loopback IP address, and
+    # llm_allow_external=true is a configuration error. The field is kept so the error names it.
     llm_provider: Literal["none", "openai_compatible"] = "none"
     llm_base_url: str | None = None
     llm_model: str | None = None
     llm_api_key: SecretStr | None = None  # secret: never displayed or logged
     llm_allow_external: bool = False
     llm_timeout_seconds: int = Field(default=60, ge=1, le=600)
+
+    @field_validator("llm_allow_external")
+    @classmethod
+    def _external_llm_unavailable(cls, value: bool) -> bool:
+        if value:
+            raise ValueError("external LLM providers are unavailable (PHASE_9_PLAN §5.3)")
+        return value
 
     @field_validator(
         "embedding_model_revision",

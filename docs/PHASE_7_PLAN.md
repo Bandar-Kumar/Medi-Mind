@@ -20,6 +20,12 @@
 > - **Still deferred:** the restart suite rerun, the remaining integration checks, the browser walkthrough, and migration 0006 on `medimind`.
 > - **Evaluation:** the v1 results do not cover the current workflow code. `agentic_workflows_v2` is superseded and was never evaluated.
 
+> **Update (2026-12-16, later; Phase 9 Task A2).** The notes above are kept as history.
+> - **PostgreSQL tests**, at schema 0006 on `medimind_test`: the restart suite passed **12 of 12**, and the record-version tests gave 48 passed, 1 skipped. The whole integration suite gave 307 passed, 0 failed, 1 skipped.
+> - **No longer deferred:** the restart suite rerun and the remaining integration checks.
+> - **Still deferred:** the browser walkthrough, and migration 0006 on `medimind`.
+> - **Not tested:** restarts of Streamlit, the PostgreSQL container or the computer.
+
 ## 1. Scope
 
 - **In scope:**

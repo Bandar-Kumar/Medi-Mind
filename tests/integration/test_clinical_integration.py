@@ -7,7 +7,7 @@ migration 0005 downgrade refusal. docs/PHASE_6_PLAN.md §4–§9.
 
 import datetime as dt
 import uuid
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from pathlib import Path
 
 import pytest
@@ -21,12 +21,14 @@ from app.ingestion.parsing import ParseResult
 from app.ingestion.storage import sha256_hex
 from app.ingestion.validation import ValidatedPdf
 from app.records import clinical as repo
+from app.records.migrations import head_revision
 from app.services import clinical_records
 from app.services.document_pipeline import run_document_pipeline
 from app.services.extract_clinical import current_versions
 from app.services.review_clinical import review_clinical_fact
 from app.services.upload_document import upload_document
 from tests.integration._guards import assert_is_test_database, run_alembic
+from tests.integration.test_migrations_integration import restore_schema_to_head
 
 pytestmark = [pytest.mark.integration, pytest.mark.usefixtures("main_database_unchanged")]
 
@@ -370,14 +372,63 @@ def test_new_event_types_are_accepted_and_unknown_ones_refused(
         sql("UPDATE clinical_events SET event_context = 'later' WHERE fact_id = :f", f=fact.id)
 
 
+@pytest.fixture
+def schema_restored_last(
+    request: pytest.FixtureRequest, test_engine: Engine, app_settings: Settings
+) -> Iterator[None]:
+    yield
+    restore_schema_to_head(request.session, test_engine, app_settings.db_name)
+
+
+@pytest.fixture
+def downgrade_patient(schema_restored_last: None, request: pytest.FixtureRequest) -> uuid.UUID:
+    """``test_patient``, created only after ``schema_restored_last`` is set up.
+
+    Teardown is the reverse of setup, so the patient is removed first and the schema is restored
+    last. The test must not request ``test_patient`` or ``patient_name`` itself: that could create
+    the patient earlier.
+    """
+    return request.getfixturevalue("test_patient")
+
+
+def _migration_0006_objects(sql, patient: uuid.UUID) -> dict[str, list]:
+    """What 0006 created, with object ids: a dropped and recreated object gets a new id."""
+    return {
+        "tables": sql(
+            "SELECT relname, oid FROM pg_class WHERE relnamespace = 'public'::regnamespace"
+            " AND relkind = 'r' AND (relname LIKE 'workflow_%'"
+            " OR relname = 'patient_record_versions') ORDER BY relname"
+        ),
+        "functions": sql(
+            "SELECT proname, oid FROM pg_proc WHERE pronamespace = 'public'::regnamespace"
+            " AND proname LIKE 'medimind_%' ORDER BY proname"
+        ),
+        "triggers": sql(
+            "SELECT tgrelid, tgname, oid, tgenabled FROM pg_trigger WHERE NOT tgisinternal"
+            " ORDER BY tgrelid, tgname"
+        ),
+        "version": sql(
+            "SELECT version, last_xact FROM patient_record_versions WHERE patient_id = :p",
+            p=patient,
+        ),
+    }
+
+
 def test_downgrade_is_refused_while_clinical_data_exists(
-    settings, test_engine, app_settings, sql, test_patient, patient_name
+    settings, test_engine, app_settings, sql, downgrade_patient
 ) -> None:
-    document = _ready(settings, test_patient, PRESCRIPTION.format(name=patient_name))
-    _write(test_patient, document, [_record()])
+    assert sql("SELECT version_num FROM alembic_version") == [(head_revision(),)]
+    name = sql("SELECT display_name FROM patients WHERE id = :p", p=downgrade_patient)[0][0]
+    document = _ready(settings, downgrade_patient, PRESCRIPTION.format(name=name))
+    _write(downgrade_patient, document, [_record()])
+    before = _migration_0006_objects(sql, downgrade_patient)
+    assert len(before["tables"]) == 6 and before["functions"] and before["triggers"]
+    assert before["version"][0][0] > 0  # re-running 0006 would reset it to 0
     with pytest.raises(Exception, match="0005 downgrade refused"):
         run_alembic(test_engine, app_settings.db_name, "downgrade", "0004")
-    assert sql("SELECT version_num FROM alembic_version") == [("0005",)]
+    # 0005 refuses only after the 0006 step ran, so that step must have been rolled back with it.
+    assert sql("SELECT version_num FROM alembic_version") == [(head_revision(),)]
+    assert _migration_0006_objects(sql, downgrade_patient) == before
     assert _counts(sql, document) == (1, 1, "prescription")
 
 

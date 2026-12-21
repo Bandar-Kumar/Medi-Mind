@@ -317,18 +317,18 @@ Tasks 2.1–2.5 cover the outline's "Docling spike", "upload validation", "stora
 - **Detailed plan:** [PHASE_8_PLAN.md](PHASE_8_PLAN.md) (Revision 2, owner-approved). Its acceptance criteria are §17.
 - **Status (2026-12-16): closed with documented deferrals** ([ADR-049](DECISIONS.md)). The owner amended the original exit criteria (PHASE_8_PLAN §17a), and Phase 8 is **not fully verified**.
   - **Run:** the default suite on 2026-12-14 (2,681 passed, 0 failed, 373 deselected).
-  - **Deferred:** PostgreSQL integration checks, Docling and model tests, `system_v1` evaluation, `agentic_workflows_v3`, performance profile, scorecard, `pip-audit`, browser walkthrough, migration 0006 on `medimind`.
-  - **Phase 9 is not authorized.**
+  - **Deferred:** PostgreSQL integration checks, Docling and model tests, `system_v1` evaluation, `agentic_workflows_v3`, performance profile, scorecard, `pip-audit`, browser walkthrough, migration 0006 on `medimind`. *Update 2026-12-16 (Phase 9 Task A2): the PostgreSQL integration checks have since run: 307 passed, 0 failed, 1 skipped. The other deferred items are unchanged.*
+  - **Phase 9 is not authorized.** *(Written at Phase 8 closure; it no longer describes the current state. Later on 2026-12-16, Phase 9 Task 9.0 was completed, and Tasks A1 and A2 were authorized and run. Their acceptance evidence is incomplete. A3 and every later task are not authorized. See [PHASE_9_PLAN.md](PHASE_9_PLAN.md) §1.)*
 
 | Workstream | Built | Verification |
 |---|---|---|
-| WS3 Security | [SECURITY.md](SECURITY.md) S1–S16; `tests/security/`; isolation sweep; SEC-F1 page-size fix; SEC-F2 render fix; SEC-F4 safe logging | Unit tests probably in the default run; SEC-F1 at unit level only; SEC-F3 **not run, deferred** |
-| WS4 Reliability | [RELIABILITY.md](RELIABILITY.md) matrix R1–R16; fault-injection tests; read-only `health` (stale claims, model cache) | Unit tests probably in the default run; PostgreSQL checks **deferred**; REL-F1, REL-F2 and REL-F3 documented |
+| WS3 Security | [SECURITY.md](SECURITY.md) S1–S16; `tests/security/`; isolation sweep; SEC-F1 page-size fix; SEC-F2 render fix; SEC-F4 safe logging | Unit tests probably in the default run; SEC-F1 at unit level only; SEC-F3 **not run, deferred**. *Update 2026-12-16 (Phase 9 Task A2):* SEC-F3 passed 12 of 12 on PostgreSQL; closed |
+| WS4 Reliability | [RELIABILITY.md](RELIABILITY.md) matrix R1–R16; fault-injection tests; read-only `health` (stale claims, model cache) | Unit tests probably in the default run; PostgreSQL checks **deferred**; REL-F1, REL-F2 and REL-F3 documented. *Update 2026-12-16 (Phase 9 Task A2):* read-only health and statistics checks passed 4 of 4; restart suite 12 of 12 |
 | WS5 Observability | Safe exceptions, event allowlist, correlation IDs (ADR-048); `python -m app stats` (aggregate-only, `operational_aggregates`); `evals/run_perf.py` | Unit tests probably in the default run; `stats` not run on a database; perf run **deferred** |
 | WS1 Scorecard and reproducibility | `evals/scorecard.py` (11 suites, coverage audit, guard inventory), `evals/repro.py` (code digest, git, packages, versions, models, hardware, dataset hashes, cost) | Scorecard and manifest **deferred**; recorded digest stale |
 | WS2 New evaluation versions | `evals/heldout_guard.py`, `evals/independence.py`; `system_v1` and `agentic_workflows_v2`: generators, runners, frozen datasets (independence passed) | `agentic_workflows_v2` **superseded, never evaluated**; `system_v1` evaluation **deferred** |
 | WS6 Documentation | [EVALUATION_REPORT.md](EVALUATION_REPORT.md), [FAILURE_ANALYSIS.md](FAILURE_ANALYSIS.md), ADR-047, ADR-048, ADR-016 amendment | Written; no new results to report |
-| WS0 Phase 7 closure | Not in the consolidated build scope | Default suite run; restart rerun and remaining integration **deferred**. Observations #1–#3 fixed. L1 deferred; L3 and L5 accepted; L4 test kept |
+| WS0 Phase 7 closure | Not in the consolidated build scope | Default suite run; restart rerun and remaining integration **deferred**. *Update 2026-12-16 (Phase 9 Task A2):* restart suite 12 of 12; integration suite 307 passed, 0 failed, 1 skipped. Observations #1–#3 fixed. L1 deferred; L3 and L5 accepted; L4 test kept |
 
 ## Phase 9: Frontend integration, deployment and portfolio documentation (outline)
 

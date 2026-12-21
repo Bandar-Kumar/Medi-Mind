@@ -230,6 +230,20 @@ Percentiles are nearest-rank. The connected database versions are recorded as in
   - The Markdown reports show these versions as a "Database:" line.
 - **`evals/scorecard.py`** writes `evals/reports/phase8/scorecard.{json,md}` from the frozen reports. It never overwrites them.
 - Both files are **generated at verification** (plan §13B.5), so they describe the frozen code. The code-freeze digest is recorded in PHASE_8_PLAN.md (Status). **That value (`cd7c87fb…`) is stale:** files under `app/workflows/` changed after it was recorded. It was not recomputed, and no replacement is recorded (ADR-049).
+- **Phase 9 code freeze (E1, 2026-12-21).** Recorded beside the stale record above, which is kept as history.
+
+  | Identity | Value |
+  |---|---|
+  | Source-code digest (same file list and method as `code_digest()`, without the settings) | `9ee6a833adf9bb57676d39f7084a185697dbcaff9244b60f724831f2c04b6c2e` |
+  | Evaluation configuration (SHA-256 of the `DIGEST_SETTINGS` fingerprint, `llm_provider` = `none`) | `47710f0c09e2ce0f7374dd3eee550fb205c9b693f6a0e1c9ff95af93c34ea18a` |
+  | Combined identity (`evals.repro.code_digest()`) | `a66c0f542837372a1fe956f8d6f93885b0cdd4c420ced23c2e5dae65bebb3091` |
+
+  - **Scope and limits:**
+    - scope `code-digest-2`, covering 201 files;
+    - the Git base is `4cfe0b2`, with **uncommitted changes (37 paths)**, so no commit identifies this freeze until the owner commits;
+    - line endings are hashed as stored, so compare digests on the same machine.
+  - **Only one configuration was recorded:** E3 (local LLM) is not planned, so no second evaluation configuration exists.
+  - **No evaluation has been run at this digest.** E3–E6 are not planned.
 
 **Code digest scope (`evals.repro.code_digest`, scope `code-digest-2`, corrected 2026-12-10):**
 

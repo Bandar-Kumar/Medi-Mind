@@ -22,9 +22,167 @@ Only work that actually happened and was verified is recorded.
 
 ---
 
-## 2026-12-16: Phase 8 closed with documented deferrals
+## 2026-12-21: Phase 9 A3 complete; Batches 1–4 done (LLM safety, demo, docs, licence, CI, freeze, integration, case study)
 
-**Phase:** 8 (evaluation, security and reliability), **closed with documented deferrals**. The owner amended the original exit criteria, and Phase 8 is **not fully verified**.
+**Phase:** 9 (local demo, optional local LLM wording, final evaluation and portfolio). Task A3, then Batch 1 (A4, A5, C1), then Batch 2 (B1–B4).
+
+### Done
+- **A3 run** by Claude Code with the owner's authorization: offline, `-m "docling or models"`, with a `--collect-only` list kept first. Evidence is kept outside the repository, in `C:\MediMind-evidence\phase9\a3\`.
+  - **65 collected. Original run: 64 passed, 1 failed, 0 skipped, 0 errors.** It is not recorded as 65 of 65.
+  - **All 3 database-dependent Docling tests passed** on `medimind_test`.
+  - **No model download:** the cache sizes were unchanged. Git status was unchanged during the run.
+- **Failure investigated (A5 scope, test-only fix):** `test_stored_original_is_unchanged_and_logs_hold_no_content` was a substring false positive, because `13.5` matched inside Docling profiling timestamps (`end=1797844413.507`).
+  - `tests/docling/test_docling_parser.py` now matches the value as a whole number (regex).
+  - Ruff and the format check passed.
+  - The corrected test passed when rerun alone: 1 passed, 4 warnings, exit code 0. The full selection was not rerun.
+- **Abandoned:** a large custom A3 runner script was revised twice and then dropped by the owner in favour of plain pytest commands. It was never executed.
+- **Documentation:** PHASE_9_PLAN (§1, §3, A3 outcome), RELIABILITY (*Docling and model run*), PROGRESS and this entry.
+- **Batch 1, A4 (dependency audit):** `pip-audit` 2.10.1 on the 147 locked packages, exported with `uv export --frozen`. Findings: 34 known vulnerabilities in 2 indirect packages.
+  - `filelock` 4.2.10: 30 advisories; fixed in 4.3.0. Pulled in by `huggingface-hub` and `torch`.
+  - `orjson` 3.13.0: 4 advisories; no fix published. Pulled in by `langsmith` and `langgraph-sdk`.
+  - Both assessed low relevance; no upgrade made. Recorded in SECURITY.md (S13, *Dependency audit*).
+- **Batch 1, A5 (triage):** no further code fix needed. The A1–A4 open items are accepted as documented limitations, pending the owner's confirmation.
+- **Batch 1, C1 (local-only LLM, wording-only path):**
+  - **Settings:** `MEDIMIND_LLM_ALLOW_EXTERNAL=true` is now a configuration error.
+  - **Adapter:** literal loopback IPs only, checked at creation and before every call; proxies ignored, redirects refused, a reply from another model refused.
+  - **Service:** the copilot refuses a non-local provider for every patient.
+  - **New `app/answering/reword.py`:**
+    - masks protected items, so the model sees no values, names, dates or document text;
+    - checks markers, digits, quotes, four lists of meaning terms and advice terms;
+    - restores the protected items, and falls back to the extractive answer with a label on any failure, including a citation-validator rejection.
+  - **Tests:** 45 reword unit tests, 22 security tests and new service tests.
+  - **Results:** default suite **2,753 passed, 0 failed, 373 deselected**; Ruff check and format clean.
+  - **Docs:** SECURITY (S13, S17), PHASE_9_PLAN, PROGRESS, plus dated corrections in ARCHITECTURE (risk table) and README (generator line).
+- **Batch 1 closed by the owner**, with all A5 acceptances confirmed. Batch 2 authorized as one batch.
+- **Batch 2, B1 (demo dataset):** new `evals/synthetic/demo.py` builds the git-ignored `data/demo/demo_v1`: 2 fictional patients, 13 PDFs, 25 pages, fixed seed. It reuses the existing generators unchanged.
+  - **Story:** lab reports from 2022 to 2025, a re-issued copy, an ambiguous date, a scan, two prescriptions with a change, a "no known allergies" record against a penicillin allergy record, B's report filed under A, and B's own reports.
+  - `tests/test_demo_dataset.py`: 10 passed. Identical bytes on rebuild, the disclaimer on every page, and 0 overlaps of names, dates of birth or PDF hashes with the 14 `data/synthetic` datasets.
+- **Batch 2, B2 (guarded seeder):** new `evals/seed_demo.py` with `check`, `migrate`, `seed` and `setup`.
+  - **Refuses:** any name but `medimind_demo` (`medimind` and `medimind_test` by name); a non-loopback-IP host; demo mode off; an LLM provider other than `none`; a data folder outside `data/demo/`.
+  - **Re-checks** `current_database()` on a direct connection and on the application engine before writing.
+  - **Data path:** only through `create_patient`, `upload_document` and `run_document_pipeline`.
+  - **Reruns** reuse what exists.
+  - `tests/test_seed_demo.py`: 25 passed.
+- **Batch 2, B3 (seeded `medimind_demo`):**
+  - created the database, then ran `setup` with per-command environment variables; `.env` was not edited;
+  - **13 of 13 documents in their planned state**: 12 processed, and the misfiled one `needs_review` with `identity_mismatch`; first run 5 min 34 s;
+  - the rerun took about 3 s and duplicated nothing;
+  - the service-level read checks matched the story, as did search and copilot isolation;
+  - `medimind` was unchanged: revision 0005, same counts.
+- **Batch 2, B4:** new `docs/DEMO.md` with setup, start commands, eight walkthrough steps with expected results, the B3 evidence and troubleshooting.
+  - **Smoke test:** Streamlit demo mode healthy on 127.0.0.1. A scripted render showed 0 exceptions, 2 patients and no upload widget.
+- **Focused checks:** 140 passed (the B1 and B2 tests, plus the independence, system-eval, UI and copilot-UI suites). Ruff check and format clean (354 files).
+- **Full default suite after Batch 2:** **2,788 passed, 0 failed, 373 deselected** (197 s, exit 0). That is 2,753 plus the 35 new B1 and B2 tests.
+- **Batch 2 closed by the owner;** Batch 3 authorized as one batch.
+- **Batch 3, F1:** the README's operating sections were moved into the new `docs/OPERATIONS.md` (copied by program, so no detail was lost), with new sections for Windows setup, the demo, tests/CI and local-only LLM. The README was rewritten at about 150 lines, with an architecture diagram, demo quick start, results linked to reports, and limitations. All links resolve. No screenshots.
+- **Batch 3, F2 (licence review, not legal advice):** from the installed metadata of 147 packages, the cached model cards and the RapidOCR licence file.
+  - Direct dependencies are permissive, except `psycopg` (LGPL-3.0-only). `certifi`, `orjson` and `tqdm` are partly MPL-2.0.
+  - Docling models: Apache-2.0 and CDLA-Permissive-2.0.
+  - MIT appears compatible for the project's own code.
+- **Licence adopted (owner decision):** MIT. New root `LICENSE` ("Copyright (c) 2026 Gourav"; the owner chose the holder name because the commits use two author names). Recorded as ADR-051; README has a Licence section. Dependencies, models and the Docker image keep their own licences.
+- **Batch 3, F3:** reported on seven root files; nothing removed. Six tracked leftovers (`cd`, `tatus`, `tatus --short`, `staged-files.txt`, two Phase 3 review diffs) are recommended for removal, and the ignored dump for moving to backups. No credentials found; the `.env.example` diff has an empty password line.
+- **Batch 3, F4:** new `.github/workflows/ci.yml`, running Ruff and the default suite on `windows-latest` with Python 3.12 and `uv sync --frozen`; read-only permissions, no secrets, offline.
+  - Simulated locally on a clean copy (no `.env`, empty model cache): Ruff clean, **2,788 passed, 0 failed, 373 deselected**.
+  - Not yet run on GitHub.
+- **Batch 4, E1 (code freeze):**
+  - source digest `9ee6a833…`, configuration `47710f0c…`, combined `code_digest()` `a66c0f54…`, over 201 files (the file list matches the publishable files exactly);
+  - recorded in EVALUATION_REPORT §6, with a private per-file manifest;
+  - the base is the uncommitted working tree on `4cfe0b2`.
+- **Batch 4, E2 (integration):**
+  - read-only proof of target, then the collected list (308);
+  - then `pytest -m "integration and not docling"`: **307 passed, 0 failed, 1 skipped** (335 s);
+  - `medimind` and `medimind_demo` unchanged; `medimind_test` has no leftover patients;
+  - the digest recomputed unchanged, and Ruff clean.
+- **Batch 4, F5 and F6:** new `docs/CASE_STUDY.md` (recruiter-facing; results with sources; states the project is a prototype on fictional data with no end-to-end number) and `docs/RECORDING_SCRIPT.md` (a timed 5-minute script). Three case-study claims were corrected against the code first. No video recorded.
+- **Phase 9 closure position** recorded in PHASE_9_PLAN §10a: not closed; owner actions listed, with a publication checklist.
+- **Final completion pass:**
+  - **F3 finished:** the six files were re-inspected read-only (unchanged since `HEAD`). The three review artifacts are kept, per the owner. `cd`, `tatus` and `tatus --short` are still recommended for removal, pending approval.
+  - **Fresh-clone trial**, on a publish-equivalent copy (a literal clone of `4cfe0b2` lacks all Phase 9 files):
+    - offline `uv sync --frozen` (51 s, no download);
+    - read-only `seed_demo check` first;
+    - demo PDFs rebuilt byte-identical;
+    - Streamlit demo render OK;
+    - default suite **2,788 passed** in the new `.venv`.
+  - **Not run:** `docker compose up -d` from the copy (`name: medimind` would target the real container), seeding (forbidden; would also need a one-time RapidOCR model download), and the browser demo.
+  - **Links:** 208 local links checked, 0 broken.
+  - **Owner decision:** the video is deferred until later.
+  - **Position:** implementation complete; owner validation and publication remain.
+- **Owner browser walkthrough** (DEMO.md §4, Streamlit on 127.0.0.1:8501 in demo mode, `check` first):
+  - **4.1–4.4 verified by the owner:**
+    - overview, timeline and trends;
+    - facts with their source;
+    - review decisions: 1 correct and 2 verify on `A-LAB-2025` (confirmed in the database);
+    - the OCR scan;
+    - copilot answer, abstention and two refusals;
+    - allergy conflict, prescription comparison, duplicates and the identity mismatch.
+  - *Initially* 4.5–4.8 were recorded as not tested. The owner then continued:
+    - **4.5 and 4.6 passed**, reported by the owner after manual browser testing; Claude Code did not observe them.
+    - **4.7 verified:** prepare, approve, then **"Prepare a new export"**. The database showed 1 approved run, 1 `approve` decision and 1 export (`export-md-1`). The first "passed" report came before anything was saved; the steps were then completed. **Excluding an item was not tested** (0 exclusions recorded).
+    - **4.8 verified:** Streamlit and the PostgreSQL container were stopped and started again, and `check` passed. The owner confirmed the approved run, the approval and the export record were still listed, with the file "not available" by design.
+  - Server and database stopped afterwards.
+- **F3 stray files removed (owner-approved):** `cd`, `tatus` and `tatus --short` were checked once more (empty, captured Git warnings, and an old `.env.example` diff whose settings are already in the file; no secrets) and then deleted with `Remove-Item -LiteralPath`. Git shows three unstaged deletions; nothing staged. The three review artifacts and the ignored dump are untouched.
+
+### Decisions
+- **Owner:** completion over heavy orchestration, so A3 was run with plain commands. Wi-Fi stayed on (the optional disconnect step was not used); the evidence of no download is the offline settings plus unchanged cache sizes.
+- **Owner:** the test-only correction was approved. A3 is closed as complete, with the limitation below.
+- **Owner:** shortened Phase 9 route and batch execution. C2–C5, D1–D2 and E3–E6 are not planned. Batch 1 is A4, A5 and C1.
+- **Claude Code (within C1):** the wording and fallback labels use the copilot's existing note mechanism, so `copilot_views.py` is unchanged. A provider exception of any type falls back rather than failing the answer.
+- **Owner:** Batch 2 runs B1–B4 in sequence without approvals in between; the seeder must be safe to rerun.
+- **Claude Code (within Batch 2):**
+  - the seeder reuses existing demo patients instead of stopping (to follow "safe to rerun");
+  - it makes no review decisions, so the planned review states stay visible for the walkthrough;
+  - demo uploads are kept in `data/demo/app` via `MEDIMIND_DATA_DIR`.
+
+### Learned
+- A substring check for a number in logs can match timing values. Match numbers on their own boundaries.
+- Python's crash reporter can print a "fatal exception" on Windows even when a native library handles the exception and the process carries on. Check whether the test result and the process actually survived before calling it a crash.
+- A failure that depends on the clock may pass on any single rerun, so a passing rerun alone does not prove a fix. Explain why the original failed.
+- Masking protected items before an LLM sees the text both limits prompt injection and makes the output checkable: the model can only move words around the markers.
+- A loopback check is not enough on its own. Python's default URL opener follows redirects and environment proxies, so a "local" call could still leave the machine.
+- One of my own C1 tests failed because its prefix "The latest" added a listed direction word. The check was right and the test was wrong.
+- Conflicts between clinical records and duplicate groups are computed when read, not stored. A table count showed 0 conflicts; the service showed the allergy contradiction. Verify through the service the UI uses.
+- The clinical route answers "What allergies are recorded?" but refuses "What allergies do I have?" by design. The demo script must use the supported wording.
+- A default argument is bound when the function is defined, so a monkeypatched module function is not seen through it. Resolve the default at call time.
+
+- A literal `git clone` contains only committed work, so it cannot test uncommitted documentation. A copy of `git ls-files -co --exclude-standard` is the publish-equivalent check.
+- `name:` in `docker-compose.yml` makes the Compose project name independent of the folder, so `docker compose up -d` from a second checkout targets the same container.
+### Issues / blockers
+- **Unresolved observation:** one Windows "access violation" report during `test_real_documents_are_parsed_into_exact_page_rows[scanned]`. There was no process crash, and the test passed. Its cause is unknown.
+- The full A3 selection has not been rerun with the corrected test.
+- Migration 0006 is still not applied to `medimind`.
+- **C1 limits:**
+  - No real model has been installed or run; only fake providers and loopback test servers were used.
+  - The model check compares only the reported name. A real server's cloud-model route is unverified (C2 is not planned).
+  - Passing the term checks is not proof of unchanged meaning.
+- **A4:** two dependency advisories are accepted, not fixed.
+- ~~The A5 acceptances await the owner's confirmation.~~ Confirmed by the owner.
+- **Batch 2 limits:**
+  - none of the eight DEMO.md browser steps has an owner result yet;
+  - Visit preparation, export and restart were not checked;
+  - the PDFs were not checked visually.
+- **Batch 3 limits:**
+  - CI has never run on GitHub;
+  - actions are pinned by major tag, not SHA;
+  - no screenshots;
+  - the RapidOCR model licence and the Docker base layers are unreviewed;
+  - the stray files remain until the owner approves their removal.
+
+### Next
+Phase 9 is **implementation complete; owner validation and publication remain** (PHASE_9_PLAN §10a). Owner actions, in order:
+1. ~~Approve or reject removing `cd`, `tatus` and `tatus --short`~~ Done: removed with owner approval (unstaged deletions, included in the commit).
+2. ~~Finish docs/DEMO.md §4.5–4.8~~ Done: 4.1–4.8 verified. Optional: test excluding an item in Visit preparation.
+3. Commit all Phase 9 work; recompute `code_digest()` and compare with `a66c0f54…`.
+4. Push; record the first GitHub Actions run.
+5. Later (deferred by the owner): record the video from docs/RECORDING_SCRIPT.md and link it in README.
+6. Approve or reject the Phase 9 gate.
+
+No further development is authorized. C2–C5, D1–D2 and E3–E6 stay deferred; none of their results exists.
+
+---
+
+## 2026-12-16: Phase 8 closed with documented deferrals; Phase 9 planned; A1 and A2 run
+
+**Phase:** 8 (evaluation, security and reliability), **closed with documented deferrals**. The owner amended the original exit criteria, and Phase 8 is **not fully verified**. Later the same day: Phase 9 Task 9.0 (planning), then Tasks A1 and A2.
 
 ### Done
 - **Read-only investigation** of `agentic_workflows_v2` against the current code, then a read-only closure assessment.
@@ -37,29 +195,53 @@ Only work that actually happened and was verified is recorded.
   - This does not verify the whole UI or any workflow.
 - **Health check** (owner, `uv run python -m app health`): the database connection and read-only query succeeded. The schema is at revision 0005, while the latest is 0006. One schema warning; no failed checks.
 - **README corrected:** it said that no Phase 8 test had run, and that the integration tests were read-only. Some of them write to `medimind_test`, and one wipes it.
+- **Phase 8 committed** by the owner as `4cfe0b2`.
+- **Phase 9 Task 9.0 (planning):** [docs/PHASE_9_PLAN.md](docs/PHASE_9_PLAN.md) written and ADR-050 recorded; ROADMAP note added. Documentation only.
+- **Phase 9 Task A1 (prove the database targets):** execution completed; acceptance evidence incomplete. The integration target was `medimind_test` on `127.0.0.1:5432`, checked read-only immediately before the A2 run. **Evidence limit:** the written record does not establish every A1 acceptance criterion. The configured application database name, `medimind`'s host and a live-name match for `medimind` are not recorded (PHASE_9_PLAN §1).
+- **Phase 9 Task A2 (PostgreSQL integration suite, `-m "integration and not docling"`):** execution completed successfully; acceptance evidence incomplete.
+  - **First run** (Claude Code): 239 passed, 68 failed, 1 skipped. Three tests still expected 0005 to be the newest migration, and one of them left `medimind_test` at 0005, so 65 later tests failed.
+  - **Test-only fix:** `tests/integration/test_migrations_integration.py` and `test_clinical_integration.py` were corrected. The migration tests and the clinical downgrade test now restore the newest schema afterwards. No application code changed.
+  - **Final result: 307 passed, 0 failed, 1 skipped**, in two separate runs (Claude Code, 331.41 s; the owner, 314.79 s). The skipped test is T10-F, needed only if T10 fails; T10 passed.
+  - **Within Claude Code's run, at schema 0006:** SEC-F3 cross-patient isolation **12 of 12** (SEC-F3 closed); restart suite **12 of 12**; read-only health and statistics checks **4 of 4**; `medimind` unchanged (read-only snapshots before and after, revision 0005).
+  - Recorded in RELIABILITY.md (*PostgreSQL integration run*) and SECURITY.md.
+  - **Evidence limit:** the plan asks for a `--collect-only` list of test names to be kept before the run. No record shows that this was done, and no document lists the collected tests by name (PHASE_9_PLAN §1). The result counts are unaffected.
 
 ### Decisions (owner; ADR-049)
 - **L1:** deferred. **L3 and L5:** accepted risks. **L4:** current test kept, ADR-011 resolution deferred.
 - **`agentic_workflows_v2`:** superseded, never evaluated. **`agentic_workflows_v3` and the `system_v1` evaluation:** deferred.
-- **Also deferred:** PostgreSQL integration checks, performance profile, scorecard, `pip-audit`, and migration 0006 on `medimind`.
+- **Also deferred:** PostgreSQL integration checks, performance profile, scorecard, `pip-audit`, and migration 0006 on `medimind`. *Later the same day, the PostgreSQL integration checks were run as Phase 9 Task A2.*
 - **Code digest:** stays marked stale; not recomputed.
+
+### Decisions (owner; ADR-050, later the same day)
+- **Phase 9 scope:** local synthetic demo only; optional local LLM, wording only; external LLM providers unavailable; every deferred verification a separate, approved task; one task at a time.
+- **A1 and A2:** authorized and run; acceptance evidence incomplete for both. **A3 and every later task: not authorized.**
 
 ### Learned
 - A dataset should be frozen after known behaviour issues are fixed, not before.
 - Checking only the scenarios named after a change is not enough: a reused builder carried the same old expectation into a general scenario.
 - Deferring a check is an honest way to close a phase only if the documents say what can no longer be claimed.
+- A test that changes shared state, such as the schema version, must restore it whether it passes or fails. Otherwise a single stale test makes dozens of later tests fail, and the failure count misleads.
+- Pinning the expected newest migration in a test, rather than computing it, makes a new migration a deliberate test change instead of a silent pass.
 
 ### Issues / blockers
 - **No evaluation result** covers the current workflow code, and no end-to-end accuracy result exists.
-- **Not verified on PostgreSQL:** cross-patient isolation for the 12 SEC-F3 functions, recovery after a restart, and the read-only health and `stats` checks.
+- ~~**Not verified on PostgreSQL:** cross-patient isolation for the 12 SEC-F3 functions, recovery after a restart, and the read-only health and `stats` checks.~~ *Resolved later the same day by Task A2:* SEC-F3 12/12, restart 12/12, health and stats 4/4.
+- **Still not verified after A2:**
+  - the step that stops the run when the schema cannot be restored (only its normal path ran);
+  - the cause of the fictional patient left in `medimind_test` by the first run (the corrected run left none);
+  - a dedicated test that 0006 refuses to downgrade while workflow records exist (the tested refusal is 0005's, with clinical data);
+  - restarts of Streamlit, the PostgreSQL container or the computer;
+  - every `docling` and `models` test.
 - **On `medimind`:** Visit preparation and `python -m app stats` need the schema from migration 0006, which stays deferred.
 - **Visit preparation failure:** the missing 0006 tables are the likely cause. That is an inference from the source and the schema revision; the exact database exception was not captured.
 - **Walkthrough incomplete:** the remaining checklist actions, including the two-tab check, are not confirmed.
 - **The documentation checkpoint itself** ran no test, evaluation, Ruff command, migration, Git operation or database operation. The walkthrough and health check above were run separately by the owner.
 
 ### Next
-- Owner review, then the owner's Phase 8 commit.
-- Phase 9 is not authorized.
+- ~~Owner review, then the owner's Phase 8 commit.~~ Committed as `4cfe0b2`.
+- ~~Phase 9 is not authorized.~~ *Later the same day:* Task 9.0 completed; A1 and A2 authorized and run.
+- **Owner:** review and commit the Task 9.0, A1 and A2 changes: PHASE_9_PLAN, DECISIONS (ADR-050), ROADMAP, RELIABILITY, SECURITY, the two corrected test files, SUMMARY and PROGRESS.
+- **Next task in the plan: A3** (Docling and model tests, offline). **Not authorized**; it needs its own approval, a check that the RapidOCR and Hugging Face model files are complete, and a repeated A1 check.
 
 ---
 

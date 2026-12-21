@@ -11,6 +11,7 @@ separately, not asserted: only values the spike read correctly are required.
 import hashlib
 import json
 import logging
+import re
 import stat
 import unicodedata
 import uuid
@@ -234,8 +235,11 @@ def test_stored_original_is_unchanged_and_logs_hold_no_content(
     assert result.document.sha256 == before
     assert not stored.path.stat().st_mode & stat.S_IWRITE  # still read-only
     logged = "\n".join(record.getMessage() for record in caplog.records)
-    for secret in ("Test Person", "Haemoglobin", "13.5", "µIU/mL", str(stored.path)):
+    for secret in ("Test Person", "Haemoglobin", "µIU/mL", str(stored.path)):
         assert secret not in logged
+    # The lab value must match as a whole number: Docling's DEBUG profiling logs epoch
+    # timestamps such as "end=1797844413.507", which contain "13.5" as a substring.
+    assert not re.search(r"(?<![\d.])13\.50*(?!\d)", logged)
 
 
 def test_one_converter_serves_every_document(

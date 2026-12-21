@@ -56,7 +56,7 @@ def test_the_llm_adapter_refuses_external_endpoints_before_connecting(block_netw
     assert block_network.attempts == []
 
 
-@pytest.mark.parametrize("url", ["http://localhost:11434/v1", "http://127.0.0.1:8080/v1"])
+@pytest.mark.parametrize("url", ["http://127.0.0.1:11434/v1", "http://127.0.0.1:8080/v1"])
 def test_loopback_llm_endpoints_are_accepted_without_connecting(block_network, url) -> None:
     OpenAICompatibleProvider(base_url=url, model_name="local-model")  # no call is made
     assert block_network.attempts == []

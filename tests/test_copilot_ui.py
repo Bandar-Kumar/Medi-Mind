@@ -168,7 +168,7 @@ def test_errors_show_a_fixed_reason_not_the_message(ask) -> None:
 
     ask["fail"] = LlmError(SECRET, kind="external_not_allowed")
     at = _ask()
-    assert "External language-model endpoints are disabled" in _texts(at)
+    assert "External language-model endpoints are unavailable" in _texts(at)
     assert SECRET not in _texts(at)
 
 
@@ -206,8 +206,9 @@ def test_the_default_generator_is_extractive_and_the_mode_is_the_frozen_one() ->
     assert ui_runtime.copilot_mode(settings) == "lexical"
 
 
-def test_an_llm_needs_a_url_and_a_model_and_is_local_by_default() -> None:
-    from app.answering.generate import LlmGenerator
+def test_an_llm_needs_a_url_and_a_model_and_is_local_only() -> None:
+    # Phase 9 C1: the application builds the wording-only generator, never LlmGenerator.
+    from app.answering.reword import RewordingGenerator
     from app.llm.provider import LlmError
 
     with pytest.raises(LlmError) as missing:
@@ -229,7 +230,7 @@ def test_an_llm_needs_a_url_and_a_model_and_is_local_by_default() -> None:
             llm_model="m",
         )
     )
-    assert isinstance(local, LlmGenerator) and local.provider.is_local
+    assert isinstance(local, RewordingGenerator) and local.provider.is_local
 
 
 def test_a_mode_without_its_models_is_not_used() -> None:

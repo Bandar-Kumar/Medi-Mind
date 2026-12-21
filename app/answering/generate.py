@@ -3,7 +3,9 @@
 - ``ExtractiveGenerator``: the deterministic composer; no model (the default).
 - ``LlmGenerator``: any ``LlmProvider``; the reply must be a JSON object that validates as
   ``DraftAnswer`` (Pydantic, ``extra="forbid"``). Anything else is ``generation_failed``; the text
-  is never shown, repaired or logged.
+  is never shown, repaired or logged. **Not reachable from the application since Phase 9 C1**
+  (the model must not choose citations); kept for the frozen ``copilot_v0`` runner and its
+  tests. The application uses ``app.answering.reword.RewordingGenerator`` instead.
 
 Both return a ``Generation``; the citation validator then runs on either in exactly the same way.
 """
@@ -36,6 +38,12 @@ class Generation:
     input_tokens: int | None = None
     output_tokens: int | None = None
     latency_ms: int = 0
+    # Wording-only path (app.answering.reword): "" (no rewording attempted), "local_model" (the
+    # draft's claim texts were reworded) or "fallback" (the rewording was discarded). When the
+    # draft is reworded, ``fallback_draft`` is the extractive draft to use if validation fails.
+    wording: str = ""
+    fallback_reason: str | None = None  # fixed code, never model text
+    fallback_draft: DraftAnswer | None = None
 
 
 class AnswerGenerator(Protocol):

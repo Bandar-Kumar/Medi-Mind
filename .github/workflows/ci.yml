@@ -1,0 +1,58 @@
+# Continuous integration (Phase 9 Task F4): Ruff and the DEFAULT test suite on Windows.
+#
+# Unit level only. The default pytest selection (pyproject.toml addopts) excludes the opt-in
+# markers `integration` (PostgreSQL), `docling` (Docling models) and `models` (embedding and
+# reranker models), so this workflow needs no database, no Docker, no secrets and no model
+# download. The offline variables make any accidental download fail instead of reaching the network.
+# Linux is not used yet: its lockfile resolution pulls the CUDA builds of torch (PHASE_9_PLAN F4).
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Ruff and default tests (Windows, Python 3.12)
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      UV_PYTHON_DOWNLOADS: never # use the interpreter from setup-python
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.5" # the uv version that wrote uv.lock
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+
+      - name: Install locked dependencies
+        run: uv sync --frozen
+
+      - name: Ruff check
+        run: uv run --frozen ruff check .
+
+      - name: Ruff format check
+        run: uv run --frozen ruff format --check .
+
+      - name: Default test suite
+        run: uv run --frozen pytest

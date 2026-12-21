@@ -18,8 +18,8 @@ from app.core.errors import MediMindError
 class LlmError(MediMindError):
     """A provider call failed. ``kind`` is a stable code; the message never contains prompts.
 
-    Kinds: ``not_configured``, ``external_not_allowed``, ``not_synthetic``, ``unreachable``,
-    ``timeout``, ``http_error``, ``bad_response``, ``rate_limited``.
+    Kinds: ``not_configured``, ``external_not_allowed``, ``unreachable``, ``timeout``,
+    ``http_error``, ``redirect_refused``, ``bad_response``, ``model_mismatch``, ``rate_limited``.
     """
 
     def __init__(self, message: str, *, kind: str) -> None:

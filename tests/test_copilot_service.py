@@ -16,6 +16,7 @@ import pytest
 from app.answering.citations import CatalogFact, SourceCatalog
 from app.answering.generate import LlmGenerator
 from app.answering.model import CopilotStatus, Route
+from app.answering.reword import RewordingGenerator
 from app.llm.mock import ScriptedProvider
 from app.longitudinal.model import LongitudinalObservation
 from app.retrieval.evidence import (
@@ -68,7 +69,7 @@ CATALOG = SourceCatalog(
 
 @pytest.fixture
 def fakes(monkeypatch):
-    state = SimpleNamespace(tool_calls=[], result=tool_result(), catalog=CATALOG, synthetic=True)
+    state = SimpleNamespace(tool_calls=[], result=tool_result(), catalog=CATALOG)
 
     def run_tool(patient_id, name, arguments):
         state.tool_calls.append((patient_id, name, arguments))
@@ -76,9 +77,6 @@ def fakes(monkeypatch):
 
     monkeypatch.setattr(tools, "run_tool", run_tool)
     monkeypatch.setattr(copilot, "_catalog", lambda patient_id, items: state.catalog)
-    monkeypatch.setattr(
-        copilot, "get_patient", lambda pid: SimpleNamespace(is_synthetic=state.synthetic)
-    )
     return state
 
 
@@ -162,20 +160,15 @@ class ExternalProvider(ScriptedProvider):
         return False
 
 
-def test_an_external_provider_is_never_called_for_a_real_patient(fakes) -> None:
-    fakes.synthetic = False
+def test_an_external_provider_is_never_called_for_any_patient(fakes) -> None:
+    # Phase 9 C1 (PHASE_9_PLAN §5.3): the service refuses a non-local provider for every patient;
+    # the earlier synthetic-patient exception (ADR-005) no longer applies. There is no patient
+    # lookup at all, so the patient's synthetic flag cannot change the outcome.
     provider = ExternalProvider(lambda r: "{}")
     answer = ask("What was my latest HbA1c?", generator=LlmGenerator(provider))
     assert answer.status is CopilotStatus.GENERATION_FAILED
+    assert answer.claims == ()
     assert provider.calls == 0
-
-
-def test_an_external_provider_may_be_used_for_a_synthetic_patient(fakes) -> None:
-    reply = {"status": "insufficient_evidence", "claims": []}
-    provider = ExternalProvider(lambda r: json.dumps(reply))
-    answer = ask("What was my latest HbA1c?", generator=LlmGenerator(provider))
-    assert provider.calls == 1
-    assert answer.status is CopilotStatus.INSUFFICIENT_EVIDENCE
 
 
 def test_missing_information_makes_a_partial_answer(fakes) -> None:
@@ -381,3 +374,78 @@ def test_a_document_question_can_be_answered_by_its_date(fakes, monkeypatch) -> 
     answer = ask("Which laboratory issued my report dated 13/09/2022?", retrieval=retrieval)
     assert answer.status is CopilotStatus.ANSWERED, [i.code for i in answer.issues]
     assert answer.cited == ("D1",)
+
+
+# --- Phase 9 C1: wording-only rewording by a local model (PHASE_9_PLAN §5.4) --------------------
+
+REJECTED_WORDING = "ZZ-REJECTED-WORDING"
+
+
+def rewording(transform) -> RewordingGenerator:
+    def script(request):
+        statements = json.loads(request.user)["statements"]
+        return json.dumps({"claims": [transform(s) for s in statements]})
+
+    return RewordingGenerator(ScriptedProvider(script))
+
+
+def test_a_reworded_answer_keeps_the_extractive_citations_status_and_is_labelled(fakes) -> None:
+    plain = ask("What was my latest HbA1c?")
+    answer = ask(
+        "What was my latest HbA1c?", generator=rewording(lambda s: "From the records: " + s)
+    )
+    assert answer.status is plain.status is CopilotStatus.ANSWERED
+    assert answer.cited == plain.cited
+    assert [(c.citations, c.kind) for c in answer.claims] == [
+        (c.citations, c.kind) for c in plain.claims
+    ]
+    assert [c.text for c in answer.claims] == ["From the records: " + c.text for c in plain.claims]
+    assert "wording_local_model" in answer.notes
+    assert not {"wording_local_model", "wording_fallback"} & set(plain.notes)
+
+
+@pytest.mark.parametrize(
+    "transform",
+    [
+        lambda s: REJECTED_WORDING,  # markers dropped
+        lambda s: s + " " + REJECTED_WORDING + " not",  # a negation added
+        lambda s: (_ for _ in ()).throw(RuntimeError(REJECTED_WORDING)),  # provider error
+    ],
+)
+def test_a_rejected_rewording_shows_the_extractive_answer_with_a_label(
+    fakes, caplog, transform
+) -> None:
+    caplog.set_level(logging.DEBUG)
+    plain = ask("What was my latest HbA1c?")
+    answer = ask("What was my latest HbA1c?", generator=rewording(transform))
+    assert answer.status is plain.status
+    assert answer.claims == plain.claims and answer.cited == plain.cited
+    assert "wording_fallback" in answer.notes and answer.generator == "extractive"
+    assert REJECTED_WORDING not in caplog.text and REJECTED_WORDING not in repr(answer)
+
+
+def test_a_rewording_the_citation_validator_rejects_is_discarded(fakes, caplog) -> None:
+    # "indicates" is not in the rewording term lists, but the citation validator's prohibited-
+    # content rule catches it: the validator stays authoritative (§5.4 step 7).
+    caplog.set_level(logging.DEBUG)
+    plain = ask("What was my latest HbA1c?")
+    answer = ask(
+        "What was my latest HbA1c?", generator=rewording(lambda s: s + " This indicates a trend.")
+    )
+    assert answer.status is CopilotStatus.ANSWERED
+    assert answer.claims == plain.claims
+    assert "wording_fallback" in answer.notes and answer.generator == "extractive"
+    assert "reason=validation_failed" in caplog.text and "indicates" not in caplog.text
+
+
+def test_refused_unsupported_and_abstained_questions_never_reach_the_model(fakes) -> None:
+    provider = ScriptedProvider(lambda r: "{}")
+    generator = RewordingGenerator(provider)
+    refused = ask("Which medication should I take for my HbA1c?", generator=generator)
+    unsupported = ask("What is HbA1c?", generator=generator)
+    fakes.result = tool_result(facts=(), missing=("No usable HbA1c result with a date.",))
+    abstained = ask("What was my latest HbA1c?", generator=generator)
+    assert refused.status is CopilotStatus.REFUSED
+    assert unsupported.status is CopilotStatus.UNSUPPORTED
+    assert abstained.status is CopilotStatus.INSUFFICIENT_EVIDENCE
+    assert provider.calls == 0

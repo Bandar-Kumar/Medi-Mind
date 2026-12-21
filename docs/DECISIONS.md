@@ -62,6 +62,7 @@ A Proposed or Deferred ADR is not a final decision.
 | 047 | Phase 8 evaluation policy: new versions, held-out guard, independence and review lock | **Accepted**, implemented 2026-12-10; evaluations **deferred** (ADR-049) | Owner-approved Phase 8 Revision 2 plan |
 | 048 | Logging and observability policy, including the operational-statistics exception | **Accepted**, implemented 2026-12-10; integration checks **deferred** (ADR-049) | Owner-approved Phase 8 Revision 2 plan |
 | 049 | Phase 8 closed with documented deferrals; exit criteria amended | **Accepted** | Owner, 2026-12-16 |
+| 050 | Phase 9 scope: local demo, optional local LLM wording, approval-gated verification | **Accepted** as the planning baseline; not implemented. For Phase 9, supersedes ADR-014's public demo and amends ADR-040's failure display | Owner, 2026-12-16 ([PHASE_9_PLAN.md](PHASE_9_PLAN.md)) |
 
 ---
 
@@ -1176,6 +1177,47 @@ A Proposed or Deferred ADR is not a final decision.
 - **Consequences:**
   - A later run of any deferred check is recorded with its own date. It does not change this record.
   - Phase 9 is **not authorized** by this decision.
+
+## ADR-050: Phase 9 scope: local demo, optional local LLM wording, approval-gated verification
+- **Status:** **Accepted** (owner, 2026-12-16) as the planning baseline for Phase 9. **Nothing is implemented. On 2026-12-16, Task 9.0 (documentation) was authorized and completed, then verification Tasks A1 and A2 were authorized and run; acceptance evidence incomplete for both (results and limits in [PHASE_9_PLAN.md](PHASE_9_PLAN.md) §1). A3 and every later task are not authorized.** *(When first recorded, only Task 9.0 was authorized.)*
+- **Context:**
+  - MediMind has no demo data to open, and no LLM has ever produced an answer in it.
+  - Phase 8 closed with several checks deferred (ADR-049).
+  - Earlier decisions expected a public demo (ADR-014) and allowed hosted LLM candidates (ADR-024).
+- **Decision:**
+  1. **Demo:** a local demo on synthetic data and a recorded walkthrough. Public hosting is out of scope for Phase 9. **For Phase 9, this supersedes ADR-014's public demo.** It also replaces ADR-014's plan to seed from `data/synthetic/` with precomputed facts. ADR-014's text and status are kept unchanged as history. Its rules on synthetic data and disabled uploads still apply.
+  2. **Deferred verification:** PostgreSQL integration, Docling and model tests, `pip-audit` and the other deferred checks are separate tasks. Each needs its own approval. ADR-049 is unchanged.
+  3. **Demo database:** demo data lives only in `medimind_demo`. It is created through the real upload and processing pipeline, by a command that refuses any other database and never resets or deletes data. `medimind` is not modified without explicit approval.
+  4. **Local LLM:** optional and off by default. The exact model, quantization, size, licence and resource needs are approved before anything is installed.
+  5. **No external providers:** they are **unavailable** in Phase 9, not merely disabled by default. The application must enforce this at runtime: in the settings, in the provider and in the copilot service. An evaluation runner's own check is not enough. External support would need a new decision and explicit approval. This narrows ADR-024's candidates and ADR-005's allowance for synthetic data.
+  6. **Wording only:** the LLM may only reword an answer that the deterministic composer has already built. It must not create, modify, remove or invent citations, evidence references, clinical facts, numbers or dates. Safety gates, routing, retrieval, evidence selection, refusals and citation validation stay deterministic and authoritative. Refused questions never reach the model.
+  7. **Fallback:** if the LLM is unavailable or its text is rejected, the extractive answer is shown with a clear label. Rejected text is never shown. This amends ADR-040, where such a failure shows only a message.
+  8. **Evaluation:** `system_v1`, the performance profile, the scorecard and the reproducibility manifest reopen only after a code freeze and explicit approval. Each held-out run is approved individually, runs once and is never used for tuning. Frozen datasets and reports stay unchanged.
+  9. **Licence:** MIT may be considered after reviewing dependency, dataset and model licences.
+  10. **Root files:** unexplained files are inspected and reported before any removal is proposed.
+  11. **Sequencing:** one task at a time. Each is reviewed and closed before the next starts.
+- **Not decided here:** ADRs 007, 008, 011, 017, 021 and 027 stay **Proposed**. [PHASE_9_PLAN.md](PHASE_9_PLAN.md) §12 holds recommendations only. ADR-024 stays Deferred until there is a measured result.
+- **Why the LLM is limited to wording:** the existing `LlmGenerator` lets the model write claims and choose citations. The validator checks numbers, dates and references, but not meaning, so it cannot fully protect generated facts. Building the answer first and locking its facts removes that dependence.
+- **Trade-offs:**
+  - Visitors cannot try the project online. In return, no unauthenticated application is exposed.
+  - A wording-only LLM has limited benefit and shows less generative capability. In return, facts and citations never come from a model.
+  - Separate approvals make the phase slower, but every destructive or one-time run is deliberate.
+- **Consequences:**
+  - A no-go result for the LLM is acceptable. The extractive copilot must always work without one.
+  - The external-provider setting, the provider adapter and their tests must change (PHASE_9_PLAN §5.3, Task C1).
+  - Until `system_v1` is run, MediMind has no end-to-end accuracy result.
+  - Tasks, safeguards and the database command register are in [PHASE_9_PLAN.md](PHASE_9_PLAN.md).
+
+## ADR-051: MIT licence for MediMind's own code
+- **Status:** **Accepted** (owner, 2026-12-21). Implemented: `LICENSE` at the repository root, "Copyright (c) 2026 Gourav". The holder name was confirmed by the owner.
+- **Context:** the Phase 9 F2 licence review ([PHASE_9_PLAN.md](PHASE_9_PLAN.md) §7 F2) found MIT compatible with the project's dependencies. Before this decision there was no licence file, so the code was all rights reserved by default. ADR-050 item 9 allowed MIT after that review.
+- **Decision:** MediMind's own source code and documentation are licensed under the MIT licence.
+- **Scope, what MIT does not cover:**
+  - **Third-party dependencies** keep their own licences: for example `psycopg` (LGPL-3.0-only), and `certifi`, `orjson` and `tqdm` (partly MPL-2.0). They are installed by uv, not distributed with MediMind.
+  - **Models** keep their own licences: the Docling layout model (Apache-2.0), the Docling table models (CDLA-Permissive-2.0), BGE-small (MIT, per ADR-002), the MiniLM reranker (Apache-2.0, per ADR-002) and the RapidOCR model files (licence not confirmed). They are downloaded into local caches, not distributed with MediMind.
+  - **The PostgreSQL and pgvector Docker image** keeps its own licences.
+- **Not a legal opinion:** an engineering review only.
+- **Still open:** confirming the RapidOCR model-file licence and the two model cards at source, and the Docker image's base layers (F2).
 
 ## Open questions linked to ADRs
 - **Q12** (from ADR-025): Should an ambiguous date be auto-accepted when the *same document* contains an unambiguous date confirming DD/MM order (for example `25/03/2024`)? This would reduce review work, but adds an inference rule. **Default: no. Always flag.** *Data (2026-11-17, `extract_v0` dev, lab-rules-2):* 129 of 394 extracted facts (0.33) carry `ambiguous_date`.

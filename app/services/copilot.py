@@ -29,7 +29,8 @@ from app.answering.citations import (
     validate_answer,
     validate_sources,
 )
-from app.answering.generate import AnswerGenerator, ExtractiveGenerator, LlmGenerator
+from app.answering.compose import COMPOSER_VERSION
+from app.answering.generate import AnswerGenerator, ExtractiveGenerator
 from app.answering.guardrails import REFUSAL_MESSAGES
 from app.answering.model import (
     CitationIssue,
@@ -49,7 +50,7 @@ from app.core.logging import operation
 from app.extraction.reference import load_reference
 from app.records.chunks import stored_chunks
 from app.records.longitudinal import list_facts_by_ids
-from app.records.repositories import get_patient, list_document_pages
+from app.records.repositories import list_document_pages
 from app.retrieval.evidence import AnswerStatus, RetrievalConfig
 from app.retrieval.models import Embedder, Reranker
 from app.retrieval.query import query_terms
@@ -91,6 +92,15 @@ NOTES = {
         "That name can mean more than one test; each result is shown under its own test name."
     ),
     "passages_filtered": "Document pages that do not mention what was asked are not shown.",
+    "wording_local_model": (
+        "The sentences were reworded by the local language model. Values, dates, names, labels "
+        "and citations were put back from the records and checked, but the reworded wording "
+        "itself is not verified. The exact source text is below."
+    ),
+    "wording_fallback": (
+        "The local language model's wording was not used, so this is MediMind's standard "
+        "extractive answer."
+    ),
 }
 UNRECOGNISED_MESSAGE = (
     "MediMind did not recognise the test name in this question, so it looked nothing up and "
@@ -283,11 +293,11 @@ def _quote_terms(question: str, plan: RoutePlan) -> tuple[str, ...]:
     return (*_test_names(plan), *dates)
 
 
-def _external_allowed(patient_id: uuid.UUID, generator: AnswerGenerator) -> bool:
-    """ADR-005 / ARCHITECTURE §12: an external provider is used only for synthetic patients."""
-    if not isinstance(generator, LlmGenerator) or generator.provider.is_local:
-        return True
-    return get_patient(patient_id).is_synthetic is True
+def _provider_is_local(generator: AnswerGenerator) -> bool:
+    """PHASE_9_PLAN §5.3: a generator backed by a non-local provider is refused for every patient,
+    synthetic or not. Generators without a provider (the extractive composer) are local."""
+    provider = getattr(generator, "provider", None)
+    return provider is None or provider.is_local is True
 
 
 @operation("copilot.ask")
@@ -443,7 +453,10 @@ def ask_copilot(
             issues=rejected,
             activity=common["activity"],
         )
-    if not _external_allowed(patient_id, generator):
+    if not _provider_is_local(generator):
+        logger.warning(
+            "Copilot generator refused: patient_id=%s kind=external_not_allowed", patient_id
+        )
         return finish(
             CopilotStatus.GENERATION_FAILED,
             GENERATION_FAILED_MESSAGE,
@@ -471,7 +484,21 @@ def ask_copilot(
 
     step = time.perf_counter()
     result = validate_answer(draft, items, catalog, aliases=reference.aliases)
+    wording, wording_reason = generation.wording, generation.fallback_reason
+    if not result.valid and generation.fallback_draft is not None:
+        # A reworded answer that fails the citation validator is discarded as a whole; the
+        # extractive draft it was built from is validated and used instead (§5.4 step 8).
+        draft, wording, wording_reason = generation.fallback_draft, "fallback", "validation_failed"
+        meta.update(generator=ExtractiveGenerator.label, generator_version=COMPOSER_VERSION)
+        result = validate_answer(draft, items, catalog, aliases=reference.aliases)
     timings["validate"] = round((time.perf_counter() - step) * 1000)
+    if wording == "local_model":
+        notes.append("wording_local_model")
+    elif wording == "fallback":
+        notes.append("wording_fallback")
+        logger.info(
+            "Copilot wording discarded: patient_id=%s reason=%s", patient_id, wording_reason
+        )
     if not result.valid:
         return finish(
             CopilotStatus.VALIDATION_FAILED,

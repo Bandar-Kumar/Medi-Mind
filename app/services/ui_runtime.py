@@ -157,15 +157,17 @@ def search(
 
 
 def make_generator(settings: Settings) -> object:
-    """The configured answer generator: extractive (default) or an LLM adapter (lazy import).
+    """The configured answer generator: extractive (default), or the extractive answer reworded
+    by a local model (wording only, Phase 9 C1). Imports are lazy.
 
     Raises:
         LlmError: ``not_configured`` or ``external_not_allowed`` for an invalid LLM setup.
     """
-    from app.answering.generate import ExtractiveGenerator, LlmGenerator
+    from app.answering.generate import ExtractiveGenerator
 
     if settings.llm_provider == "none":
         return ExtractiveGenerator()
+    from app.answering.reword import RewordingGenerator
     from app.llm.openai_compatible import OpenAICompatibleProvider
     from app.llm.provider import LlmError
 
@@ -173,12 +175,11 @@ def make_generator(settings: Settings) -> object:
         raise LlmError(
             "MEDIMIND_LLM_BASE_URL and MEDIMIND_LLM_MODEL are required", kind="not_configured"
         )
-    return LlmGenerator(
+    return RewordingGenerator(
         OpenAICompatibleProvider(
             base_url=settings.llm_base_url,
             model_name=settings.llm_model,
             api_key=settings.llm_api_key,
-            allow_external=settings.llm_allow_external,
             timeout_seconds=float(settings.llm_timeout_seconds),
         )
     )

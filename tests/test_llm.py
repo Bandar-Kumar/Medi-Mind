@@ -157,19 +157,21 @@ def test_the_adapter_posts_chat_completions_and_reports_usage() -> None:
     assert API_KEY not in repr(adapter)
 
 
-def test_external_endpoints_are_refused_by_default() -> None:
+def test_external_endpoints_are_always_refused() -> None:
+    # Changed on purpose in Phase 9 C1 (PHASE_9_PLAN §5.3): there is no longer any way to allow
+    # an external endpoint; this test used to assert that allow_external=True permitted one.
     with pytest.raises(LlmError) as raised:
         provider(FakeTransport(), base_url="https://api.example.com/v1")
     assert raised.value.kind == "external_not_allowed"
-    allowed = provider(FakeTransport(), base_url="https://api.example.com/v1", allow_external=True)
-    assert not allowed.is_local
+    with pytest.raises(TypeError):
+        provider(FakeTransport(), base_url="https://api.example.com/v1", allow_external=True)
 
 
 @pytest.mark.parametrize(
     ("url", "local"),
     [
         ("http://127.0.0.1:11434/v1", True),
-        ("http://localhost:8080", True),
+        ("http://localhost:8080", False),  # Phase 9 C1: names are refused, literal IPs only
         ("http://[::1]:8080", True),
         ("http://10.0.0.5:8080", False),
         ("https://api.example.com", False),

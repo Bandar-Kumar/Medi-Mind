@@ -405,7 +405,8 @@ REASONS.update(
     {
         "not_configured": "The language model is not configured (see MEDIMIND_LLM_* settings).",
         "external_not_allowed": (
-            "External language-model endpoints are disabled (MEDIMIND_LLM_ALLOW_EXTERNAL)."
+            "External language-model endpoints are unavailable. MEDIMIND_LLM_BASE_URL must be a "
+            "loopback IP address, such as http://127.0.0.1:11434/v1."
         ),
     }
 )
