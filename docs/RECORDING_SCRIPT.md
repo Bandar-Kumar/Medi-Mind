@@ -49,5 +49,5 @@ application database.
 ## Not in this script
 
 Visit preparation, export and restart. *Update (2026-12-21):* DEMO.md steps 4.7–4.8 now pass on
-the demo (excluding an item not tested), so the owner can add an approve-and-export segment here
+the demo, so the owner can add an approve-and-export segment here
 before recording. The export button is **"Prepare a new export"**.

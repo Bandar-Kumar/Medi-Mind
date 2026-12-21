@@ -70,6 +70,7 @@ These estimates will be revised with actual progress after Phase 1.
 > **Phase 9 planning (2026-12-16):** the plan is [PHASE_9_PLAN.md](PHASE_9_PLAN.md), with decisions in ADR-050.
 > - **Authorized and run (2026-12-16):** Task 9.0 (planning documentation, completed), then Tasks A1 (database target check) and A2 (PostgreSQL integration suite: 307 passed, 0 failed, 1 skipped). The acceptance evidence for A1 and A2 is incomplete; see [PHASE_9_PLAN.md](PHASE_9_PLAN.md) §1. *When this note was first written, only Task 9.0 was authorized.*
 > - **Not authorized:** A3 and every later task. Each needs its own approval.
+> - *Update (2026-12-21):* the later Phase 9 tasks were authorized in owner-approved batches and run. **The owner approved the Phase 9 gate on 2026-12-21; Phase 9 is closed with documented deferrals** ([PHASE_9_PLAN.md](PHASE_9_PLAN.md) §10a).
 > - **Milestone change:** for Phase 9, ADR-050 replaces the "Public synthetic-only demo" in the table above with a local synthetic demo and a recorded walkthrough. The table is kept as originally written.
 
 ## Phase gates

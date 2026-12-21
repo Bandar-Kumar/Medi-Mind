@@ -29,6 +29,7 @@
 - **Batch 4 (2026-12-21): E1, E2, F5 and F6 done, with limits.** E1 froze an uncommitted working tree. F5's clean-clone trial and F6's video are owner actions. Details: §7 E1, E2, F5, F6, and the closure position in §10.
 - **Final completion pass (2026-12-21):** F3 finished (the three review artifacts are kept, per the owner), and the fresh-clone trial was run (§7 F5): setup and read-only demo steps verified, seeding and the browser demo not run. The owner deferred the video.
 - **Position: implementation complete; owner validation and publication remain.** Phase 9 is **not closed** (§10a).
+- *Update (2026-12-21):* **Phase 9 gate approved by the owner (2026-12-21). Phase 9 is closed with documented deferrals.** Deferrals: C2–C5, D1–D2 and E3–E6 not planned (no results exist); SEC-F1 not checked on a real Docling run; migration 0006 not applied to `medimind`; fresh-clone seeding and computer restart not demonstrated; the video is optional and deferred. Not production-ready; not clinically validated (§10a).
 - **Not authorized:** any further development.
 - **One task at a time.** Each task is reviewed and closed by the owner before the next one starts. Workstreams never run concurrently. *Changed 2026-12-21 by the owner: tasks now run in approved batches, each reviewed before the next.*
 - Approving a task does not approve the next one, or a repeat of the same one.
@@ -774,7 +775,7 @@ After each task, the documents it affects are updated. Changes to `SUMMARY.md` a
 - **Authorization:** the owner records and publishes it.
 - **Outcome (2026-12-21, Batch 4): script ready; no video recorded.**
   - [RECORDING_SCRIPT.md](RECORDING_SCRIPT.md) is a timed, 5-minute script with exact browser actions and narration. It covers: overview, trends, a review decision, the scan, the identity mismatch, the prescription comparison, the allergy conflict, a cited answer, an abstention, a refusal, and isolation across both patients.
-  - **Gap against acceptance:** the approved export is not in the script yet. *Update (2026-12-21):* DEMO.md 4.7–4.8 now pass (exclusion not tested), so the owner can add the export step before recording.
+  - **Gap against acceptance:** the approved export is not in the script yet. *Update (2026-12-21):* DEMO.md 4.7–4.8 now pass, so the owner can add the export step before recording.
   - The video link in README is pending.
   - **Owner decision (2026-12-21): recording the video is deferred until later.**
 
@@ -826,6 +827,14 @@ If the owner declines an evaluation task, the phase can still close. The documen
 
 **Phase 9: implementation complete; owner validation and publication remain. Not closed.**
 
+*Update (2026-12-21, gate):* **Phase 9 gate approved by the owner (2026-12-21). Phase 9 is closed with documented deferrals.** Criterion 7 is met. The deferrals listed below stay deferred.
+
+*Update (2026-12-21, final closure update):* **implementation complete, owner walkthrough fully passed, committed and pushed, first CI run passed. Only the owner's phase-gate decision remains; the video is deferred.** Not production-ready and not clinically validated. The details are below; the original position above is kept for the record.
+- **Commit:** `0647206` "Complete Phase 9 portfolio readiness", pushed to `origin/main` (local `main` in sync with `origin/main`; working tree clean). It includes the three F3 deletions.
+- **Digest after commit:** `code_digest()` recomputed on this machine with `llm_provider` = `none`: `a66c0f542837372a1fe956f8d6f93885b0cdd4c420ced23c2e5dae65bebb3091`, **identical** to E1. The E1 limitation "no commit identifies the freeze" is resolved: `0647206` does.
+- **First GitHub Actions run:** **passed**, as **reported by the owner**, who checked it on GitHub. Claude Code could not inspect the run (the `gh` CLI is not installed here), so its test counts, duration and run ID are **not recorded**.
+- **Owner walkthrough:** all eight steps passed (see criterion 2).
+
 Verified facts:
 - E1 combined digest `a66c0f542837372a1fe956f8d6f93885b0cdd4c420ced23c2e5dae65bebb3091`.
 - E2: 307 passed, 0 failed, 1 expected skip.
@@ -835,21 +844,21 @@ Verified facts:
 | Criterion | Position |
 |---|---|
 | 1. Integration result on the frozen code | **Met:** E2, 307 passed, 0 failed, 1 skipped |
-| 2. Demo reproducible; owner walkthrough | **Partly met.** Seeded and checked at service level (B3). Fresh-clone trial: setup and read-only steps verified; seeding (needs a one-time OCR model download) and the browser demo not demonstrated. Owner walkthrough: **4.1–4.8 verified** (4.5 and 4.6 reported by the owner from manual testing; the exclusion in 4.7 not tested) |
+| 2. Demo reproducible; owner walkthrough | **Partly met.** Seeded and checked at service level (B3). Fresh-clone trial: setup and read-only steps verified; seeding (needs a one-time OCR model download) and the browser demo not demonstrated. Owner walkthrough: **all eight steps (4.1–4.8) passed** (4.5, 4.6 and the exclusion in 4.7 on the owner's report; the rest observed and confirmed in the database). *Update:* the walkthrough is met; seeding from a fresh clone is still not demonstrated |
 | 3. LLM question answered | **Not answered by measurement.** C2–C5 were not planned (owner decision, shortened route). No local model was installed or evaluated. This is a deferral, not a measured no-go |
 | 4. External LLM calls impossible, with tests per layer | **Met:** C1 (S17), tests per layer |
 | 5. Numbers link to reports; missed and deferred items stated | **Met** in the README and CASE_STUDY (`copilot_v0` miss stated; no end-to-end result) |
-| 6. README, case study and video published; CI recorded | **Partly met.** README and case study are written. **Video deferred by the owner**, to be recorded later. Publication and the **first GitHub Actions run are pending** until the owner pushes |
-| 7. Owner approves the phase gate | **Pending** |
+| 6. README, case study and video published; CI recorded | **Partly met.** README and case study are written. **Video deferred by the owner**, to be recorded later. Publication and the **first GitHub Actions run are pending** until the owner pushes. *Update (2026-12-21):* pushed as `0647206`; first CI run **passed** (owner-reported; counts not recorded). Only the video remains, deferred |
+| 7. Owner approves the phase gate | ~~Pending~~ **Met: approved by the owner on 2026-12-21** |
 
 **Completed:** 9.0, A3, A4, A5, C1, B1–B3, F2 (MIT adopted, ADR-051), E2.
 
 **Accepted with limitations:**
 - A1 and A2: evidence gaps; E2 later kept the collected list.
-- B4: walkthrough verified (4.1–4.8); excluding an item in Visit preparation not tested.
+- B4: walkthrough passed (4.1–4.8). 4.5, 4.6 and the exclusion rest on the owner's report; computer restart not tested.
 - F1: no screenshots.
 - F3: `cd`, `tatus` and `tatus --short` removed with the owner's approval (2026-12-21); the three review artifacts kept; the ignored dump not moved.
-- F4: no GitHub run yet.
+- F4: first GitHub run passed (owner-reported, 2026-12-21); its counts are not recorded.
 - E1: the freeze is of an uncommitted working tree.
 - F5: trial stopped before seeding and the browser demo.
 - F6: script only; video deferred by the owner.
@@ -865,20 +874,20 @@ None of these results exists.
 
 **Owner actions to close Phase 9, in order:**
 1. ~~Approve or reject removing `cd`, `tatus` and `tatus --short`.~~ **Done (2026-12-21):** approved and deleted; the deletions are unstaged and go into the commit. The review artifacts are kept.
-2. ~~Complete DEMO.md §4.5–4.8 in a browser~~ **Done (2026-12-21):** 4.1–4.8 verified. Optionally, test excluding an item in Visit preparation, or accept it as untested.
-3. Commit all Phase 9 work, then recompute `code_digest()` on this machine and compare with `a66c0f54…`.
-4. Push, then record the first GitHub Actions run's counts in PROGRESS.
-5. Later, as the owner deferred: record the video from RECORDING_SCRIPT.md (adding the export step if 4.7 passed) and link it in README.
-6. Approve or reject the Phase 9 gate.
+2. ~~Complete DEMO.md §4.5–4.8 in a browser~~ **Done (2026-12-21):** all eight steps passed, including the exclusion (owner's report).
+3. ~~Commit all Phase 9 work, then recompute `code_digest()` and compare with `a66c0f54…`~~ **Done:** `0647206`; digest identical.
+4. ~~Push, then record the first GitHub Actions run~~ **Done:** pushed; first run passed (owner-reported; counts not recorded).
+5. **Optional, deferred by the owner:** record the video from RECORDING_SCRIPT.md (adding the approve-and-export step) and link it in README.
+6. ~~Approve or reject the Phase 9 gate.~~ **Done: approved by the owner (2026-12-21).**
 
 **Publication and resume checklist:**
-- [ ] `git status` reviewed; no `.env`, dumps, `data/demo/` or evidence folders staged (all are ignored or outside the repository).
+- [x] `git status` reviewed; no `.env`, dumps, `data/demo/` or evidence folders staged (pre-commit review, 2026-12-21).
 - [x] `cd`, `tatus` and `tatus --short` decided (F3): removed with the owner's approval on 2026-12-21. Review artifacts kept.
-- [ ] Commit; recompute and compare the code digest.
-- [ ] Push to GitHub; first CI run green, with counts recorded in PROGRESS.
+- [x] Commit (`0647206`); code digest recomputed and identical (`a66c0f54…`).
+- [x] Push to GitHub; first CI run green (owner-reported). Counts not recorded: the run could not be inspected from here.
 - [x] Browser walkthrough 4.1–4.4 recorded in DEMO.md (2026-12-21).
-- [x] Browser walkthrough 4.5–4.8 (2026-12-21): 4.5 and 4.6 owner-reported; 4.7 and 4.8 confirmed in the database. Excluding an item not tested.
-- [ ] Video recorded and linked in README (deferred by the owner); it shows only `medimind_demo`.
+- [x] Browser walkthrough 4.5–4.8 (2026-12-21): passed. 4.5, 4.6 and the exclusion owner-reported; 4.7 prepare, approve and export and 4.8 confirmed in the database.
+- [ ] *(Optional, deferred by the owner)* Video recorded and linked in README; it shows only `medimind_demo`.
 - [ ] Repository description and topics set on GitHub; README and CASE_STUDY read once more.
 - [ ] Resume line points to the case study; claims stay within its measured results (synthetic data, no end-to-end accuracy number).
 

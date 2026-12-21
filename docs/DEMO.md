@@ -5,11 +5,17 @@ no model server, no external API, no real patient data. Each page states that it
 test document.
 
 **Status:** the setup and seeding were run and checked on 2026-12-21 (Phase 9 B3; results below).
-**Owner browser walkthrough (2026-12-21):** steps 4.1–4.8 **verified**, with one gap. 4.1–4.4
-were checked step by step. 4.5 and 4.6 were tested manually by the owner, who reported them as
-passed. 4.7 and 4.8 were checked step by step, and each result was confirmed in the database.
-**Gap:** excluding an item in Visit preparation (part of 4.7) was **not tested**, because the
-approved run has 0 exclusions.
+**Owner browser walkthrough (2026-12-21): all eight steps (4.1–4.8) passed.** This is owner
+manual verification in a browser on fictional data. It is not an automated test, and not clinical
+validation. The evidence for each step is one of three kinds:
+- **Observed step by step and confirmed in the database:** 4.1–4.4; 4.7 prepare, approve and export;
+  4.8 restart of Streamlit and the PostgreSQL container.
+- **Owner's report only:** 4.5 isolation, 4.6 two tabs, and the exclusion in 4.7. The database
+  holds no saved exclusion, because the owner tested it outside this session.
+- **Automated tests, separate from the walkthrough:** isolation at service level (B3, §5) and on
+  PostgreSQL (E2, SEC-F3 12 of 12); restart recovery (E2, restart suite 12 of 12).
+
+Not tested: restarting the computer.
 
 ---
 
@@ -184,10 +190,11 @@ Owner result (2026-12-21): **passed**, as reported by the owner after testing it
 ### 4.7 Visit preparation
 On the **Visit preparation** page for patient A: prepare, exclude one item, approve, then export.
 
-Owner result (2026-12-21): **verified, except the exclusion.**
+Owner result (2026-12-21): **passed.**
 - **Prepare and approve: verified.** The owner prepared and approved a summary. A read-only query of `medimind_demo` showed 1 run with status `approved` and 1 `approve` decision (round 0).
 - **Export: verified.** The export button is **"Prepare a new export"**, under the approved run. After the owner clicked it, the database showed 1 export (`export-md-1`). The owner did not separately report on the content of the downloaded Markdown file.
-- **Exclude one item: not tested.** The approval records 0 exclusions. To exclude an item, choose it in **"Items to exclude"** and click **Apply exclusions** before approving.
+- **Exclude one item: passed, by the owner's report.** Excluding an item was **reported as passed by the owner**, who tested it outside this session. `medimind_demo` holds no saved exclusion (read-only check, 2026-12-21: 1 run, its approval with 0 exclusions), so this part rests on the owner's report alone. (Earlier the same day it was recorded as not tested.) To exclude an item, choose it in **"Items to exclude"** and click **Apply exclusions** before approving.
+- **Markdown export:** a second export was made later; the database now shows 2 exports for the run.
 - **Notes:**
   - The owner first reported this step as passed, but nothing had been saved yet. The steps were then completed and checked as above.
   - The log has one warning, `workflow.refused … error_code=run_active`. It came from a second **Prepare** click while a run was already open, and is expected.

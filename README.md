@@ -127,19 +127,20 @@ remediation in ADR-041.
 ## Status and known limitations
 
 Phases 0–8 are implemented; Phase 8 closed with documented deferrals. **Phase 9 (local demo and
-portfolio): implementation complete; owner validation and publication remain** ([docs/PHASE_9_PLAN.md](docs/PHASE_9_PLAN.md),
+portfolio): closed with documented deferrals (owner gate approval, 2026-12-21)** ([docs/PHASE_9_PLAN.md](docs/PHASE_9_PLAN.md),
 [docs/PROGRESS.md](docs/PROGRESS.md)).
 
 - **Verified:** the default suite (2,788 passed, 2026-12-21, also from a fresh copy), the PostgreSQL integration suite
   on the frozen code (307 passed, 0 failed, 1 skipped, 2026-12-21), the Docling and model tests (64 passed, 1 test
   false positive since fixed, 2026-12-21) and a seeded demo database (13 of 13 documents in their
   planned state).
-- **Owner browser walkthrough (2026-12-21):** steps 4.1–4.8 verified: trends, review, cited
+- **Owner browser walkthrough (2026-12-21):** all eight steps passed: trends, review, cited
   copilot answers, abstention, refusals, conflict, comparison, duplicates, mismatch, isolation
-  and two tabs (owner-reported), Visit preparation approval and export, and persistence across a
-  restart of Streamlit and the database container.
-- **Not yet verified:** excluding an item in Visit preparation, the CI workflow on GitHub (not
-  yet pushed), and restarting the computer. Fresh-clone trial: setup and read-only
+  and two tabs (owner-reported), Visit preparation with exclusion (owner-reported), approval and
+  export, and persistence across a restart of Streamlit and the database container. This is
+  manual owner verification on fictional data, not clinical validation.
+- **CI:** the first GitHub Actions run passed (owner-reported, 2026-12-21).
+- **Not yet verified:** restarting the computer. Fresh-clone trial: setup and read-only
   demo steps verified; seeding and the browser demo not run from it.
 - **Deferred by the owner:** the walkthrough video (script ready:
   [docs/RECORDING_SCRIPT.md](docs/RECORDING_SCRIPT.md)).

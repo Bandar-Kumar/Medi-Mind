@@ -318,7 +318,7 @@ Tasks 2.1–2.5 cover the outline's "Docling spike", "upload validation", "stora
 - **Status (2026-12-16): closed with documented deferrals** ([ADR-049](DECISIONS.md)). The owner amended the original exit criteria (PHASE_8_PLAN §17a), and Phase 8 is **not fully verified**.
   - **Run:** the default suite on 2026-12-14 (2,681 passed, 0 failed, 373 deselected).
   - **Deferred:** PostgreSQL integration checks, Docling and model tests, `system_v1` evaluation, `agentic_workflows_v3`, performance profile, scorecard, `pip-audit`, browser walkthrough, migration 0006 on `medimind`. *Update 2026-12-16 (Phase 9 Task A2): the PostgreSQL integration checks have since run: 307 passed, 0 failed, 1 skipped. The other deferred items are unchanged.*
-  - **Phase 9 is not authorized.** *(Written at Phase 8 closure; it no longer describes the current state. Later on 2026-12-16, Phase 9 Task 9.0 was completed, and Tasks A1 and A2 were authorized and run. Their acceptance evidence is incomplete. A3 and every later task are not authorized. See [PHASE_9_PLAN.md](PHASE_9_PLAN.md) §1.)*
+  - **Phase 9 is not authorized.** *(Written at Phase 8 closure; it no longer describes the current state. Later on 2026-12-16, Phase 9 Task 9.0 was completed, and Tasks A1 and A2 were authorized and run. Their acceptance evidence is incomplete. A3 and every later task are not authorized. See [PHASE_9_PLAN.md](PHASE_9_PLAN.md) §1.)* *Update (2026-12-21): the later tasks were run in owner-approved batches, and the owner approved the Phase 9 gate; Phase 9 is closed with documented deferrals (PHASE_9_PLAN.md §10a).*
 
 | Workstream | Built | Verification |
 |---|---|---|

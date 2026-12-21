@@ -120,6 +120,11 @@ Only work that actually happened and was verified is recorded.
     - **4.7 verified:** prepare, approve, then **"Prepare a new export"**. The database showed 1 approved run, 1 `approve` decision and 1 export (`export-md-1`). The first "passed" report came before anything was saved; the steps were then completed. **Excluding an item was not tested** (0 exclusions recorded).
     - **4.8 verified:** Streamlit and the PostgreSQL container were stopped and started again, and `check` passed. The owner confirmed the approved run, the approval and the export record were still listed, with the file "not available" by design.
   - Server and database stopped afterwards.
+- **Phase 9 gate approved by the owner (2026-12-21). Phase 9 is closed with documented deferrals.** Deferrals stay as recorded: C2–C5, D1–D2 and E3–E6 not planned (no results exist); SEC-F1 not checked on a real Docling run; migration 0006 not applied to `medimind`; fresh-clone seeding and computer restart not demonstrated; the video is optional and deferred. Not production-ready; not clinically validated.
+- **All eight demo walkthrough steps passed** (owner, 2026-12-21). The exclusion in Visit preparation, earlier recorded as not tested, was then reported as passed by the owner, who tested it outside this session; `medimind_demo` holds no saved exclusion, so that part rests on the owner's report.
+- **Committed and pushed by the owner:** `0647206` "Complete Phase 9 portfolio readiness" (43 files, including the three deletions), on `origin/main`.
+  - `code_digest()` recomputed after the commit: `a66c0f54…`, **identical** to the E1 freeze.
+  - **First GitHub Actions run: passed**, reported by the owner. Counts and run ID are not recorded: `gh` is not installed here, so the run could not be inspected.
 - **F3 stray files removed (owner-approved):** `cd`, `tatus` and `tatus --short` were checked once more (empty, captured Git warnings, and an old `.env.example` diff whose settings are already in the file; no secrets) and then deleted with `Remove-Item -LiteralPath`. Git shows three unstaged deletions; nothing staged. The three review artifacts and the ignored dump are untouched.
 
 ### Decisions
@@ -170,11 +175,14 @@ Only work that actually happened and was verified is recorded.
 ### Next
 Phase 9 is **implementation complete; owner validation and publication remain** (PHASE_9_PLAN §10a). Owner actions, in order:
 1. ~~Approve or reject removing `cd`, `tatus` and `tatus --short`~~ Done: removed with owner approval (unstaged deletions, included in the commit).
-2. ~~Finish docs/DEMO.md §4.5–4.8~~ Done: 4.1–4.8 verified. Optional: test excluding an item in Visit preparation.
-3. Commit all Phase 9 work; recompute `code_digest()` and compare with `a66c0f54…`.
-4. Push; record the first GitHub Actions run.
-5. Later (deferred by the owner): record the video from docs/RECORDING_SCRIPT.md and link it in README.
-6. Approve or reject the Phase 9 gate.
+2. ~~Finish docs/DEMO.md §4.5–4.8~~ Done: all eight steps passed.
+3. ~~Commit; compare the digest~~ Done: `0647206`, digest identical.
+4. ~~Push; first GitHub Actions run~~ Done: passed (owner-reported).
+5. ~~Approve or reject the Phase 9 gate~~ **Approved by the owner (2026-12-21); Phase 9 closed with documented deferrals.**
+6. Optional, deferred by the owner: record the video from docs/RECORDING_SCRIPT.md and link it in README.
+7. Commit these closure documentation updates.
+
+**Project status:** a portfolio prototype on fictional data. Not production-ready and not clinically validated. The deferred evaluation and security work stays deferred: C2–C5, D1–D2, E3–E6, SEC-F1 on a real Docling run, and migration 0006 on `medimind`.
 
 No further development is authorized. C2–C5, D1–D2 and E3–E6 stay deferred; none of their results exists.
 
